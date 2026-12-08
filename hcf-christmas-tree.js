@@ -18,7 +18,7 @@
     near?.classList.remove('is-near'); near = next; near?.classList.add('is-near');
   };
   scene.addEventListener('pointermove', event => {
-    if (!fine.matches || event.pointerType !== 'mouse') return;
+    if (innerWidth <= 900 || !fine.matches || event.pointerType !== 'mouse') return;
     pointer = {x:event.clientX,y:event.clientY};
     if (scheduled) return;
     scheduled = requestAnimationFrame(() => {
@@ -111,5 +111,6 @@
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {clearMedia();document.body.style.overflow = oldOverflow;trigger?.focus({preventScroll:true});});
+  window.addEventListener('pageshow', () => observer.observe(root));
   window.addEventListener('pagehide', () => {if (dialog.open) dialog.close();clearMedia();cancelAnimationFrame(scheduled);observer.disconnect();});
 })();
