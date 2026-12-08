@@ -112,7 +112,7 @@
       element.preload = 'metadata'; element.poster = item.dataset.poster;
       element.setAttribute('aria-label', item.dataset.caption);
       note.textContent = '點播放看教練寫下祝福';
-    } else {element.alt = item.dataset.caption;note.textContent = '左右滑動 看更多聖誕回憶';}
+    } else {element.draggable = false;element.alt = item.dataset.caption;note.textContent = '左右滑動 看更多聖誕回憶';}
     media.append(element); title.textContent = item.dataset.caption; count.textContent = `${current+1} / ${items.length}`;
   }
   function open(item) {
@@ -132,18 +132,21 @@
   dialog.querySelector('[data-tree-prev]').addEventListener('click', () => advance(-1));
   dialog.querySelector('[data-tree-next]').addEventListener('click', () => advance(1));
   let swipe = null;
-  media.addEventListener('touchstart', event => {
-    swipe = !dialog.classList.contains('is-film') && event.touches.length === 1 ? {x:event.touches[0].clientX,y:event.touches[0].clientY,id:event.touches[0].identifier} : null;
-  }, {passive:true});
-  media.addEventListener('touchend', event => {
-    const start = swipe; swipe = null;
-    if (!start || event.touches.length || event.changedTouches.length !== 1) return;
-    const end = event.changedTouches[0];
-    if (end.identifier !== start.id) return;
-    const dx = end.clientX-start.x, dy = end.clientY-start.y;
+  const activePointers = new Set();
+  media.addEventListener('pointerdown', event => {
+    if (dialog.classList.contains('is-film') || event.button !== 0) return;
+    activePointers.add(event.pointerId);
+    if (activePointers.size !== 1 || !event.isPrimary) {swipe = null;return;}
+    swipe = {x:event.clientX,y:event.clientY,id:event.pointerId};
+    media.setPointerCapture(event.pointerId);
+  });
+  media.addEventListener('pointerup', event => {
+    const start = swipe; swipe = null; activePointers.delete(event.pointerId);
+    if (!start || activePointers.size || start.id !== event.pointerId) return;
+    const dx = event.clientX-start.x, dy = event.clientY-start.y;
     if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6) advance(dx<0 ? 1 : -1);
-  }, {passive:true});
-  media.addEventListener('touchcancel', () => {swipe = null;}, {passive:true});
+  });
+  media.addEventListener('pointercancel', event => {activePointers.delete(event.pointerId);swipe = null;});
   dialog.addEventListener('keydown', event => {
     if (event.target.tagName === 'VIDEO') return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {event.preventDefault();advance(event.key === 'ArrowRight' ? 1 : -1);}
@@ -153,7 +156,7 @@
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   });
-  dialog.addEventListener('close', () => {clearMedia();document.body.style.overflow = oldOverflow;trigger?.focus({preventScroll:true});});
+  dialog.addEventListener('close', () => {swipe = null;activePointers.clear();clearMedia();document.body.style.overflow = oldOverflow;trigger?.focus({preventScroll:true});});
   window.addEventListener('pageshow', () => observer.observe(root));
   window.addEventListener('pagehide', () => {if (dialog.open) dialog.close();clearMedia();cancelAnimationFrame(scheduled);cancelAnimationFrame(scrollFrame);clearTimeout(celebrationTimer);observer.disconnect();});
 })();
