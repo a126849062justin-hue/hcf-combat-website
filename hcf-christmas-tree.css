@@ -1,0 +1,57 @@
+/* Student memories are the ornaments. Images retain their original framing. */
+.wish-tree-feature{scroll-margin-top:88px;padding:72px 0 58px;border-block:1px solid #e2e9e4;background:#fff;overflow:hidden;position:relative}
+.wish-tree-layout{width:min(1360px,calc(100% - 64px));margin:auto;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:12px;align-items:center}
+.wish-tree-copy{padding:24px 0 50px 24px;position:relative;z-index:2}
+.wish-tree-year{display:block;color:#8a7050;font:600 11px/1.5 var(--en,sans-serif);letter-spacing:.22em;margin:13px 0 32px}
+.wish-tree-feature h2{font-size:clamp(32px,3.7vw,56px);line-height:1.5;letter-spacing:-.035em;margin:0 0 26px}
+.wish-tree-feature h2 em{display:block;color:#c81015}
+.wish-tree-copy .wish-tree-lead{font-size:clamp(18px,1.55vw,22px);color:#174a3f;line-height:1.9;margin-bottom:26px}
+.wish-tree-copy p{font-size:15px;color:#59625c;line-height:2.1}
+.wish-tree-copy .wish-tree-belief{border-left:2px solid #c9a568;padding-left:18px;margin-top:26px;color:#174a3f}
+.wish-tree-copy .wish-links{margin-top:32px}.wish-tree-copy .wish-links a{gap:22px}
+.wish-tree-copy .wish-tree-hint{font-size:11px;color:#777e77;margin-top:20px;letter-spacing:.03em}
+.wish-hint-touch{display:none}.wish-tree-side{min-width:0}
+.wish-tree-scene{position:relative;width:100%;aspect-ratio:760/930;isolation:isolate}
+.wish-tree-art{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wish-tree-bulb{fill:#ffde8b;filter:drop-shadow(0 0 5px #ffd56a);animation:wish-tree-glimmer 2.6s ease-in-out infinite;animation-delay:var(--delay)}
+.wish-tree-scene.is-lit .wish-tree-bulb{fill:#fff2bb;filter:drop-shadow(0 0 8px #ffbd38) drop-shadow(0 0 16px #ffce69)}
+.wish-tree-star{position:absolute;top:1.2%;left:44.5%;width:11%;aspect-ratio:1;min-width:44px;padding:0;border:0;background:transparent;color:#d9ae5b;cursor:pointer;filter:drop-shadow(0 0 12px #e7bc66a6);z-index:4;transition:filter .3s,transform .3s}
+.wish-tree-star svg{display:block;width:100%;height:100%;animation:wish-star-breathe 3.6s ease-in-out infinite}
+.wish-tree-star:hover{transform:scale(1.12)}.wish-tree-star[aria-pressed=true]{color:#f5c858;filter:drop-shadow(0 0 20px #e4b451) drop-shadow(0 0 40px #e4b45180)}
+.wish-tree-star-note{position:absolute;left:58%;top:7%;font:500 9px/1.5 var(--en,sans-serif);letter-spacing:.16em;color:#9b7d44;transform:rotate(-9deg)}
+.wish-tree-photo{position:absolute;left:var(--x);top:var(--y);width:18.5%;padding:5px 5px 3px;background:#fff;box-shadow:0 8px 15px #00180e38;border:1px solid #e6e0d7;transform:translate(-50%,-50%) rotate(var(--tilt));transform-origin:var(--origin,center);transition:transform .3s cubic-bezier(.2,.75,.3,1),box-shadow .3s;z-index:2;text-decoration:none;touch-action:manipulation}
+.wish-tree-photo::before{content:"";width:1px;height:29px;background:#d4b577;position:absolute;left:50%;bottom:100%;pointer-events:none}
+.wish-photo-pin{position:absolute;top:-7px;left:calc(50% - 4px);width:8px;height:17px;background:linear-gradient(90deg,#b18c46,#e5c787,#b18c46);border-radius:2px;z-index:2;box-shadow:1px 2px 3px #0002}
+.wish-tree-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;filter:none;border-radius:0}
+.wish-photo-number{display:block;text-align:center;padding-top:5px;font:500 clamp(5px,.55vw,8px)/1.5 var(--en,sans-serif);letter-spacing:.14em;color:#687269}
+.wish-tree-photo:focus-visible{outline:3px solid #c81015;outline-offset:4px;z-index:15}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){.wish-tree-photo:is(:hover,:focus-visible,.is-near){transform:translate(-50%,-50%) rotate(0deg) scale(1.75);z-index:15;box-shadow:0 18px 42px #00180e55}}
+.wish-tree-sign{position:absolute;width:100%;text-align:center;bottom:1.3%;font-size:12px;letter-spacing:.12em;color:#556f5b}
+.wish-tree-films{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 20px 0}
+.wish-tree-film{display:flex;gap:14px;align-items:center;border:1px solid #d6c39c;background:#fff;color:#174a3f;padding:15px 16px;text-decoration:none;box-shadow:0 7px 25px #173e3406;transition:transform .2s,border-color .2s}
+.wish-tree-film:hover{transform:translateY(-4px);border-color:#174a3f}.wish-tree-film:focus-visible,.wish-tree-star:focus-visible,.wish-tree-tools button:focus-visible{outline:3px solid #c81015;outline-offset:4px}
+.wish-film-ribbon{flex:0 0 40px;width:40px;height:48px;display:grid;place-items:center;background:#174a3f;color:#f3ddab;font-size:13px;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%)}
+.wish-tree-film small{display:block;font-size:9px;letter-spacing:.1em;color:#8c754e}.wish-tree-film strong{display:block;font-size:14px;line-height:1.7;font-weight:700}.wish-tree-film span span{display:block;font-size:10px;color:#6b746d;margin-top:3px}
+.wish-tree-tools{display:flex;align-items:center;justify-content:center;gap:18px;font-size:10px;color:#7a817b;margin-top:18px}
+.wish-tree-tools button{font:inherit;color:#586b60;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 6px}
+.wish-tree-status{display:block;min-height:22px;text-align:center;font-size:11px;color:#174a3f}
+.wish-tree-feature:not(.is-visible) .wish-tree-bulb,.wish-tree-feature:not(.is-visible) .wish-tree-star svg,.wish-tree-feature.is-still .wish-tree-bulb,.wish-tree-feature.is-still .wish-tree-star svg{animation-play-state:paused}
+@keyframes wish-tree-glimmer{0%,100%{opacity:1}50%{opacity:.48}}
+@keyframes wish-star-breathe{0%,100%{opacity:1}50%{opacity:.72}}
+.wish-tree-viewer{width:min(740px,calc(100vw - 32px));max-height:calc(100dvh - 28px);padding:0;margin:auto;background:#fff;border:1px solid #d6c39c;color:#174a3f;box-shadow:0 24px 100px #0005;overflow:auto;border-radius:8px;font-family:var(--sans,sans-serif)}
+.wish-tree-viewer::backdrop{background:#071b15d9;backdrop-filter:blur(5px)}
+.wish-tree-viewer[open]{display:flex;flex-direction:column}
+.wish-tree-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid #e1e7e2;flex-shrink:0}
+.wish-tree-viewer-head span{font-size:11px;letter-spacing:.12em}
+.wish-tree-viewer button{background:#fff;border:1px solid #bacbc0;border-radius:4px;color:#174a3f;cursor:pointer;font:700 13px var(--sans,sans-serif);min-height:44px;min-width:44px;padding:8px 12px}
+.wish-tree-viewer button:focus-visible{outline:3px solid #c81015;outline-offset:2px}
+.wish-tree-viewer-media{display:flex;justify-content:center;align-items:center;min-height:0;padding:12px 16px 0}
+.wish-tree-viewer-media img,.wish-tree-viewer-media video{display:block;max-width:100%;height:min(64dvh,700px);width:auto;object-fit:contain;filter:none;border-radius:3px;background:#fff}
+.wish-tree-viewer-foot{padding:14px 20px 18px;flex-shrink:0}
+.wish-tree-viewer-foot h3{font-size:17px;line-height:1.6;margin:0 0 5px;color:#174a3f}
+.wish-tree-viewer-foot p{font-size:12px;color:#64746a;margin:0}
+.wish-tree-viewer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.wish-tree-viewer-nav span{font-size:12px}
+@media(max-width:900px){.wish-tree-layout{width:calc(100% - 32px);grid-template-columns:1fr;gap:0;max-width:670px}.wish-tree-feature{scroll-margin-top:88px;padding:42px 0 28px}.wish-tree-copy{padding:0 16px;text-align:center}.wish-tree-feature h2{font-size:clamp(31px,7.3vw,47px);margin-bottom:20px}.wish-tree-year{margin:10px 0 22px}.wish-tree-copy .wish-tree-belief{border:0;padding:0;margin-top:20px}.wish-tree-copy .wish-tree-lead{font-size:18px}.wish-tree-copy .wish-links{justify-content:center}.wish-tree-copy .wish-links a{flex:0 1 auto}.wish-tree-copy .wish-tree-hint{margin-bottom:12px}.wish-tree-scene{margin-top:14px}.wish-tree-films{margin-inline:8px}.wish-tree-film{padding:13px 10px;gap:9px}.wish-film-ribbon{flex-basis:30px;width:30px;height:41px}.wish-tree-film strong{font-size:12px}.wish-tree-photo{padding:3px 3px 2px}.wish-photo-number{font-size:5px;letter-spacing:.04em;padding-top:3px}.wish-tree-sign{font-size:10px}.wish-tree-star-note{font-size:7px}.wish-tree-photo::before{height:19px}.wish-photo-pin{width:6px;height:12px;left:calc(50% - 3px);top:-5px}}
+@media(max-width:900px),(pointer:coarse){.wish-hint-desktop{display:none}.wish-hint-touch{display:inline}}
+@media(max-width:360px){.wish-tree-film{gap:7px;padding-inline:8px}.wish-film-ribbon{flex-basis:23px;width:23px}.wish-tree-film strong{font-size:11px}.wish-tree-tools{gap:8px}}
+@media(prefers-reduced-motion:reduce){.wish-tree-bulb,.wish-tree-star svg{animation:none}.wish-tree-photo,.wish-tree-star,.wish-tree-film{transition:none}}

@@ -47,7 +47,6 @@ async function startChristmas(rules) {
   let state = rules.restore(saved), previousFocus, oldOverflow='', retired=false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const home = /^\/(index(?:\.html)?)?$/.test(location.pathname);
   const wishes = [
     ['把第一步送給自己','不用等到準備完美才開始','願你帶著勇氣踏出第一步 也把掌聲留給每一次願意嘗試的自己'],
     ['把熱愛練成日常','每一次出席都算數','願你在忙碌裡留一點時間給自己 讓喜歡的事慢慢成為生活的一部分'],
@@ -83,12 +82,7 @@ async function startChristmas(rules) {
   document.body.append(host);
   const $ = selector => host.querySelector(selector);
   const dialog = $('#hcfx-dialog'), play = $('.hcfx-play');
-  let banner=null;
-  if (home && document.querySelector('.hero')) {
-    banner=document.createElement('section');banner.id='hcf-christmas-home';banner.className='hcfx-home';banner.setAttribute('aria-labelledby','hcfx-home-title');
-    banner.innerHTML=`<div class="hcfx-home-inner"><div class="hcfx-home-copy"><span class="hcfx-eyebrow">HCF HOLIDAY EDITION ${year}</span><h2 id="hcfx-home-title">這個聖誕<br>把勇氣送給自己</h2><p>今年的努力值得一份祝福<br>小鯊替你準備了一個暖心驚喜</p><button type="button" class="hcfx-home-cta" data-hcfx-open aria-haspopup="dialog">打開我的聖誕驚喜 <span aria-hidden="true">↗</span></button><span class="hcfx-home-note">桌面移動滑鼠探索光影　手機輕點禮物開啟</span></div><button class="hcfx-present" type="button" data-hcfx-open aria-label="打開 HCF 聖誕禮物" aria-haspopup="dialog"><span class="hcfx-present-word" aria-hidden="true">A GIFT<br>FOR YOU</span>${giftArt}<span class="hcfx-present-caption">TAP TO UNWRAP ${star}</span></button></div><div class="hcfx-home-bottom"><span>HONOR　COURAGE　FAITH</span><span>MERRY CHRISTMAS FROM HCF</span></div>`;
-    document.querySelector('.hero').after(banner);
-  }
+  const banner = null; // The homepage now has the student photo tree.
   function persist() {try {localStorage.setItem(key,JSON.stringify(state));} catch (_) {}}
   function open(trigger) {
     if(dialog.open)return;

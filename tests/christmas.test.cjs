@@ -12,7 +12,7 @@ test('every public HTML entry point loads the seasonal component once including 
     const html=fs.readFileSync(path.join(root,name),'utf8');
     if(!/<\/head>/i.test(html))continue; // Google ownership verification is not a page.
     assert.equal((html.match(/id="hcf-christmas-loader"/g)||[]).length,1,name);
-    assert.match(html,/<script id="hcf-christmas-loader" src="\/hcf-christmas\.js\?v=20261123" defer><\/script>/,name);
+    assert.match(html,/<script id="hcf-christmas-loader" src="\/hcf-christmas\.js\?v=\d{8}" defer><\/script>/,name);
   }
 });
 
