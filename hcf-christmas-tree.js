@@ -14,7 +14,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let near = null, scheduled = 0, scrollFrame = 0, pointer = null, celebrationTimer = 0, touchTimer = 0;
-  function pose(pitch = 4, yaw = -6, light = 42) {
+  function pose(pitch = innerWidth <= 900 ? 1 : 4, yaw = innerWidth <= 900 ? -1.5 : -6, light = 42) {
     if (paused || reduced.matches) {pitch = 0; yaw = 0;}
     world.style.setProperty('--tree-pitch', `${pitch.toFixed(2)}deg`);
     world.style.setProperty('--tree-yaw', `${yaw.toFixed(2)}deg`);
