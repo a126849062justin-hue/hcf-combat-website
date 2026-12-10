@@ -157,7 +157,7 @@
  .wish-tree-copy .wish-links{justify-content:center;margin-top:24px}
  .wish-tree-copy .wish-tree-hint{font-size:12px;margin-bottom:0}
  .wish-tree-side{width:100%}
- .wish-tree-scene{width:100%;aspect-ratio:auto;height:145vw;min-height:110vh;margin-top:24px;perspective:2400px}
+ .wish-tree-scene{width:100%;aspect-ratio:auto;height:145vw;min-height:110vh;margin-top:24px;perspective:max(6000px,600vw)}
  .wish-tree-world{inset:32px 0 44px}
  .wish-tree-photo{width:16%;padding:clamp(6px,.65vw,12px) clamp(6px,.65vw,12px) 6px;transform:translate(-50%,-50%) translateZ(30px) rotate(var(--tilt))}
  .wish-photo-number{font-size:clamp(8px,.65vw,13px);padding-top:8px}
