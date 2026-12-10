@@ -95,8 +95,28 @@
 
 .wish-tree-sign{bottom:-16px}.wish-tree-films{margin-top:36px}
 
-/* A full-width mobile tree with larger memories and a layered glow. */
+/* Shared lighting around full-width trees on desktop and mobile. */
 .wish-tree-spotlights,.wish-tree-sparkles,.wish-tree-touch-glow{display:none;pointer-events:none}
+ .wish-tree-aura{inset:0;opacity:.9;background:radial-gradient(ellipse at var(--tree-light-x,45%) 45%,#edc57255,transparent 70%)}
+ .wish-tree-scene.is-lit .wish-tree-aura{background:radial-gradient(ellipse at var(--tree-light-x,45%) 45%,#ffd36f88,#e6b95d20 50%,transparent 76%)}
+ .wish-tree-lamp{animation-duration:2.8s}
+ .wish-tree-bulb{transform-box:fill-box;transform-origin:center;transform:scale(1.5);filter:drop-shadow(0 0 10px var(--lamp-colour)) drop-shadow(0 0 16px #ffe6a6)}
+ .wish-lamp-halo{opacity:.7;transform-box:fill-box;transform-origin:center;transform:scale(1.3)}
+ .wish-tree-scene.is-lit .wish-tree-bulb{filter:drop-shadow(0 0 14px var(--lamp-colour)) drop-shadow(0 0 24px #ffe6a6)}
+ .wish-tree-scene.is-lit .wish-lamp-halo{opacity:1;transform:scale(1.7)}
+ .wish-tree-spotlights{display:block;position:absolute;inset:0;overflow:hidden;z-index:-1}
+ .wish-tree-spotlights::before,.wish-tree-spotlights::after{content:"";position:absolute;inset:-5% -15%;background:conic-gradient(from 155deg at 50% 0%,transparent 0deg,#e9b95422 12deg,#ffdb8166 24deg,transparent 36deg);transform-origin:50% 0;animation:wish-stage-spotlight 7s ease-in-out infinite alternate}
+ .wish-tree-spotlights::after{animation-delay:-3.5s;animation-direction:alternate-reverse;opacity:.65}
+ .wish-tree-sparkles{display:block;position:absolute;inset:0;z-index:3}
+ .wish-tree-sparkles span{position:absolute;left:var(--sx);top:var(--sy);width:18px;height:18px;background:radial-gradient(ellipse at center,#fff 5%,#ffd269 25%,transparent 65%);filter:drop-shadow(0 0 5px #dba83f);animation:wish-stage-sparkle 4.8s ease-in-out infinite;animation-delay:var(--spark-delay)}
+ .wish-tree-sparkles span::before,.wish-tree-sparkles span::after{content:"";position:absolute;inset:7px 0;background:linear-gradient(90deg,transparent,#f4cb6f,transparent);border-radius:50%}
+ .wish-tree-sparkles span::after{transform:rotate(90deg)}
+ .wish-tree-touch-glow{display:block;position:absolute;left:var(--touch-x,50%);top:var(--touch-y,12%);width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(circle,#fff8d6a6, #ffce5d66 20%,transparent 65%);opacity:0;z-index:4}
+ .wish-tree-scene.is-touch-lit .wish-tree-touch-glow{animation:wish-stage-touch 1.4s ease-out both}
+ .wish-tree-scene.is-celebrating .wish-tree-sparkles{filter:drop-shadow(0 0 9px #ffc34a)}
+ .wish-tree-feature:not(.is-visible) .wish-tree-spotlights::before,.wish-tree-feature:not(.is-visible) .wish-tree-spotlights::after,.wish-tree-feature:not(.is-visible) .wish-tree-sparkles span,.wish-tree-feature.is-still .wish-tree-spotlights::before,.wish-tree-feature.is-still .wish-tree-spotlights::after,.wish-tree-feature.is-still .wish-tree-sparkles span{animation-play-state:paused}
+ .wish-tree-feature.is-still .wish-tree-touch-glow{animation:none;opacity:0}
+
 @media(max-width:900px){
  .wish-tree-layout{width:100%;max-width:none}
  .wish-tree-copy{padding-inline:24px}
@@ -109,35 +129,53 @@
  .wish-tree-star:hover{transform:translateZ(24px)}
  .wish-tree-star-note{left:63%;top:5.2%;font-size:9px;letter-spacing:.12em}
  .wish-tree-star::before{inset:-65%;background:radial-gradient(circle,#ffda8b8c,transparent 66%)}
- .wish-tree-aura{inset:0;opacity:.9;background:radial-gradient(ellipse at var(--tree-light-x,45%) 45%,#edc57255,transparent 70%)}
- .wish-tree-scene.is-lit .wish-tree-aura{background:radial-gradient(ellipse at var(--tree-light-x,45%) 45%,#ffd36f88,#e6b95d20 50%,transparent 76%)}
- .wish-tree-lamp{animation-duration:2.8s}
- .wish-tree-bulb{transform-box:fill-box;transform-origin:center;transform:scale(1.5);filter:drop-shadow(0 0 10px var(--lamp-colour)) drop-shadow(0 0 16px #ffe6a6)}
- .wish-lamp-halo{opacity:.7;transform-box:fill-box;transform-origin:center;transform:scale(1.3)}
- .wish-tree-scene.is-lit .wish-tree-bulb{filter:drop-shadow(0 0 14px var(--lamp-colour)) drop-shadow(0 0 24px #ffe6a6)}
- .wish-tree-scene.is-lit .wish-lamp-halo{opacity:1;transform:scale(1.7)}
- .wish-tree-spotlights{display:block;position:absolute;inset:0;overflow:hidden;z-index:-1}
- .wish-tree-spotlights::before,.wish-tree-spotlights::after{content:"";position:absolute;inset:-5% -15%;background:conic-gradient(from 155deg at 50% 0%,transparent 0deg,#e9b95422 12deg,#ffdb8166 24deg,transparent 36deg);transform-origin:50% 0;animation:wish-mobile-spotlight 7s ease-in-out infinite alternate}
- .wish-tree-spotlights::after{animation-delay:-3.5s;animation-direction:alternate-reverse;opacity:.65}
- .wish-tree-sparkles{display:block;position:absolute;inset:0;z-index:3}
- .wish-tree-sparkles span{position:absolute;left:var(--sx);top:var(--sy);width:18px;height:18px;background:radial-gradient(ellipse at center,#fff 5%,#ffd269 25%,transparent 65%);filter:drop-shadow(0 0 5px #dba83f);animation:wish-mobile-sparkle 4.8s ease-in-out infinite;animation-delay:var(--spark-delay)}
- .wish-tree-sparkles span::before,.wish-tree-sparkles span::after{content:"";position:absolute;inset:7px 0;background:linear-gradient(90deg,transparent,#f4cb6f,transparent);border-radius:50%}
- .wish-tree-sparkles span::after{transform:rotate(90deg)}
- .wish-tree-touch-glow{display:block;position:absolute;left:var(--touch-x,50%);top:var(--touch-y,12%);width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:radial-gradient(circle,#fff8d6a6, #ffce5d66 20%,transparent 65%);opacity:0;z-index:4}
- .wish-tree-scene.is-touch-lit .wish-tree-touch-glow{animation:wish-mobile-touch 1.4s ease-out both}
- .wish-tree-scene.is-celebrating .wish-tree-sparkles{filter:drop-shadow(0 0 9px #ffc34a)}
  .wish-tree-sign{bottom:-20px;font-size:11px;letter-spacing:.08em}
  .wish-tree-films{margin:26px 16px 0}
  .wish-tree-tools{padding-inline:16px;font-size:11px}
  .wish-tree-status{padding-inline:20px}
- .wish-tree-feature:not(.is-visible) .wish-tree-spotlights::before,.wish-tree-feature:not(.is-visible) .wish-tree-spotlights::after,.wish-tree-feature:not(.is-visible) .wish-tree-sparkles span,.wish-tree-feature.is-still .wish-tree-spotlights::before,.wish-tree-feature.is-still .wish-tree-spotlights::after,.wish-tree-feature.is-still .wish-tree-sparkles span{animation-play-state:paused}
- .wish-tree-feature.is-still .wish-tree-touch-glow{animation:none;opacity:0}
+
 }
-@keyframes wish-mobile-spotlight{from{transform:rotate(-14deg);opacity:.35}to{transform:rotate(14deg);opacity:.8}}
-@keyframes wish-mobile-sparkle{0%,100%{opacity:.2;transform:scale(.55) rotate(0)}50%{opacity:.95;transform:scale(1.2) rotate(45deg)}}
-@keyframes wish-mobile-touch{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes wish-stage-spotlight{from{transform:rotate(-14deg);opacity:.35}to{transform:rotate(14deg);opacity:.8}}
+@keyframes wish-stage-sparkle{0%,100%{opacity:.2;transform:scale(.55) rotate(0)}50%{opacity:.95;transform:scale(1.2) rotate(45deg)}}
+@keyframes wish-stage-touch{0%{opacity:.9;transform:scale(.25)}100%{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){
  .wish-tree-spotlights::before,.wish-tree-spotlights::after,.wish-tree-sparkles span,.wish-tree-scene.is-touch-lit .wish-tree-touch-glow{animation:none!important}
  .wish-tree-sparkles span{opacity:.45}
  .wish-tree-touch-glow{opacity:0}
+}
+
+/* Desktop memories span the page instead of sharing a narrow text column. */
+@media(min-width:901px){
+ .wish-tree-feature{padding:76px 0 60px}
+ .wish-tree-layout{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:0}
+ .wish-tree-copy{width:min(960px,calc(100% - 80px));margin:0 auto;padding:0 0 10px;text-align:center}
+ .wish-tree-year{margin:12px 0 28px}
+ .wish-tree-feature h2{font-size:clamp(48px,4.6vw,82px);line-height:1.25;margin-bottom:24px}
+ .wish-tree-feature h2 em{display:inline;margin-left:.3em}
+ .wish-tree-copy .wish-tree-lead{font-size:24px;margin-bottom:18px}
+ .wish-tree-copy .wish-tree-belief{border-left:0;padding-left:0;margin-top:20px}
+ .wish-tree-copy .wish-links{justify-content:center;margin-top:24px}
+ .wish-tree-copy .wish-tree-hint{font-size:12px;margin-bottom:0}
+ .wish-tree-side{width:100%}
+ .wish-tree-scene{width:100%;aspect-ratio:auto;height:145vw;min-height:110vh;margin-top:24px;perspective:2400px}
+ .wish-tree-world{inset:32px 0 44px}
+ .wish-tree-photo{width:16%;padding:clamp(6px,.65vw,12px) clamp(6px,.65vw,12px) 6px;transform:translate(-50%,-50%) translateZ(30px) rotate(var(--tilt))}
+ .wish-photo-number{font-size:clamp(8px,.65vw,13px);padding-top:8px}
+ .wish-photo-pin{width:clamp(10px,1vw,18px);height:clamp(20px,2vw,34px);left:calc(50% - clamp(5px,.5vw,9px));top:-12px}
+ .wish-tree-star{top:.2%;left:43%;width:14%;transform:translateZ(40px);filter:drop-shadow(0 0 22px #ffc74ccc) drop-shadow(0 0 50px #ffcf6377)}
+ .wish-tree-star:hover{transform:translateZ(48px) scale(1.08)}
+ .wish-tree-star::before{inset:-60%;background:radial-gradient(circle,#ffda8b8c,transparent 66%)}
+ .wish-tree-star-note{left:60%;top:5.2%;font-size:clamp(11px,1vw,17px)}
+ .wish-tree-sparkles span{width:28px;height:28px;filter:drop-shadow(0 0 9px #dba83f)}
+ .wish-tree-sparkles span::before,.wish-tree-sparkles span::after{inset:12px 0}
+ .wish-tree-touch-glow{width:420px;height:420px;margin:-210px 0 0 -210px}
+ .wish-tree-sign{bottom:-20px;font-size:15px}
+ .wish-tree-films{width:min(900px,calc(100% - 80px));margin:36px auto 0;gap:24px}
+ .wish-tree-film{padding:22px 24px}
+ .wish-tree-film strong{font-size:18px}.wish-tree-film small,.wish-tree-film span span{font-size:12px}
+ .wish-tree-tools{font-size:13px;margin-top:24px}
+ .wish-tree-status{font-size:13px}
+}
+@media(min-width:901px) and (hover:hover) and (pointer:fine){
+ .wish-tree-photo:is(:hover,:focus-visible,.is-near){transform:translate(-50%,-50%) translateZ(70px) rotate(0deg) scale(1.4)}
 }

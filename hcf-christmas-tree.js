@@ -14,7 +14,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   let near = null, scheduled = 0, scrollFrame = 0, pointer = null, celebrationTimer = 0, touchTimer = 0;
-  function pose(pitch = innerWidth <= 900 ? 1 : 4, yaw = innerWidth <= 900 ? -1.5 : -6, light = 42) {
+  function pose(pitch = innerWidth <= 900 ? 1 : 2, yaw = innerWidth <= 900 ? -1.5 : -2, light = 42) {
     if (paused || reduced.matches) {pitch = 0; yaw = 0;}
     world.style.setProperty('--tree-pitch', `${pitch.toFixed(2)}deg`);
     world.style.setProperty('--tree-yaw', `${yaw.toFixed(2)}deg`);
@@ -34,7 +34,7 @@
       const r = scene.getBoundingClientRect();
       const px = Math.max(-1,Math.min(1,(pointer.x-r.left)/r.width*2-1));
       const py = Math.max(-1,Math.min(1,(pointer.y-r.top)/r.height*2-1));
-      pose(-py*4,px*7,50+px*18);
+      pose(-py*2,px*2.5,50+px*18);
       let closest = null, distance = Infinity;
       for (const card of photos) {
         const x = r.left + r.width * parseFloat(card.style.getPropertyValue('--x')) / 100;
@@ -58,7 +58,7 @@
     status.textContent = lit ? '謝謝你讓這棵樹多了一道光' : '每一個你都是這棵樹上的光';
   });
   scene.addEventListener('pointerdown', event => {
-    if (innerWidth > 900 || paused || reduced.matches || event.button !== 0 || !event.isPrimary || event.target.closest('a,button')) return;
+    if (paused || reduced.matches || event.button !== 0 || !event.isPrimary || event.target.closest('a,button')) return;
     const r = scene.getBoundingClientRect();
     scene.style.setProperty('--touch-x', `${event.clientX-r.left}px`);
     scene.style.setProperty('--touch-y', `${event.clientY-r.top}px`);
