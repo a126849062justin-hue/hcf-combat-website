@@ -13,7 +13,7 @@
   const motion = root.querySelector('[data-tree-motion]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  let near = null, scheduled = 0, scrollFrame = 0, pointer = null, celebrationTimer = 0;
+  let near = null, scheduled = 0, scrollFrame = 0, pointer = null, celebrationTimer = 0, touchTimer = 0;
   function pose(pitch = 4, yaw = -6, light = 42) {
     if (paused || reduced.matches) {pitch = 0; yaw = 0;}
     world.style.setProperty('--tree-pitch', `${pitch.toFixed(2)}deg`);
@@ -57,6 +57,17 @@
     }
     status.textContent = lit ? '謝謝你讓這棵樹多了一道光' : '每一個你都是這棵樹上的光';
   });
+  scene.addEventListener('pointerdown', event => {
+    if (innerWidth > 900 || paused || reduced.matches || event.button !== 0 || !event.isPrimary || event.target.closest('a,button')) return;
+    const r = scene.getBoundingClientRect();
+    scene.style.setProperty('--touch-x', `${event.clientX-r.left}px`);
+    scene.style.setProperty('--touch-y', `${event.clientY-r.top}px`);
+    clearTimeout(touchTimer);
+    scene.classList.remove('is-touch-lit');
+    void scene.offsetWidth;
+    scene.classList.add('is-touch-lit');
+    touchTimer = setTimeout(() => scene.classList.remove('is-touch-lit'), 1450);
+  }, {passive:true});
   let paused = reduced.matches;
   function updateMotion() {
     root.classList.toggle('is-still', paused || reduced.matches);
@@ -64,7 +75,7 @@
     motion.textContent = reduced.matches ? '已依裝置設定減少動畫' : paused ? '開啟燈光動畫' : '暫停燈光動畫';
     motion.disabled = reduced.matches;
     pose();
-    if (paused || reduced.matches) scene.classList.remove('is-celebrating');
+    if (paused || reduced.matches) {scene.classList.remove('is-celebrating', 'is-touch-lit');clearTimeout(touchTimer);}
   }
   motion.addEventListener('click', () => {paused = !paused;updateMotion();});
   reduced.addEventListener('change', updateMotion); updateMotion();
@@ -76,7 +87,7 @@
       scrollFrame = 0;
       const r = scene.getBoundingClientRect();
       const progress = Math.max(-1,Math.min(1,(innerHeight*.55-r.top-r.height*.5)/innerHeight));
-      pose(3+progress*4,-5+progress*3,45+progress*12);
+      pose(1+progress*2,-1.5+progress*1.5,45+progress*12);
     });
   };
   window.addEventListener('scroll', scrollPose, {passive:true});
@@ -158,5 +169,5 @@
   });
   dialog.addEventListener('close', () => {swipe = null;activePointers.clear();clearMedia();document.body.style.overflow = oldOverflow;trigger?.focus({preventScroll:true});});
   window.addEventListener('pageshow', () => observer.observe(root));
-  window.addEventListener('pagehide', () => {if (dialog.open) dialog.close();clearMedia();cancelAnimationFrame(scheduled);cancelAnimationFrame(scrollFrame);clearTimeout(celebrationTimer);observer.disconnect();});
+  window.addEventListener('pagehide', () => {if (dialog.open) dialog.close();clearMedia();cancelAnimationFrame(scheduled);cancelAnimationFrame(scrollFrame);clearTimeout(celebrationTimer);clearTimeout(touchTimer);scene.classList.remove('is-touch-lit');observer.disconnect();});
 })();
