@@ -5,14 +5,23 @@
       "@type": "CollectionPage",
       "@id": "https://www.hsinchucombat.com/fighters",
       "url": "https://www.hsinchucombat.com/fighters",
-      "name": "HCF ENTER THE ARENA 新竹格鬥選手訓練與比賽",
-      "description": "從第一步走進 HCF 的訓練日常 教練故事 真實蛻變與選手比賽紀錄",
+      "name": "新竹泰拳選手訓練與比賽紀錄 HCF 新竹格鬥",
+      "description": "從館內團課到選手備戰，看看 HCF 新竹格鬥教練如何陪伴學員走上擂台。認識選手小豐、瀏覽比賽影像，還能旋轉 3D 小鯊看六種泰拳動作。",
       "inLanguage": "zh-Hant",
-      "dateModified": "2026-11-09",
+      "dateModified": "2026-12-12",
       "isPartOf": {
         "@type": "WebSite",
         "name": "HCF 新竹格鬥",
         "url": "https://www.hsinchucombat.com/"
+      },
+      "hasPart": {
+        "@type": "VideoObject",
+        "name": "選手小豐的擂台日常",
+        "description": "HCF 新竹格鬥選手小豐在館內擂台上對鏡頭比讚",
+        "thumbnailUrl": "https://www.hsinchucombat.com/assets/training-20261212/xiaofeng-4544.webp",
+        "contentUrl": "https://www.hsinchucombat.com/assets/training-20261212/xiaofeng-4544.mp4",
+        "uploadDate": "2026-12-12",
+        "duration": "PT4.47S"
       }
     },
     {

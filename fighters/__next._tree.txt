@@ -1,5 +1,5 @@
-:HL["/arena-runtime/_next/static/css/61771c34919cbb6c.css","style"]
+:HL["/arena-runtime/_next/static/css/ec40401cb57d8601.css","style"]
 :HL["/assets/final-logo.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"fighters","h":96,"c":"$Q2"}]]
-0:{"b":"ga_fduQTm4S9UyhqtsKGO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7cL7Q8Y0QFEJV--kfSCiO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

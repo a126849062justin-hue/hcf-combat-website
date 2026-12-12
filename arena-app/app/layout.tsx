@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+const title = "新竹泰拳選手訓練與比賽紀錄 HCF 新竹格鬥";
+const description = "從館內團課到選手備戰，看看 HCF 新竹格鬥教練如何陪伴學員走上擂台。認識選手小豐、瀏覽比賽影像，還能旋轉 3D 小鯊看六種泰拳動作。";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hsinchucombat.com"),
-  title: "HCF ENTER THE ARENA 新竹格鬥選手訓練與比賽",
-  description:
-    "踏進 HCF 新竹格鬥的世界 從訓練日常與教練陪伴 到選手比賽與真實蛻變 讓你的旅程從第一堂體驗開始",
+  title,
+  description,
   alternates: { canonical: "/fighters" },
   openGraph: {
-    title: "HCF ENTER THE ARENA",
-    description: "每一位格鬥家 都從第一步開始",
+    title,
+    description,
     url: "/fighters",
     siteName: "HCF 新竹格鬥",
     locale: "zh_TW",

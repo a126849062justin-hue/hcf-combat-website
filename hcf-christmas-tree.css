@@ -121,7 +121,7 @@
  .wish-tree-layout{width:100%;max-width:none}
  .wish-tree-copy{padding-inline:24px}
  .wish-tree-side{width:100%;min-width:0}
- .wish-tree-scene{width:100%;aspect-ratio:auto;height:250vw;min-height:105svh;margin-top:24px;perspective:1600px}
+ .wish-tree-scene{width:100%;aspect-ratio:auto;height:290vw;min-height:105svh;margin-top:24px;perspective:1600px}
  .wish-tree-world{inset:22px 0 36px}
  .wish-tree-photo{left:var(--mx,var(--x));top:var(--my,var(--y));width:22%;padding:4px 4px 3px;transform:translate(-50%,-50%) translateZ(10px) rotate(var(--tilt));transform-origin:center;box-shadow:2px 4px 0 #e6ddca,5px 12px 18px #00180e4d}
  .wish-photo-number{font-size:clamp(5px,1.5vw,9px);padding-top:4px}
@@ -157,7 +157,7 @@
  .wish-tree-copy .wish-links{justify-content:center;margin-top:24px}
  .wish-tree-copy .wish-tree-hint{font-size:12px;margin-bottom:0}
  .wish-tree-side{width:100%}
- .wish-tree-scene{width:100%;aspect-ratio:auto;height:145vw;min-height:110vh;margin-top:24px;perspective:max(6000px,600vw)}
+ .wish-tree-scene{width:100%;aspect-ratio:auto;height:178vw;min-height:110vh;margin-top:24px;perspective:max(6000px,600vw)}
  .wish-tree-world{inset:32px 0 44px}
  .wish-tree-photo{width:16%;padding:clamp(6px,.65vw,12px) clamp(6px,.65vw,12px) 6px;transform:translate(-50%,-50%) translateZ(30px) rotate(var(--tilt))}
  .wish-photo-number{font-size:clamp(8px,.65vw,13px);padding-top:8px}

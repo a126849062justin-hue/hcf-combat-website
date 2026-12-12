@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { useArena } from "../lib/store";
 import { loadShark, makeSharkFigure } from "../lib/shark/sharkFigure";
 import { lerpPose, sampleClip, place, solve } from "../lib/shark/rig";
+import SharkRing from "./SharkRing";
 import clips from "../lib/shark/clips.json";
 
 type Model = Awaited<ReturnType<typeof loadShark>>;
@@ -18,6 +19,9 @@ type SceneProps = {
 
 function Shark({ model, active, low, ready, failed }: SceneProps & { model: Model }) {
   const { gl, invalidate, camera, size } = useThree();
+  const stacked = useMemo(() => window.matchMedia(
+    "(max-aspect-ratio: 6/5), (max-width: 800px) and (min-height: 541px)"
+  ), []);
   const figure = useMemo(() => makeSharkFigure("A", model), [model]);
   const index = useArena(s => s.technique);
   const trail = useRef<THREE.Group>(null);
@@ -32,15 +36,22 @@ function Shark({ model, active, low, ready, failed }: SceneProps & { model: Mode
     return () => gl.domElement.removeEventListener("webglcontextlost", failed);
   }, [gl, failed]);
   useLayoutEffect(() => {
-    // Allow room for the outstretched foot even on a narrow phone.
-    if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = Math.max(32, 2 * Math.atan(0.25 * size.height / size.width) * 180 / Math.PI);
-      camera.updateProjectionMatrix();
-    }
     invalidate();
-  }, [camera, size.width, size.height, index, invalidate]);
+  }, [size.width, size.height, index, invalidate]);
 
   useFrame((_, dt) => {
+    // Size the camera to the six clips, not to a fixed desktop rectangle.
+    // A side-on orbit needs more space for the gloves than the front view.
+    if (camera instanceof THREE.PerspectiveCamera) {
+      const side = Math.abs(camera.position.x) / 3.9;
+      const span = 0.213 + 0.08 * THREE.MathUtils.smoothstep(side, 0.39, 0.94);
+      const safeWidth = size.width * (stacked.matches ? 1 : .51);
+      const fov = 2 * Math.atan(Math.max(.282, span * size.height / safeWidth)) * 180 / Math.PI;
+      if (Math.abs(camera.fov - fov) > .001) {
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+      }
+    }
     const s = state.current, clip = clips[index];
     if (s.last !== index) {
       s.previous = active ? s.pose : null;
@@ -69,18 +80,7 @@ function Shark({ model, active, low, ready, failed }: SceneProps & { model: Mode
           <group ref={trail} />
         </Trail>
       )}
-      <group rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh>
-          <circleGeometry args={[1.36, 80]} />
-          <meshStandardMaterial color="#242429" metalness={0.28} roughness={0.68} />
-        </mesh>
-        {[0.91, 1.25, 1.3].map((r, i) => (
-          <mesh key={r} position={[0, 0, 0.002]}>
-            <ringGeometry args={[r, r + (i === 1 ? 0.018 : 0.004), 96]} />
-            <meshBasicMaterial color={i === 1 ? "#e11b25" : "#60606a"} />
-          </mesh>
-        ))}
-      </group>
+      <SharkRing />
     </>
   );
 }
@@ -97,8 +97,8 @@ export default function FighterScene(props: SceneProps) {
   return (
     <Canvas
       className="fighter-canvas"
-      camera={{ position: [-2.1, 1.48, 3.35], fov: 32, near: 0.1, far: 20 }}
-      dpr={low ? 1 : [1, 1.5]}
+      camera={{ position: [-1.72, 1.45, 3.55], fov: 32, near: 0.1, far: 20 }}
+      dpr={low ? 1.2 : [1, 1.35]}
       frameloop={active ? "always" : "demand"}
       gl={{ antialias: !low, alpha: true }}
     >
@@ -108,7 +108,7 @@ export default function FighterScene(props: SceneProps) {
       <directionalLight position={[1, 2, -3]} color="#ff3048" intensity={3.8} />
       <Shark model={model} {...props} />
       <OrbitControls enableZoom={false} enablePan={false}
-        minPolarAngle={1.12} maxPolarAngle={1.58} target={[0, 0.9, 0.1]} />
+        minPolarAngle={1.22} maxPolarAngle={1.55} target={[0, 0.9, 0.1]} />
     </Canvas>
   );
 }
