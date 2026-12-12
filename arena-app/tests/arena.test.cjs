@@ -307,6 +307,12 @@ test("pre-rendered page has complete chapters media metadata and valid local lin
   assert.equal(d.querySelectorAll("h1").length, 1);
   assert.equal(d.querySelectorAll(".chapter").length, 9);
   assert.equal(d.querySelectorAll(".moments-grid .moment").length, 37);
+  assert.equal(d.querySelectorAll("#technique .technique-options button").length, 6);
+  assert.equal(d.querySelectorAll('#technique .technique-options button[aria-pressed="true"]').length, 1);
+  const portrait = d.querySelector("#xiaofeng");
+  assert(portrait.querySelector("img[alt]"));
+  const clip = portrait.querySelector("video[controls][playsinline][poster]");
+  assert(clip && !clip.autoplay && fs.existsSync(R + clip.getAttribute("poster")));
   for (const h of d.querySelectorAll("h1,h2,h3"))
     assert(!/[\p{P}\p{S}]/u.test(h.textContent), h.textContent);
   const schema = JSON.parse(

@@ -144,12 +144,35 @@ export function TechniqueExperience() {
     const timer = setTimeout(onFailure, 30000);
     return () => clearTimeout(timer);
   }, [enabled, hasModel, failed, retired, onFailure]);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [canExpand, setCanExpand] = useState(false);
+  useEffect(() => {
+    const stage = ref.current;
+    setCanExpand(Boolean(document.fullscreenEnabled && stage?.requestFullscreen));
+    const update = () => setFullscreen(document.fullscreenElement === stage);
+    document.addEventListener("fullscreenchange", update);
+    return () => document.removeEventListener("fullscreenchange", update);
+  }, []);
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement === ref.current) await document.exitFullscreen();
+      else await ref.current?.requestFullscreen();
+    } catch {
+      // Embedded browsers may deny fullscreen even when the API is present.
+      setCanExpand(false);
+    }
+  }
+  const [name, label, detail] = techniques[index];
   const poster = ["jab", "cross", "hook", "lowkick", "knee", "elbow"][index];
   return (
+    <>
     <div className="technique-layout" ref={ref}>
+      <header className="shark-heading">
+        <p className="eyebrow">03　HCF SHARK</p>
+        <h2 id="technique-heading">小鯊上擂台</h2>
+      </header>
       <div className="technique-stage">
-        <div className="technique-grid" aria-hidden="true" />
-        <span className="technique-index" aria-hidden="true">0{index + 1}</span>
+        <div className="shark-lights" aria-hidden="true" />
         <div className="shark-view" role="img" aria-label={`小鯊示範${techniques[index][1]}`}>
           {!hasModel && (
             <img src={`/assets/arena/shark/${poster}.webp`} alt="" width="640" height="640" loading="lazy" />
@@ -160,7 +183,13 @@ export function TechniqueExperience() {
             </SceneBoundary>
           )}
         </div>
-        <div className="technique-controls">
+      </div>
+      <div className="technique-description" aria-live="polite">
+        <span className="move-display" aria-hidden="true">{name}</span>
+        <h3>{label}</h3>
+        <p>{detail}</p>
+      </div>
+      <div className="technique-controls">
           {!enabled || failed ? (
             <>
               <button type="button" onClick={() => {
@@ -180,19 +209,20 @@ export function TechniqueExperience() {
                 useArena.getState().set({ running: !playing });
               }}>{playing ? "暫停動作" : "播放動作"}</button>
               <label>
-                播放速度
+                <span className="sr-only">播放速度</span>
                 <select value={speed} onChange={(e) => useArena.getState().set({ speed: Number(e.target.value) })}>
                   <option value="0.65">慢速</option>
-                  <option value="1">正常</option>
+                  <option value="1">正常速度</option>
                   <option value="1.3">快速</option>
                 </select>
               </label>
             </>
           )}
-        </div>
+          {canExpand && <button type="button" onClick={toggleFullscreen}
+            aria-pressed={fullscreen}>{fullscreen ? "退出全螢幕" : "全螢幕"}</button>}
       </div>
       <div className="technique-panel">
-        <p className="eyebrow">HCF SHARK IN MOTION</p>
+        <p className="eyebrow">選擇動作<span>0{index + 1} / 06</span></p>
         <div
           className="technique-options"
           role="group"
@@ -210,19 +240,13 @@ export function TechniqueExperience() {
             </button>
           ))}
         </div>
-        <div className="technique-description" aria-live="polite">
-          <h3>{techniques[index][1]}</h3>
-          <p>{techniques[index][2]}</p>
-        </div>
-        <p className="technique-note">
-          小鯊的動作為立體示意
-          <br />
-          實際站架 發力與安全細節請由教練現場帶領
-        </p>
-        <a className="text-link" href="/booking.html#private=unsure">
-          讓教練陪我練習
-        </a>
       </div>
+      <p className="shark-hint">拖曳小鯊旋轉視角</p>
     </div>
+    <div className="technique-foot">
+      <p>小鯊的動作為立體示意　實際訓練請由教練現場帶領</p>
+      <a className="text-link" href="/booking.html#private=unsure">讓教練陪我練習</a>
+    </div>
+    </>
   );
 }

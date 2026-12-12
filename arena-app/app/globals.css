@@ -698,161 +698,182 @@ svg {
   color: #f16b6e;
   margin-bottom: 4px;
 }
-/* Give the interactive stage priority over the floating controls in chapter 03. */
-body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-christmas .hcfx-dock:not(:focus-within) {
+/* Chapter 03 uses the full viewport. Keep seasonal controls off the ring. */
+body:has(.chapter-rail [href="#technique"][aria-current]) :is(#hcf-christmas .hcfx-dock, .arena-mobile-cta):not(:focus-within) {
   visibility: hidden;
 }
-@media (max-width: 920px) {
-  body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-shark-assistant:not(:focus-within) {
-    display: none;
-  }
+body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-shark-assistant:not(:focus-within) {
+  display: none !important;
 }
-.technique {
-  background: radial-gradient(ellipse at 20% 55%, #242125, #101011 60%);
-  max-width: none;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
+body:has(.chapter-rail [href="#technique"][aria-current]) #hcfx-snow {opacity: .18}
+.technique {scroll-margin-top:-90px;background:#0b0b0f}
 .technique-layout {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 65px;
-  align-items: center;
-  max-width: 1250px;
+  isolation:isolate;
+  position:relative;
+  display:grid;
+  grid-template-columns:20% 1fr 20%;
+  grid-template-rows:1fr auto 1fr;
+  height:100svh;
+  min-height:540px;
+  padding:0 6%;
+  background:
+    radial-gradient(ellipse at 48% 54%,#444049 0%,transparent 45%),
+    radial-gradient(ellipse at 19% 27%,#5e131c88,transparent 43%),
+    radial-gradient(ellipse at 80% 32%,#25324c99,transparent 52%),#09090c;
+  overflow:hidden;
 }
-.technique-stage {
-  height: 520px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid #ffffff12;
-  background: radial-gradient(ellipse at 50% 50%, #373438, #151416 65%);
+.technique-layout:fullscreen {height:100%;min-height:0}
+.technique-stage,.technique-stage::after,.shark-lights,.shark-view,.fighter-canvas {
+  position:absolute;
+  inset:0;
 }
-.technique-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(#ffffff06 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
-  background-size: 45px 45px;
-  mask-image: linear-gradient(transparent, #000);
+.technique-stage {z-index:-1}
+.technique-stage::after {
+  content:"";
+  pointer-events:none;
+  background:linear-gradient(90deg,#06060ade,transparent 32%,transparent 69%,#07070ad9),
+    linear-gradient(0deg,#09090c 0%,transparent 17%,transparent 88%,#09090c66);
 }
-.technique-index {
-  position: absolute;
-  left: 20px;
-  top: 10px;
-  font-family: var(--display);
-  font-size: 100px;
-  color: #ffffff0c;
-  line-height: 1;
+.shark-lights {
+  background:
+    radial-gradient(ellipse 10% 4% at 28% 6%,#fff8,#ffe2bc22 42%,transparent),
+    radial-gradient(ellipse 10% 4% at 72% 6%,#fff8,#e1efff22 42%,transparent),
+    conic-gradient(from 134deg at 28% 6%,transparent,#ffd8c619 16deg,#fff1ec12 28deg,transparent 52deg),
+    conic-gradient(from 176deg at 72% 6%,transparent,#dfeaff19 24deg,#c1eaff0d 36deg,transparent 50deg);
+  mask-image:linear-gradient(#000 25%,transparent 84%);
 }
-.shark-view {
-  position: absolute;
-  inset: 0 0 58px;
-  cursor: grab;
-  touch-action: pan-y;
+.shark-lights::before,.shark-lights::after {
+  content:"";
+  position:absolute;
+  width:10%;height:1.3%;
+  top:5.4%;left:23%;
+  background:radial-gradient(ellipse,#fff 15%,#fff9 38%,transparent 65%) 0 0/16.6667% 100%;
+  filter:drop-shadow(0 0 8px #ffc2a0);
 }
-.shark-view:active { cursor: grabbing; }
-.shark-view img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 16px #0007);
+.shark-lights::after {left:67%;filter:drop-shadow(0 0 8px #acd2ff)}
+.shark-view {cursor:grab;touch-action:pan-y;bottom:64px}
+.shark-view:active {cursor:grabbing}
+.shark-view img {width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 16px #0007)}
+.fighter-canvas {width:100%!important;height:100%!important;position:absolute!important;inset:0}
+.shark-heading {position:absolute;top:max(50px,8%);left:7%;pointer-events:none}
+.shark-heading .eyebrow {color:#fd6a6d;letter-spacing:.24em}
+.shark-heading h2 {font-size:clamp(22px,2.25vw,42px);font-weight:850;letter-spacing:.035em}
+.technique-description {grid-area:2/1;padding-left:1vw;pointer-events:none}
+.move-display {
+  display:block;
+  font:italic 400 clamp(64px,8.2vw,158px)/.9 var(--display);
+  letter-spacing:-.015em;
+  color:#fff;
+  text-shadow:0 3px 24px #0005;
 }
-.fighter-canvas {
-  width: 100% !important;
-  height: 100% !important;
-  position: absolute !important;
-  inset: 0;
-  z-index: 1;
-}
-.technique-controls {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  position: absolute;
-  bottom: 10px;
-  left: 18px;
-  right: 18px;
-  z-index: 2;
-  font-size: 12px;
-  align-items: center;
-}
-.technique-controls button {
-  border: 1px solid #ffffff50;
-  min-height: 44px;
-  padding: 8px 12px;
-  background: #101012d9;
-  color: white;
-}
-.technique-controls label {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  color: #aaa;
-}
-.technique-controls select {
-  background: #252529;
-  color: white;
-  min-height: 44px;
-  padding: 6px;
-  border: 1px solid #ffffff25;
-}
-.technique-panel > .eyebrow {
-  margin-bottom: 25px;
-  color: #aaa;
-}
-.technique-options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-}
+.technique-description h3 {font-size:clamp(19px,2.1vw,36px);font-weight:800;margin:14px 0 6px}
+.technique-description p {font-size:clamp(12px,1vw,16px);color:#e3dde1;text-wrap:balance}
+.technique-panel {grid-area:2/3;align-self:center}
+.technique-panel > .eyebrow {display:flex;justify-content:space-between;margin-bottom:14px;color:#ddd}
+.technique-panel > .eyebrow span {font-variant-numeric:tabular-nums}
+.technique-options {display:grid;gap:6px}
 .technique-options button {
-  padding: 14px 16px;
-  background: transparent;
-  border: 1px solid #ffffff26;
-  color: #bbb;
-  text-align: left;
-  transition: 0.2s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  min-height:44px;
+  padding:clamp(6px,1.45svh,18px) 1vw;
+  border-left:2px solid #ffffff40;
+  background:#111117aa;
+  transition:background .18s,border-color .18s;
 }
-.technique-options button > span {
-  font-family: var(--display);
-  font-size: 27px;
-  display: block;
-  line-height: 1.1;
+.technique-options button span {font:400 clamp(20px,1.9vw,34px)/1.15 var(--display)}
+.technique-options button small {font-size:clamp(11px,.87vw,15px);font-weight:600}
+.technique-options button:hover {border-color:#fff;background:#393941}
+.technique-options button[aria-pressed="true"] {background:var(--red);border-color:#ff8787}
+.technique-controls {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  align-items:center;
+  grid-area:3/2;
+  align-self:end;
+  margin-bottom:20px;
+  font-size:13px;
 }
-.technique-options button small {
-  font-size: 10px;
-  display: block;
-  letter-spacing: 0.1em;
-  margin-top: 5px;
+.technique-controls :is(button,select) {
+  min-height:44px;
+  padding:0 16px;
+  color:#fff;
+  background:#131317e8;
+  border:1px solid #ffffff48;
+  color-scheme:dark;
+  cursor:pointer;
 }
-.technique-options button[aria-pressed="true"] {
-  background: var(--red);
-  border-color: var(--red);
-  color: white;
+.technique-controls :is(button,select):hover {border-color:#fff}
+.shark-hint {position:absolute;bottom:32px;left:7%;color:#e6e0e4;font-size:12px;letter-spacing:.1em;pointer-events:none}
+.technique-foot {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 8%;border-top:1px solid var(--line);color:#ccc;font-size:12px}
+.technique-foot a {color:white}
+.fighter-portrait {
+  display:grid;
+  align-items:center;
+  grid-template-columns: minmax(230px, 3fr) 4fr 3fr;
+  gap:clamp(10px,1.4vw,26px);
+  margin:0 auto clamp(30px,5vw,72px);
+  max-width:1180px;
+  border-top:1px solid var(--line);
+  padding-top:36px;
 }
-.technique-description {
-  margin-top: 25px;
+.fighter-portrait h3 {font-weight:850;font-size:clamp(34px,4vw,65px);margin:12px 0;line-height:1.3}
+.fighter-portrait .eyebrow {color:#ff6266}
+.fighter-portrait header p:last-child {font-size:14px;color:#ccc;line-height:2}
+.fighter-portrait :is(img,video) {display:block;width:100%;height:auto;object-fit:contain}
+.fighter-portrait video {aspect-ratio:9/16;background:#090909}
+@media (max-aspect-ratio: 6/5), (max-width: 800px) and (min-height: 541px) {
+  .technique-layout {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:98px 1fr 48px auto;
+    padding:0 4% max(16px,env(safe-area-inset-bottom));
+    min-height:540px;
+  }
+  .shark-heading {left:5%;top:42px}
+  .shark-heading h2 {font-size:clamp(20px,5.5vw,30px)}
+  .shark-heading .eyebrow {font-size:9px}
+  .technique-description {grid-area:auto;position:absolute;text-align:right;right:5%;top:40px}
+  .move-display {font-size:clamp(31px,7.4vw,48px)}
+  .technique-description h3 {font-size:14px;margin:3px 0 0}
+  .technique-description p {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .technique-stage {bottom:calc(146px + max(16px,env(safe-area-inset-bottom)))}
+  .technique-stage::after {background:linear-gradient(0deg,#09090c 0%,transparent 20%,transparent 90%,#09090c66)}
+  .shark-lights {inset:12% -28% 0}
+  .shark-view {top:90px;bottom:20px}
+  .shark-hint {bottom:calc(174px + max(16px,env(safe-area-inset-bottom)));left:0;width:100%;text-align:center;font-size:11px}
+  .technique-controls {grid-area:3/1/4/3;margin:0;gap:6px}
+  .technique-controls :is(button,select){padding:0 10px;font-size:12px}
+  .technique-panel {grid-area:4/1/5/3;margin-top:10px}
+  .technique-panel > .eyebrow {display:none}
+  .technique-options {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .technique-options button {flex-direction:column;gap:1px;padding:5px 0;justify-content:center;background:#222228;height:56px;border-left:0}
+  .technique-options button span {font-size:21px}
+  .technique-options button small {font-size:11px}
+  .technique-foot {padding:18px 5%;font-size:11px}
 }
-.technique-description h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
+@media (max-width:760px) {
+  .technique {scroll-margin-top:-25px}
+  .fighter-portrait {grid-template-columns:4fr 3fr;padding-top:24px}
+  .fighter-portrait header {grid-column:1/-1;margin-bottom:12px}
+  .fighter-portrait header p:last-child {font-size:13px}
 }
-.technique-description p,
-.technique-note {
-  font-size: 11px;
-  color: #aaa;
-  line-height: 2;
-}
-.technique-note {
-  margin-top: 22px;
-  color: #999;
-  font-size: 10px;
-}
-.technique-panel .text-link {
-  margin-top: 17px;
-  color: #ddd;
+@media (max-height:540px) and (min-aspect-ratio: 6/5) {
+  .technique-layout {min-height:350px;padding-inline:3%;grid-template-columns:23% 1fr 23%}
+  .technique-panel > .eyebrow, .shark-hint,.technique-description p {display:none}
+  .shark-heading {left:4%;top:32px}
+  .shark-heading h2 {font-size:18px}
+  .technique-description {align-self:center}
+  .move-display {font-size:7vw}
+  .technique-options {gap:3px}
+  .technique-options button {padding:3px 6px;min-height:42px}
+  .technique-options button span {font-size:17px}
+  .technique-options button small {font-size:10px}
+  .technique-controls {margin-bottom:5px;gap:4px}
+  .technique-controls :is(button,select) {font-size:11px;padding-inline:5px}
+  .shark-view {bottom:43px}
 }
 .coach-banner {
   position: relative;
@@ -1435,6 +1456,7 @@ body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-christmas .hcfx-d
 }
 .arena-footer nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 22px;
   font-size: 10px;
   color: #aaa;
@@ -1562,12 +1584,6 @@ body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-christmas .hcfx-d
   }
   .section-heading > p {
     font-size: 12px;
-  }
-  .technique-layout {
-    gap: 35px;
-  }
-  .technique-stage {
-    height: 470px;
   }
   .coach-roster {
     gap: 18px;
@@ -1809,33 +1825,6 @@ body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-christmas .hcfx-d
   .training-caption > a {
     display: inline-block;
     margin-top: 16px;
-  }
-  .technique-layout {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .technique-stage {
-    height: 420px;
-  }
-  .technique-options {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 7px;
-  }
-  .technique-options button {
-    padding: 12px 10px;
-  }
-  .technique-options button > span {
-    font-size: 24px;
-  }
-  .technique-options button small {
-    font-size: 9px;
-  }
-  .technique-panel > .eyebrow {
-    font-size: 8px;
-    margin-bottom: 15px;
-  }
-  .technique-note {
-    font-size: 10px;
   }
   .coach-banner-label {
     position: static;

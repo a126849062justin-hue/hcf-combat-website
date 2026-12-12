@@ -153,20 +153,9 @@ export default function Fighters() {
           </section>
           <section
             id="technique"
-            className="technique section chapter"
+            className="technique chapter"
             aria-labelledby="technique-heading"
           >
-            <Marker n="03" en="HCF SHARK" />
-            <div className="section-heading">
-              <h2 id="technique-heading">
-                小鯊上擂台
-              </h2>
-              <p>
-                選一個動作 看小鯊示範
-                <br />
-                拖曳轉換視角 或用慢速看細節
-              </p>
-            </div>
             <TechniqueExperience />
           </section>
           <section
@@ -304,6 +293,19 @@ export default function Fighters() {
                 也留下訓練 備戰與教練始終在身旁的證明
               </p>
             </div>
+            <article id="xiaofeng" aria-labelledby="xiaofeng-title" className="fighter-portrait">
+              <header>
+                <p className="eyebrow">HCF FIGHTER</p>
+                <h3 id="xiaofeng-title">選手小豐</h3>
+                <p>場邊的專注神情<br />擂台上留給鏡頭的一個讚</p>
+              </header>
+              <img src="/assets/training-20261212/xiaofeng-4547.webp" width="960" height="1280"
+                loading="lazy" decoding="async" alt="HCF 選手小豐在館內的側身照" />
+              <video controls playsInline muted preload="none" width="720" height="1280"
+                aria-label="小豐在新竹格鬥擂台上的短片"
+                poster="/assets/training-20261212/xiaofeng-4544.webp"
+                src="/assets/training-20261212/xiaofeng-4544.mp4" />
+            </article>
             <MomentsGallery />
           </section>
           <section
@@ -389,6 +391,9 @@ export default function Fighters() {
         </a>
         <p>新竹市北區林森路 301 號 2 樓</p>
         <nav aria-label="頁尾導覽">
+          <a href="/muaythai.html">泰拳課程</a>
+          <a href="/group-classes.html">團體課程</a>
+          <a href="/private-training.html">私人教練</a>
           <a href="/schedule.html">最新課表</a>
           <a href="/booking.html">預約體驗</a>
           <a href="/legal.html">隱私權政策</a>
