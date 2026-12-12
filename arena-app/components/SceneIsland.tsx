@@ -145,28 +145,62 @@ export function TechniqueExperience() {
     return () => clearTimeout(timer);
   }, [enabled, hasModel, failed, retired, onFailure]);
   const [fullscreen, setFullscreen] = useState(false);
-  const [canExpand, setCanExpand] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     const stage = ref.current;
-    setCanExpand(Boolean(document.fullscreenEnabled && stage?.requestFullscreen));
     const update = () => setFullscreen(document.fullscreenElement === stage);
     document.addEventListener("fullscreenchange", update);
     return () => document.removeEventListener("fullscreenchange", update);
   }, []);
-  async function toggleFullscreen() {
-    try {
-      if (document.fullscreenElement === ref.current) await document.exitFullscreen();
-      else await ref.current?.requestFullscreen();
-    } catch {
-      // Embedded browsers may deny fullscreen even when the API is present.
-      setCanExpand(false);
+  useEffect(() => {
+    const stage = ref.current;
+    if (!expanded || !stage) return;
+    // Keep a keyboard user in the same controls when the browser denies native fullscreen.
+    function keydown(e: KeyboardEvent) {
+      if (e.key === "Escape") setExpanded(false);
+      if (e.key !== "Tab") return;
+      const controls = stage!.querySelectorAll<HTMLElement>("button, select");
+      const first = controls[0], last = controls[controls.length - 1];
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
     }
+    stage.querySelector<HTMLElement>("[data-expand]")?.focus({ preventScroll: true });
+    document.addEventListener("keydown", keydown);
+    return () => document.removeEventListener("keydown", keydown);
+  }, [expanded]);
+  async function toggleFullscreen() {
+    const stage = ref.current;
+    if (!stage) return;
+    if (expanded) {
+      setExpanded(false);
+      requestAnimationFrame(() => stage.closest("#technique")?.scrollIntoView({ block: "start" }));
+      return;
+    }
+    if (document.fullscreenElement === stage) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (document.fullscreenEnabled && stage.requestFullscreen) {
+      try {
+        await stage.requestFullscreen();
+        return;
+      } catch {
+        // Some embedded browsers expose the API but refuse the request.
+      }
+    }
+    setExpanded(true);
   }
   const [name, label, detail] = techniques[index];
   const poster = ["jab", "cross", "hook", "lowkick", "knee", "elbow"][index];
   return (
     <>
-    <div className="technique-layout" ref={ref}>
+    <div className="technique-layout" ref={ref}
+      role={expanded ? "dialog" : undefined}
+      aria-modal={expanded || undefined}
+      aria-labelledby={expanded ? "technique-heading" : undefined}
+      data-lenis-prevent={expanded ? "" : undefined}>
       <header className="shark-heading">
         <p className="eyebrow">03　HCF SHARK</p>
         <h2 id="technique-heading">小鯊上擂台</h2>
@@ -218,8 +252,8 @@ export function TechniqueExperience() {
               </label>
             </>
           )}
-          {canExpand && <button type="button" onClick={toggleFullscreen}
-            aria-pressed={fullscreen}>{fullscreen ? "退出全螢幕" : "全螢幕"}</button>}
+          <button type="button" data-expand="" onClick={toggleFullscreen}
+            aria-pressed={fullscreen || expanded}>{fullscreen || expanded ? "退出全螢幕" : "全螢幕"}</button>
       </div>
       <div className="technique-panel">
         <p className="eyebrow">選擇動作<span>0{index + 1} / 06</span></p>

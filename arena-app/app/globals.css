@@ -723,6 +723,16 @@ body:has(.chapter-rail [href="#technique"][aria-current]) #hcfx-snow {opacity: .
   overflow:hidden;
 }
 .technique-layout:fullscreen {height:100%;min-height:0}
+html:has(.technique-layout[aria-modal]) {overflow:hidden}
+.technique:has(.technique-layout[aria-modal]) {padding-top:100svh}
+.technique-layout[aria-modal] {
+  position:fixed;
+  inset:0;
+  z-index:2147483647;
+  height:100dvh;
+  min-height:0;
+  overscroll-behavior:contain;
+}
 .technique-stage,.technique-stage::after,.shark-lights,.shark-view,.fighter-canvas {
   position:absolute;
   inset:0;
