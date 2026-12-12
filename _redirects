@@ -9,13 +9,13 @@
 /survey.html   /status   301!
 /survey        /status   301!
 
-# Retired standalone package page; keep existing bookmarks useful.
-/packages.html   /pricing   301
-/packages        /pricing   301
-
-# Retire the indexed planning mockup in favor of the actual price list.
-/plans-proposal.html   /pricing   301!
-/plans-proposal        /pricing   301!
+# Retired pricing and package URLs lead directly to the live schedule.
+/pricing.html          /schedule   301!
+/pricing               /schedule   301!
+/packages.html         /schedule   301!
+/packages              /schedule   301!
+/plans-proposal.html   /schedule   301!
+/plans-proposal        /schedule   301!
 
 # Retired coach story and digital card
 /story-mi.html   /team   301!

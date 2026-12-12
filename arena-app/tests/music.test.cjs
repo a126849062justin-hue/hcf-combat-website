@@ -105,7 +105,7 @@ function setup({ storage, blocked = false, random = 0.9 } = {}) {
             loc.pathname +
             '</title><link rel="canonical" href="' +
             url +
-            '"><a id="private" href="private-training.html">私人課</a><a id="anchor" href="#section">章節</a><a id="outside" href="https://lin.ee/test">LINE</a><a id="protected" href="group-feedback.html">回饋</a><a id="modified" href="pricing.html">價目</a><form action="https://example.com"></form><section id="section">訓練</section><video id="clip"></video>',
+            '"><a id="private" href="private-training.html">私人課</a><a id="anchor" href="#section">章節</a><a id="outside" href="https://lin.ee/test">LINE</a><a id="protected" href="group-feedback.html">回饋</a><a id="modified" href="schedule.html">課表</a><form action="https://example.com"></form><section id="section">訓練</section><video id="clip"></video>',
           { url, pretendToBeVisual: true, runScripts: "outside-only" },
         );
         children.push(d);

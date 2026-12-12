@@ -131,17 +131,32 @@ article.coach .cbtn{display:inline-block}
 <link rel="stylesheet" href="hcf-training-media.css?v=20261101">
 <link rel="stylesheet" href="hcf-clear-covers.css?v=20261101-clear2">
 <link rel="stylesheet" href="/hcf-image-framing.css?v=20261109-preview9">
+<style>
+/* Keep the artwork and its lettering clear of the fixed navigation and page title. */
+body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
+.team-cover.phero{display:block;min-height:0;padding-top:68px}
+.team-cover.phero::after{display:none}
+.team-posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.team-posters img{width:100%;height:auto}
+.team-cover .phero-in{padding:clamp(32px,5vw,72px) 24px 24px}
+.team-cover h1{font-size:clamp(28px,4vw,54px)}
+.team-cover h1 span{display:inline-block}
+.team-cover .phero-in p{max-width:42em}
+@media(max-width:640px){.team-posters{grid-template-columns:100%}}
+</style>
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
 </head>
 <body class="hcf-clear-cover" data-page="team">
 <header class="nav" id="nav"></header>
 
-<section class="phero hcf-uncropped-hero">
-  <div class="hcf-hero-photo"><img src="assets/covers/students-4649-960.webp" srcset="assets/covers/students-4649-480.webp 480w, assets/covers/students-4649-960.webp 960w" sizes="(max-width: 800px) 90vw, 480px" width="960" height="1280" alt="教練和三位學員拿著紅色卡片在 HCF 擂台上合照" fetchpriority="high" decoding="async"></div>
-  <div class="phero-ghost">COACHES</div>
+<section class="phero team-cover">
+  <div class="team-posters">
+    <img src="assets/coaches/huang-fight-1122.webp" srcset="assets/coaches/huang-fight-640.webp 640w, assets/coaches/huang-fight-1122.webp 1122w" sizes="(max-width: 640px) 100vw, 50vw" width="1122" height="1402" alt="黃謙和總教練 現役選手 泰拳專長" fetchpriority="high" decoding="async">
+    <img src="assets/coaches/kao-fight-1122.webp" srcset="assets/coaches/kao-fight-640.webp 640w, assets/coaches/kao-fight-1122.webp 1122w" sizes="(max-width: 640px) 100vw, 50vw" width="1122" height="1402" alt="高大可教練 現役選手 泰拳與纏抱專長" fetchpriority="high" decoding="async">
+  </div>
   <div class="phero-in">
     <div class="kicker">COACHING STAFF</div>
-    <h1>每一位教練 <br>都還站在<i>擂台上</i></h1>
+    <h1>每一位教練 <span>都還站在<i>擂台上</i></span></h1>
     <p>HCF 不請「退役講師」。帶你的每一個人，現在仍在比賽、仍在贏——他們教的，是上週才在擂台驗證過的東西。</p>
   </div>
 </section>

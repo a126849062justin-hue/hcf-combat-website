@@ -698,6 +698,15 @@ svg {
   color: #f16b6e;
   margin-bottom: 4px;
 }
+/* Give the interactive stage priority over the floating controls in chapter 03. */
+body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-christmas .hcfx-dock:not(:focus-within) {
+  visibility: hidden;
+}
+@media (max-width: 920px) {
+  body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-shark-assistant:not(:focus-within) {
+    display: none;
+  }
+}
 .technique {
   background: radial-gradient(ellipse at 20% 55%, #242125, #101011 60%);
   max-width: none;
@@ -737,6 +746,19 @@ svg {
   color: #ffffff0c;
   line-height: 1;
 }
+.shark-view {
+  position: absolute;
+  inset: 0 0 58px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.shark-view:active { cursor: grabbing; }
+.shark-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 16px #0007);
+}
 .fighter-canvas {
   width: 100% !important;
   height: 100% !important;
@@ -747,59 +769,34 @@ svg {
 .technique-controls {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: 8px;
   position: absolute;
-  bottom: 16px;
+  bottom: 10px;
   left: 18px;
   right: 18px;
   z-index: 2;
-  font-size: 10px;
+  font-size: 12px;
   align-items: center;
 }
 .technique-controls button {
   border: 1px solid #ffffff50;
-  padding: 8px 13px;
+  min-height: 44px;
+  padding: 8px 12px;
   background: #101012d9;
   color: white;
 }
 .technique-controls label {
   display: flex;
-  gap: 12px;
+  gap: 7px;
   align-items: center;
   color: #aaa;
 }
 .technique-controls select {
   background: #252529;
   color: white;
-  padding: 7px;
+  min-height: 44px;
+  padding: 6px;
   border: 1px solid #ffffff25;
-}
-.technique-placeholder {
-  height: 100%;
-  position: relative;
-  text-align: center;
-  display: grid;
-  place-items: center;
-}
-.technique-placeholder img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 38%;
-  opacity: 0.5;
-}
-.technique-placeholder > button {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #c81015;
-  border: 0;
-  color: white;
-  padding: 14px 20px;
-  font-size: 12px;
-  white-space: nowrap;
-  z-index: 2;
 }
 .technique-panel > .eyebrow {
   margin-bottom: 25px;

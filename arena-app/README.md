@@ -21,8 +21,8 @@ Netlify continues to deploy the root directory with the current setup.
 
 The build does not require a Next server or a hosting migration.
 Page copy, navigation, all 37 media records, and structured metadata are present in the exported HTML.
-Three.js loads separately near its scenes. On mobile and lower capability devices,
-3D waits for an explicit request. WebGL errors leave the scene poster and all normal content available.
+Three.js loads separately near its scenes. The gym requires a tap on smaller devices. The shark loads as its chapter approaches,
+with a manual start for reduced motion and data saving. WebGL errors leave the scene poster and all normal content available.
 
 ## Content and interactions
 
@@ -33,7 +33,7 @@ Three.js loads separately near its scenes. On mobile and lower capability device
 - `lib/moments.json` retains the original approved media inventory
 - `lib/schema.json` preserves the original 24 VideoObject records
 - `components/ArenaScene.tsx` contains the scroll camera, doors, lights, particles, and GLSL floor atmosphere
-- `components/FighterScene.tsx` and `lib/pose.ts` provide six stylized motion demonstrations
+- `components/FighterScene.tsx` and `lib/shark` use the HCF Combat 3D shark rig with six exported clips in the order of the movement selector. The model and six matching WebP stills live under `assets/arena`.
 - `components/Experience.tsx` owns GSAP, desktop Lenis, reduced motion, and page retirement
 - `lib/sound.ts` provides opt-in synthesized heartbeat, breathing, bell, and impact cues
 

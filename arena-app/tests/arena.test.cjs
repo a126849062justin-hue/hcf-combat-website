@@ -13,7 +13,6 @@ fs.mkdirSync(output, { recursive: true });
 for (const [from, to] of [
   ["components/Story.tsx", "Story.js"],
   ["components/Content.tsx", "Content.js"],
-  ["lib/pose.ts", "pose.js"],
   ["lib/store.ts", "store.js"],
   ["lib/sound.ts", "sound.js"],
 ]) {
@@ -177,20 +176,31 @@ test("comparison exposes a labeled range and keeps both real source images", asy
     await unmount();
   }
 });
-test("six movement paths are distinct finite and return to guard", () => {
-  const { fighterPose } = ar("./.test-build/pose.js");
+test("shark rig has all six finite motion loops and corresponding stills", async () => {
+  const clips = ar("./lib/shark/clips.json");
+  const { sampleClip, solve, place } = await import("../lib/shark/rig.js");
+  assert.deepEqual(clips.map(c => c.id), ["jab", "cross", "hook", "lowkick", "knee", "elbow"]);
   const peaks = new Set();
-  for (let move = 0; move < 6; move++) {
-    const guard = fighterPose(move, 0),
-      end = fighterPose(move, 1);
-    assert.deepEqual(guard.points, end.points);
-    assert(Math.abs(guard.turn - end.turn) < 1e-10);
-    peaks.add(JSON.stringify(fighterPose(move, 0.5)));
-    for (let time = 0; time < 2; time += 0.01)
-      for (const p of fighterPose(move, time).points)
-        for (const n of p) assert(Number.isFinite(n) && Math.abs(n) < 4);
+  for (const clip of clips) {
+    const sample = t => place(solve(sampleClip(clip, t)));
+    const start = sample(0), end = sample(1);
+    for (const name of ["pelvis", "lFist", "rFist", "lAn", "rAn"]) {
+      start[name].forEach((value, i) => assert(Math.abs(value - end[name][i]) < 1e-6));
+    }
+    peaks.add(JSON.stringify(sample(clip.impact)[clip.striker]));
+    for (let i = 0; i <= 100; i++) {
+      const joints = sample(i / 100);
+      assert(joints[clip.striker].every(n => Number.isFinite(n) && Math.abs(n) < 4));
+    }
+    assert(fs.existsSync(R + "/assets/arena/shark/" + clip.id + ".webp"));
   }
   assert.equal(peaks.size, 6);
+  const data = fs.readFileSync(R + "/assets/arena/hcf-shark-muaythai.glb");
+  assert.equal(data.toString("utf8", 0, 4), "glTF");
+  const gltf = JSON.parse(data.toString("utf8", 20, 20 + data.readUInt32LE(12)));
+  const bones = gltf.skins[0].joints.map(i => gltf.nodes[i].name);
+  for (const name of ["Hips", "Head", "LeftHand", "RightHand", "LeftFoot", "RightFoot", "SB_Rib1"])
+    assert(bones.includes(name), name);
 });
 test("Blender GLB has Draco compression original crest doors and ring meshes", () => {
   const b = fs.readFileSync(R + "/assets/arena/hcf-arena.glb");

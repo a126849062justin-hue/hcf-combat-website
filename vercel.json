@@ -8,7 +8,11 @@
     { "source": "/admin", "destination": "/backend/admin", "permanent": true },
     { "source": "/faq", "destination": "/", "permanent": true },
     { "source": "/survey", "destination": "/status", "permanent": true },
-    { "source": "/packages", "destination": "/pricing", "permanent": true },
-    { "source": "/plans-proposal", "destination": "/pricing", "permanent": true }
+    { "source": "/pricing", "destination": "/schedule", "permanent": true },
+    { "source": "/pricing.html", "destination": "/schedule", "permanent": true },
+    { "source": "/packages", "destination": "/schedule", "permanent": true },
+    { "source": "/packages.html", "destination": "/schedule", "permanent": true },
+    { "source": "/plans-proposal", "destination": "/schedule", "permanent": true },
+    { "source": "/plans-proposal.html", "destination": "/schedule", "permanent": true }
   ]
 }

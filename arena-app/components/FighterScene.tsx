@@ -1,186 +1,114 @@
 "use client";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Trail } from "@react-three/drei";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useArena } from "../lib/store";
-import { fighterPose } from "../lib/pose";
-const pairs = [
-  [0, 1],
-  [1, 2],
-  [3, 4],
-  [4, 5],
-  [6, 7],
-  [7, 8],
-  [9, 10],
-  [10, 11],
-];
-function Fighter({ active, low }: { active: boolean; low: boolean }) {
-  const bones = useRef<(THREE.Mesh | null)[]>([]),
-    joints = useRef<(THREE.Mesh | null)[]>([]),
-    gloves = useRef<(THREE.Mesh | null)[]>([]),
-    root = useRef<THREE.Group>(null),
-    phase = useRef(0),
-    last = useRef(-1);
-  const { invalidate } = useThree();
-  const vectors = useMemo(
-    () => ({
-      a: new THREE.Vector3(),
-      b: new THREE.Vector3(),
-      up: new THREE.Vector3(0, 1, 0),
-      delta: new THREE.Vector3(),
-    }),
-    [],
-  );
-  useEffect(() => useArena.subscribe(() => invalidate()), [invalidate]);
-  useFrame((_, dt) => {
-    const state = useArena.getState();
-    if (last.current !== state.technique) {
-      phase.current = 0;
-      last.current = state.technique;
-    }
-    if (active) phase.current += Math.min(dt, 0.05) * state.speed;
-    const pose = fighterPose(state.technique, phase.current);
-    if (root.current) root.current.rotation.y = -0.28 + pose.turn;
-    pairs.forEach(([a, b], i) => {
-      const mesh = bones.current[i];
-      if (!mesh) return;
-      vectors.a.fromArray(pose.points[a]);
-      vectors.b.fromArray(pose.points[b]);
-      vectors.delta.subVectors(vectors.b, vectors.a);
-      mesh.position.copy(vectors.a).add(vectors.b).multiplyScalar(0.5);
-      mesh.quaternion.setFromUnitVectors(
-        vectors.up,
-        vectors.delta.clone().normalize(),
-      );
-      mesh.scale.y = vectors.delta.length();
-    });
-    pose.points.forEach((p, i) => joints.current[i]?.position.fromArray(p));
-    gloves.current[0]?.position.fromArray(pose.points[2]);
-    gloves.current[1]?.position.fromArray(pose.points[5]);
-    gloves.current[2]?.position.fromArray(pose.points[11]);
-  });
-  return (
-    <group ref={root} position={[0, -1.2, 0]}>
-      <mesh position={[0, 1.68, 0]} scale={[1, 0.95, 0.7]}>
-        <capsuleGeometry args={[0.34, 0.55, 6, 12]} />
-        <meshStandardMaterial
-          color="#a6a6a6"
-          metalness={0.75}
-          roughness={0.28}
-        />
-      </mesh>
-      <mesh position={[0, 2.33, 0]} scale={[0.88, 1.13, 0.9]}>
-        <sphereGeometry args={[0.23, 16, 12]} />
-        <meshStandardMaterial
-          color="#a6a6a6"
-          metalness={0.8}
-          roughness={0.27}
-        />
-      </mesh>
-      <mesh position={[0, 1.17, 0]} scale={[1, 0.7, 0.75]}>
-        <sphereGeometry args={[0.38, 16, 12]} />
-        <meshStandardMaterial color="#151515" roughness={0.6} />
-      </mesh>
-      {pairs.map((_, i) => (
-        <mesh
-          key={i}
-          ref={(v) => {
-            bones.current[i] = v;
-          }}
-        >
-          <cylinderGeometry
-            args={[i < 4 ? 0.095 : 0.13, i < 4 ? 0.1 : 0.15, 1, 12]}
-          />
-          <meshStandardMaterial
-            color="#8b8e93"
-            metalness={0.7}
-            roughness={0.3}
-          />
-        </mesh>
-      ))}
-      {Array.from({ length: 12 }, (_, i) => (
-        <mesh
-          key={i}
-          ref={(v) => {
-            joints.current[i] = v;
-          }}
-        >
-          <sphereGeometry args={[i < 6 ? 0.105 : 0.14, 12, 8]} />
-          <meshStandardMaterial
-            color="#27282b"
-            metalness={0.6}
-            roughness={0.36}
-          />
-        </mesh>
-      ))}
-      {[0, 1, 2].map((i) => (
-        <Trail
-          key={i}
-          width={low ? 1 : 2.4}
-          length={3.5}
-          color="#ff1632"
-          attenuation={(t) => t * t}
-          decay={1.8}
-        >
-          <mesh
-            ref={(v) => {
-              gloves.current[i] = v;
-            }}
-            scale={i === 2 ? [0.65, 0.5, 1.3] : [0.95, 1, 0.95]}
-          >
-            <sphereGeometry args={[0.2, 16, 12]} />
-            <meshStandardMaterial
-              color="#c81015"
-              metalness={0.3}
-              roughness={0.3}
-            />
-          </mesh>
-        </Trail>
-      ))}
-      <mesh position={[0, 0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[1.8, 48]} />
-        <meshStandardMaterial
-          color="#222225"
-          metalness={0.55}
-          roughness={0.5}
-        />
-      </mesh>
-      <mesh position={[0, 0.027, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[1.73, 1.75, 64]} />
-        <meshBasicMaterial color="#c81015" />
-      </mesh>
-    </group>
-  );
-}
-export default function FighterScene({
-  active,
-  low,
-}: {
+import { loadShark, makeSharkFigure } from "../lib/shark/sharkFigure";
+import { lerpPose, sampleClip, place, solve } from "../lib/shark/rig";
+import clips from "../lib/shark/clips.json";
+
+type Model = Awaited<ReturnType<typeof loadShark>>;
+type SceneProps = {
   active: boolean;
   low: boolean;
-}) {
+  ready: () => void;
+  failed: () => void;
+};
+
+function Shark({ model, active, low, ready, failed }: SceneProps & { model: Model }) {
+  const { gl, invalidate, camera, size } = useThree();
+  const figure = useMemo(() => makeSharkFigure("A", model), [model]);
+  const index = useArena(s => s.technique);
+  const trail = useRef<THREE.Group>(null);
+  const state = useRef({
+    last: -1, elapsed: 0, shown: false,
+    previous: null as ReturnType<typeof sampleClip> | null,
+    pose: null as ReturnType<typeof sampleClip> | null,
+  });
+  useEffect(() => () => figure.dispose(), [figure]);
+  useEffect(() => {
+    gl.domElement.addEventListener("webglcontextlost", failed);
+    return () => gl.domElement.removeEventListener("webglcontextlost", failed);
+  }, [gl, failed]);
+  useLayoutEffect(() => {
+    // Allow room for the outstretched foot even on a narrow phone.
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.fov = Math.max(32, 2 * Math.atan(0.25 * size.height / size.width) * 180 / Math.PI);
+      camera.updateProjectionMatrix();
+    }
+    invalidate();
+  }, [camera, size.width, size.height, index, invalidate]);
+
+  useFrame((_, dt) => {
+    const s = state.current, clip = clips[index];
+    if (s.last !== index) {
+      s.previous = active ? s.pose : null;
+      s.elapsed = active ? 0 : clip.impact * clip.dur;
+      s.last = index;
+    }
+    if (active) s.elapsed += Math.min(dt, 0.05) * useArena.getState().speed;
+    const goal = sampleClip(clip, (s.elapsed / clip.dur) % 1);
+    const mix = Math.min(s.elapsed / 0.24, 1);
+    s.pose = s.previous && mix < 1
+      ? lerpPose(s.previous, goal, mix * mix * (3 - 2 * mix))
+      : goal;
+    const joints = place(solve(s.pose));
+    figure.update(joints);
+    trail.current?.position.fromArray(joints[clip.striker]);
+    if (!s.shown) {
+      s.shown = true;
+      ready();
+    }
+  });
+  return (
+    <>
+      <primitive object={figure.group} dispose={null} />
+      {active && !low && (
+        <Trail key={index} width={1.45} length={2.3} color="#ff283c" attenuation={(t) => t * t} decay={2}>
+          <group ref={trail} />
+        </Trail>
+      )}
+      <group rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh>
+          <circleGeometry args={[1.36, 80]} />
+          <meshStandardMaterial color="#242429" metalness={0.28} roughness={0.68} />
+        </mesh>
+        {[0.91, 1.25, 1.3].map((r, i) => (
+          <mesh key={r} position={[0, 0, 0.002]}>
+            <ringGeometry args={[r, r + (i === 1 ? 0.018 : 0.004), 96]} />
+            <meshBasicMaterial color={i === 1 ? "#e11b25" : "#60606a"} />
+          </mesh>
+        ))}
+      </group>
+    </>
+  );
+}
+
+export default function FighterScene(props: SceneProps) {
+  const { active, low, failed } = props;
+  const [model, setModel] = useState<Model | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadShark().then(m => { if (live) setModel(m); }).catch(() => { if (live) failed(); });
+    return () => { live = false; };
+  }, [failed]);
+  if (!model) return null;
   return (
     <Canvas
       className="fighter-canvas"
-      camera={{ position: [3, 1.2, 5.2], fov: 37 }}
+      camera={{ position: [-2.1, 1.48, 3.35], fov: 32, near: 0.1, far: 20 }}
       dpr={low ? 1 : [1, 1.5]}
       frameloop={active ? "always" : "demand"}
       gl={{ antialias: !low, alpha: true }}
     >
-      <ambientLight intensity={0.8} />
-      <hemisphereLight args={["#ffffff", "#281b21", 1.4]} />
-      <directionalLight position={[3, 4, 5]} intensity={5} />
-      <pointLight position={[-3, 2, 0]} intensity={32} color="#ff1430" />
-      <pointLight position={[1, 3, -2]} intensity={45} color="#bed4ff" />
-      <Fighter active={active} low={low} />
-      <OrbitControls
-        enableZoom={false}
-        enablePan={false}
-        minPolarAngle={0.7}
-        maxPolarAngle={1.6}
-        target={[0, 0.12, 0]}
-      />
+      <hemisphereLight args={["#ffffff", "#aaaccf", 1.45]} />
+      <directionalLight position={[-2, 5, 4]} intensity={3.1} />
+      <directionalLight position={[3, 2, 2]} color="#cee8ff" intensity={1.5} />
+      <directionalLight position={[1, 2, -3]} color="#ff3048" intensity={3.8} />
+      <Shark model={model} {...props} />
+      <OrbitControls enableZoom={false} enablePan={false}
+        minPolarAngle={1.12} maxPolarAngle={1.58} target={[0, 0.9, 0.1]} />
     </Canvas>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { Component, type ReactNode, useEffect, useRef, useState } from "react";
+import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useArena, techniques } from "../lib/store";
 const ArenaScene = dynamic(() => import("./ArenaScene"), {
   ssr: false,
@@ -12,11 +12,6 @@ const ArenaScene = dynamic(() => import("./ArenaScene"), {
 });
 const FighterScene = dynamic(() => import("./FighterScene"), {
   ssr: false,
-  loading: () => (
-    <div className="scene-loading" role="status">
-      動作準備中
-    </div>
-  ),
 });
 class SceneBoundary extends Component<
   { children: ReactNode; fallback: ReactNode; onError?: () => void },
@@ -132,80 +127,72 @@ export function TechniqueExperience() {
     speed = useArena((s) => s.speed);
   const [enabled, setEnabled] = useState(false);
   const [manualPlay, setManualPlay] = useState(false);
+  const [hasModel, setHasModel] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const onReady = useCallback(() => setHasModel(true), []);
+  const onFailure = useCallback(() => { setFailed(true); setHasModel(false); }, []);
   const playing = running && (motion || manualPlay);
   useEffect(() => {
     if (!motion) setManualPlay(false);
   }, [motion]);
   useEffect(() => {
-    if (visible && motion && !low) setEnabled(true);
-  }, [visible, motion, low]);
+    const n = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (visible && motion && !n.connection?.saveData) setEnabled(true);
+  }, [visible, motion]);
+  useEffect(() => {
+    if (!enabled || hasModel || failed || retired) return;
+    const timer = setTimeout(onFailure, 30000);
+    return () => clearTimeout(timer);
+  }, [enabled, hasModel, failed, retired, onFailure]);
+  const poster = ["jab", "cross", "hook", "lowkick", "knee", "elbow"][index];
   return (
     <div className="technique-layout" ref={ref}>
       <div className="technique-stage">
         <div className="technique-grid" aria-hidden="true" />
-        <span className="technique-index">0{index + 1}</span>
-        {enabled && !retired ? (
-          <SceneBoundary
-            fallback={
-              <div className="technique-placeholder">
-                觀察動作路徑
-                <br />
-                實際訓練由教練帶領
-              </div>
-            }
-          >
-            <FighterScene active={visible && playing} low={low} />
-          </SceneBoundary>
-        ) : (
-          <div className="technique-placeholder">
-            <img
-              src="/assets/huang-training/boxing-practice-665.webp"
-              alt="黃謙和教練在館內練習拳法"
-              width="665"
-              height="1182"
-              loading="lazy"
-            />
-            <button
-              type="button"
-              onClick={() => {
+        <span className="technique-index" aria-hidden="true">0{index + 1}</span>
+        <div className="shark-view" role="img" aria-label={`小鯊示範${techniques[index][1]}`}>
+          {!hasModel && (
+            <img src={`/assets/arena/shark/${poster}.webp`} alt="" width="640" height="640" loading="lazy" />
+          )}
+          {enabled && !failed && !retired && (
+            <SceneBoundary onError={onFailure} fallback={null}>
+              <FighterScene active={visible && playing} low={low} ready={onReady} failed={onFailure} />
+            </SceneBoundary>
+          )}
+        </div>
+        <div className="technique-controls">
+          {!enabled || failed ? (
+            <>
+              <button type="button" onClick={() => {
+                setFailed(false);
                 setEnabled(true);
                 setManualPlay(true);
                 useArena.getState().set({ running: true });
-              }}
-            >
-              開啟立體動作示意
-            </button>
-          </div>
-        )}
-        <div className="technique-controls">
-          <button
-            type="button"
-            disabled={!enabled}
-            aria-pressed={playing}
-            onClick={() => {
-              setManualPlay(true);
-              useArena.getState().set({ running: !playing });
-            }}
-          >
-            {playing ? "暫停動作" : "播放動作"}
-          </button>
-          <label>
-            播放速度
-            <select
-              value={speed}
-              onChange={(e) =>
-                useArena.getState().set({ speed: Number(e.target.value) })
-              }
-            >
-              <option value="0.65">慢速</option>
-              <option value="1">正常</option>
-              <option value="1.3">快速</option>
-            </select>
-          </label>
+              }}>{failed ? "重新載入 3D" : "開啟 3D 小鯊"}</button>
+              <span role="status">{failed ? "目前顯示動作圖" : "點選動作看示範圖"}</span>
+            </>
+          ) : !hasModel ? (
+            <span role="status">正在載入 3D 小鯊</span>
+          ) : (
+            <>
+              <button type="button" aria-pressed={playing} onClick={() => {
+                setManualPlay(true);
+                useArena.getState().set({ running: !playing });
+              }}>{playing ? "暫停動作" : "播放動作"}</button>
+              <label>
+                播放速度
+                <select value={speed} onChange={(e) => useArena.getState().set({ speed: Number(e.target.value) })}>
+                  <option value="0.65">慢速</option>
+                  <option value="1">正常</option>
+                  <option value="1.3">快速</option>
+                </select>
+              </label>
+            </>
+          )}
         </div>
       </div>
       <div className="technique-panel">
-        <p className="eyebrow">SIX MOVEMENTS ONE FOUNDATION</p>
+        <p className="eyebrow">HCF SHARK IN MOTION</p>
         <div
           className="technique-options"
           role="group"
@@ -228,7 +215,7 @@ export function TechniqueExperience() {
           <p>{techniques[index][2]}</p>
         </div>
         <p className="technique-note">
-          立體動作為風格化視覺示意
+          小鯊的動作為立體示意
           <br />
           實際站架 發力與安全細節請由教練現場帶領
         </p>
