@@ -1,9 +1,9 @@
-/* Schedule and pricing: original coach artwork, with readable copy on white. */
+/* Schedule and pricing: student photos, with readable copy on white. */
 .hcf-info-cover{background:#fff}
 .hcf-info-cover .phero{max-width:1360px;margin:0 auto;min-height:0;padding:116px 36px 54px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:32px;background:#fff;color:#273038;overflow:visible}
 .hcf-info-cover .phero::after,.hcf-info-cover .phero .glow{display:none}
-.hcf-info-cover .hcf-cover-photo{grid-column:2;grid-row:1;min-width:0}
-.hcf-info-cover .hcf-cover-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:8px}
+.hcf-info-cover .hcf-cover-photo{grid-column:2;grid-row:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,1vw,12px)}
+.hcf-info-cover .hcf-cover-photo img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:8px}
 .hcf-info-cover .phero-in{grid-column:1;grid-row:1;min-width:0;max-width:none;margin:0;padding:0}
 .hcf-info-cover .phero .kicker{color:#59656d;font-size:12px;letter-spacing:.16em}
 .hcf-info-cover .phero h1{font-family:var(--sans,'Noto Sans TC',sans-serif);font-size:clamp(30px,3.4vw,46px);line-height:1.35;letter-spacing:-.02em;margin-top:16px;color:#273038;opacity:1;animation:none}

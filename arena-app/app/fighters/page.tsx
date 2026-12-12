@@ -178,10 +178,21 @@ export default function Fighters() {
           >
             <div className="coach-banner">
               <img
-                src="/assets/covers/coaches-1280.webp"
-                width="1280"
-                height="720"
-                alt="HCF 教練高大可 黃謙和與小米的團隊合照"
+                src="/assets/covers/students-4649-960.webp"
+                srcSet="/assets/covers/students-4649-480.webp 480w, /assets/covers/students-4649-960.webp 960w"
+                sizes="(max-width: 1200px) 50vw, 600px"
+                width="960"
+                height="1280"
+                alt="教練和三位學員拿著紅色卡片在 HCF 擂台上合照"
+                loading="lazy"
+              />
+              <img
+                src="/assets/covers/students-4646-960.webp"
+                srcSet="/assets/covers/students-4646-480.webp 480w, /assets/covers/students-4646-960.webp 960w"
+                sizes="(max-width: 1200px) 50vw, 600px"
+                width="960"
+                height="1280"
+                alt="小學員坐在教練肩上一起在沙袋區合照"
                 loading="lazy"
               />
               <div className="coach-banner-label">
@@ -222,14 +233,6 @@ export default function Fighters() {
                     copy: "從自己的改變出發 陪伴每一位願意踏出第一步的人",
                     img: "/coach_kao.webp",
                     url: "/story-kao.html",
-                  },
-                  {
-                    n: "小米",
-                    en: "MI",
-                    role: "泰拳與肌力體能",
-                    copy: "把勇敢與溫柔帶進訓練 在每一次練習中找回力量",
-                    img: "/coach_mi.webp",
-                    url: "/story-mi.html",
                   },
                 ].map((c, i) => (
                   <a className={"coach"+(i===0?" head-coach-card":"")} href={c.url} key={c.n}>
