@@ -156,17 +156,15 @@ export default function Fighters() {
             className="technique section chapter"
             aria-labelledby="technique-heading"
           >
-            <Marker n="03" en="THE LANGUAGE OF MOVEMENT" />
+            <Marker n="03" en="HCF SHARK" />
             <div className="section-heading">
               <h2 id="technique-heading">
-                每個動作
-                <br />
-                都有它的語言
+                小鯊上擂台
               </h2>
               <p>
-                選擇一個動作 看見身體的移動路徑
+                選一個動作 看小鯊示範
                 <br />
-                再把畫面中的好奇 帶進真實訓練
+                拖曳轉換視角 或用慢速看細節
               </p>
             </div>
             <TechniqueExperience />
@@ -392,7 +390,7 @@ export default function Fighters() {
         <p>新竹市北區林森路 301 號 2 樓</p>
         <nav aria-label="頁尾導覽">
           <a href="/schedule.html">最新課表</a>
-          <a href="/pricing.html">課程方案</a>
+          <a href="/booking.html">預約體驗</a>
           <a href="/legal.html">隱私權政策</a>
         </nav>
         <small>HCF HSINCHU COMBAT 2026</small>

@@ -2,7 +2,7 @@
 
 Publish useful answers to a distinct student question. Do not produce near-duplicate location pages or promise ranking, health outcomes, or AI citations.
 
-1. Verify course prices and terms against the live pricing page and booking flow. Preserve the original publication date when updating an article. Headings use Traditional Chinese without punctuation.
+1. Verify course prices and terms against the current course pages and booking flow. Preserve the original publication date when updating an article. Headings use Traditional Chinese without punctuation.
 2. Use static visible HTML, a short answer, substantive examples, descriptive links, authentic images, and an explicit author and update date. Private inquiries go to `booking.html#private=unsure` or the supported form preference, not a new lead flow.
 3. Add title, description, absolute canonical URL, social metadata, BlogPosting and BreadcrumbList JSON-LD. Use `https://www.hsinchucombat.com/#organization` for HCF. Schema must match visible facts. Do not invent reviews or special AI schema.
 4. Add contextual links and update the knowledge collection ItemList to match its visible article cards. Update sitemap lastmod only for genuinely changed pages.

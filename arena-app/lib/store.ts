@@ -29,7 +29,7 @@ export const chapters = [
   ["arrival", "進場"],
   ["arena", "擂台"],
   ["training", "訓練"],
-  ["technique", "技術"],
+  ["technique", "小鯊"],
   ["coaches", "教練"],
   ["transformation", "蛻變"],
   ["records", "紀錄"],
