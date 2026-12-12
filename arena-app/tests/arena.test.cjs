@@ -309,6 +309,15 @@ test("pre-rendered page has complete chapters media metadata and valid local lin
   assert.equal(d.querySelectorAll(".moments-grid .moment").length, 37);
   assert.equal(d.querySelectorAll("#technique .technique-options button").length, 6);
   assert.equal(d.querySelectorAll('#technique .technique-options button[aria-pressed="true"]').length, 1);
+  const coaches = d.querySelectorAll("#coaches .coach-roster a");
+  assert.equal(coaches.length, 2);
+  for (const [i, id, profile] of [[0, "huang", "coach-huang"], [1, "kao", "story-kao"]]) {
+    const img = coaches[i].querySelector("img");
+    assert.equal(coaches[i].getAttribute("href"), `/${profile}.html`);
+    assert.equal(img.getAttribute("src"), `/assets/coaches/${id}-fight-1122.webp`);
+    assert(img.srcset.includes(`/assets/coaches/${id}-fight-640.webp 640w`));
+    assert(img.alt.includes(coaches[i].querySelector("h3").textContent));
+  }
   const portrait = d.querySelector("#xiaofeng");
   assert(portrait.querySelector("img[alt]"));
   const clip = portrait.querySelector("video[controls][playsinline][poster]");
