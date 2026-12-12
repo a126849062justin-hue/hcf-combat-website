@@ -2,6 +2,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/story-mi", "destination": "/team", "permanent": true },
+    { "source": "/card-mi", "destination": "/team", "permanent": true },
     { "source": "/classes", "destination": "/courses", "permanent": true },
     { "source": "/admin", "destination": "/backend/admin", "permanent": true },
     { "source": "/faq", "destination": "/", "permanent": true },

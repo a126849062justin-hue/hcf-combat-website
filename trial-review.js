@@ -24,7 +24,7 @@
   if(qp.get('name'))document.getElementById('f_name').value=qp.get('name');
   var TYPEMAP={group:'團體課體驗 $400',private:'私人教練體驗 1 堂',p1:'私人教練體驗 1 堂',deep1:'私教深度體驗・第 1 堂',deep2:'私教深度體驗・第 2 堂'};
   var t=Object.hasOwn(TYPEMAP,qp.get('type'))?TYPEMAP[qp.get('type')]:null; if(t){var r=form.querySelector('input[name="體驗類型"][value="'+t+'"]');if(r)r.checked=true;}
-  var COACHMAP={huang:'黃謙和總教練',kao:'高大可教練',mi:'小米教練'};
+  var COACHMAP={huang:'黃謙和總教練',kao:'高大可教練'};
   var c=Object.hasOwn(COACHMAP,qp.get('coach'))?COACHMAP[qp.get('coach')]:null; if(c){var cr=form.querySelector('input[name="帶課教練"][value="'+c+'"]');if(cr)cr.checked=true;}
   var d=new Date();document.getElementById('f_date').value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
 

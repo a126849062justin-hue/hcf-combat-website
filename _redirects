@@ -16,3 +16,9 @@
 # Retire the indexed planning mockup in favor of the actual price list.
 /plans-proposal.html   /pricing   301!
 /plans-proposal        /pricing   301!
+
+# Retired coach story and digital card
+/story-mi.html   /team   301!
+/story-mi   /team   301!
+/card-mi.html   /team   301!
+/card-mi   /team   301!

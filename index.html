@@ -117,6 +117,7 @@ a{color:inherit;text-decoration:none}
 .fcard:hover{transform:translateY(-10px) rotate(0)}
 .fcard .ph{height:240px;overflow:hidden}
 .fcard .ph img{width:100%;height:100%;object-fit:cover}
+.fcard[href="team.html"] .ph img{object-fit:cover;object-position:center 23%}
 .fcard .bd{padding:14px 16px 16px;border-top:3px solid var(--red)}
 .fcard .bd b{font-family:var(--serif);font-weight:900;font-size:1.35rem}
 .fcard .bd span{display:block;font-family:var(--en);font-size:.64rem;letter-spacing:.26em;color:var(--ink3);margin-top:3px}
@@ -327,95 +328,6 @@ a{color:inherit;text-decoration:none}
   *{animation-duration:.01s!important;transition-duration:.01s!important}
 }
 
-/* ----- 你為什麼來（沈浸影片選擇・淺色）----- */
-.gv{position:relative;scroll-margin-top:84px;padding:clamp(60px,8vw,92px) 22px;background:#FFFFFF;background-image:radial-gradient(rgba(17,17,17,.05) 1px,transparent 1px);background-size:22px 22px;overflow:hidden}
-.gv-in{max-width:1180px;margin:0 auto}
-.gv-head{text-align:center;max-width:700px;margin:0 auto 34px}
-.gv-head p{color:var(--ink2);line-height:1.9;margin-top:14px}
-.gv-stage{position:relative;display:flex;gap:6px;height:clamp(460px,72svh,660px);border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(17,17,17,.2);background:#000}
-.gvp{position:relative;flex:1;overflow:hidden;cursor:pointer;transition:flex .6s cubic-bezier(.35,0,.15,1);min-width:0}
-.gvp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease,filter .5s ease}
-.gvp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.12) 0%,transparent 32%,rgba(6,6,8,.4) 62%,rgba(6,6,8,.94));transition:.5s}
-.gv-stage.ready .gvp:not(.active) video{filter:grayscale(.5) brightness(.45)}
-.gvp.active{flex:3.1}
-.gvp.active video{transform:scale(1.04)}
-.gvp .lab{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:22px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
-.gvp .en{font-family:var(--tech);letter-spacing:.2em;font-size:.62rem;color:#F09595;font-weight:600;white-space:nowrap}
-.gvp .nm{font-family:var(--serif);font-weight:900;font-size:clamp(1.2rem,1.9vw,1.7rem);margin-top:5px;text-shadow:0 3px 16px rgba(0,0,0,.7);white-space:nowrap}
-.gvp .det{max-height:0;overflow:hidden;opacity:0;transition:.45s;width:100%;max-width:360px}
-.gvp .det .dl{font-size:.86rem;color:#efece4;margin-top:9px;line-height:1.6}
-.gvp .det .rt{font-size:.72rem;color:#dcdcd4;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.22)}
-.gvp .det .rt s{text-decoration:none;color:#F09595;margin:0 3px}
-.gvp .det .pk{margin-top:14px;background:var(--red);color:#fff;font-weight:900;font-size:.86rem;padding:11px 24px;border-radius:8px;box-shadow:0 12px 28px rgba(200,16,21,.5)}
-.gvp .det .pk:hover{background:#fff;color:var(--red)}
-.gvp.active .det{max-height:220px;opacity:1;margin-top:4px}
-.gvp.active .nm{font-size:clamp(1.5rem,2.4vw,2rem)}
-.gvp:not(.active) .nm{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.08em;position:absolute;left:50%;bottom:18px;transform:translateX(-50%)}
-.gvp:not(.active) .en{opacity:0}
-.gv-stage.revealed .gvp:not(.chosen){flex:0;opacity:0}
-.gvp.chosen{flex:1!important}
-.gvp.chosen video{filter:none!important}
-.gvp.chosen .lab{opacity:0}
-.gv-result{position:absolute;left:0;right:0;bottom:0;z-index:20;background:#F5F6F7;border-top:3px solid var(--red);border-radius:18px 18px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.4);padding:24px clamp(20px,4vw,40px) 28px;transform:translateY(101%);transition:transform .55s cubic-bezier(.3,0,.15,1);max-height:66%;overflow:auto}
-.gv-stage.revealed .gv-result{transform:none}
-.gv-result .rk{font-family:var(--en);letter-spacing:.2em;font-size:.64rem;color:var(--red);font-weight:600}
-.gv-result h3{font-family:var(--serif);font-weight:900;font-size:clamp(1.4rem,3vw,2rem);margin:5px 0 2px;color:var(--ink)}
-.gv-result h3 i{font-style:normal;color:var(--red)}
-.gv-result .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.gv-result .meta .m{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;font-size:.84rem;color:var(--ink2)}
-.gv-result .meta .m b{color:var(--ink)}
-.gv-result .path{display:flex;gap:0;margin:16px 0 0;flex-wrap:wrap}
-.gv-result .pn{flex:1;min-width:132px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:9px;padding:12px 14px;position:relative}
-.gv-result .pn+.pn{margin-left:24px}
-.gv-result .pn+.pn::before{content:"→";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:900}
-.gv-result .pn .s{font-family:var(--en);font-size:.58rem;letter-spacing:.12em;color:var(--red);font-weight:700}
-.gv-result .pn .t{font-weight:700;font-size:.92rem;margin-top:2px;color:var(--ink)}
-.gv-result .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
-.gv-result .b1{background:var(--red);color:#fff;font-weight:900;font-size:.96rem;padding:14px 28px;border-radius:9px;box-shadow:0 14px 30px rgba(200,16,21,.28);transition:.2s}
-.gv-result .b1:hover{background:var(--redD)}
-.gv-result .again{font-size:.84rem;color:var(--ink3);text-decoration:underline;background:none;cursor:pointer;border:0;font-family:inherit}
-.gv-hint{text-align:center;margin-top:13px;font-family:var(--tech);letter-spacing:.16em;font-size:.68rem;color:var(--ink3);transition:opacity .4s}
-.gv-stage.ready ~ .gv-hint,.gv-stage.revealed ~ .gv-hint{opacity:0}
-.gv-fight{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--carbon);color:#fff;border-radius:12px;padding:22px 28px;position:relative;overflow:hidden}
-.gv-fight::before{content:"FIGHT";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-family:var(--en);font-weight:700;font-size:clamp(3rem,7vw,5rem);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.08);pointer-events:none}
-.gv-fight .fb-tx{position:relative;z-index:1}
-.gv-fight .fb-tx b{font-family:var(--serif);font-weight:900;font-size:1.2rem}
-.gv-fight .fb-tx span{display:block;color:#bdbdbd;font-size:.86rem;margin-top:4px}
-.gv-fight a{position:relative;z-index:1;background:var(--red);color:#fff;font-weight:900;padding:12px 22px;border-radius:6px;white-space:nowrap;transition:.25s}
-.gv-fight a:hover{background:#fff;color:var(--red)}
-.gv-dots{display:none}
-@media(max-width:760px){
-  /* 行動版：直式影片・左右滑動一次看一個（peek 下一張＋圓點指示）；結果用底部彈出面板 */
-  .gv-stage{flex-direction:row;height:auto;gap:0;background:transparent;box-shadow:none;border-radius:0;
-    overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;padding:2px 0}
-  .gv-stage::-webkit-scrollbar{display:none}
-  .gvp{flex:0 0 84%;scroll-snap-align:center;aspect-ratio:3/4;min-height:0;margin-right:12px;
-    border-radius:18px;overflow:hidden;box-shadow:0 16px 36px rgba(17,17,17,.2)}
-  .gvp:last-of-type{margin-right:0}
-  .gvp.active{flex:0 0 84%!important}   /* 手機輪播不放大，避免卡片一直開合 */
-  .gvp::after{background:linear-gradient(180deg,rgba(6,6,8,.14),transparent 34%,rgba(6,6,8,.4) 62%,rgba(6,6,8,.94))}
-  .gvp video{filter:none!important;transform:none!important;object-position:center 26%!important}
-  .gvp .lab{align-items:flex-start;text-align:left;padding:18px 20px 20px}
-  .gvp .en{opacity:1!important;font-size:.66rem}
-  .gvp .nm{writing-mode:horizontal-tb!important;text-orientation:mixed;position:static!important;transform:none!important;font-size:1.7rem!important;margin-top:3px}
-  .gvp .det{max-height:none!important;opacity:1!important;margin-top:14px}
-  .gvp .det .dl{display:block;color:#eae7df;font-size:.82rem}
-  .gvp .det .rt{display:none}
-  .gvp .det .pk{margin-top:12px;box-shadow:0 8px 20px rgba(200,16,21,.5)}
-  .gv-stage.revealed{overflow:hidden}
-  .gv-stage.revealed .gvp{flex:0 0 84%!important;opacity:1}
-  .gv-stage.revealed::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:990}
-  .gv-result{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:82svh;border-radius:20px 20px 0 0;z-index:1000;box-shadow:0 -18px 50px rgba(0,0,0,.5)}
-  .gv-result .path{flex-direction:column}
-  .gv-result .pn+.pn{margin-left:0;margin-top:20px}
-  .gv-result .pn+.pn::before{left:50%;top:-18px;transform:translateX(-50%) rotate(90deg)}
-  .gv-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
-  .gv-dots i{width:8px;height:8px;border-radius:50%;background:rgba(17,17,17,.22);transition:.25s;cursor:pointer}
-  .gv-dots i.on{background:var(--red);width:22px;border-radius:5px}
-}
-@media(prefers-reduced-motion:reduce){.gvp,.gvp video,.gv-result{transition:none!important}}
-
 .cb-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--line,#E5E5E5);background:#fff}.cb-chips button{border:1.5px solid var(--red,#C81015);color:var(--red,#C81015);background:#fff;font-family:inherit;font-weight:700;font-size:.76rem;padding:5px 11px;border-radius:999px;cursor:pointer;transition:.2s}.cb-chips button:hover{background:var(--red,#C81015);color:#fff}
 .cb-social{display:flex;gap:6px;padding:8px 10px 10px;background:#fff;border-top:1px solid var(--line,#E5E5E5)}
 .cb-social a{flex:1;text-align:center;font-family:var(--en,Oswald,sans-serif);font-weight:700;font-size:.72rem;letter-spacing:.06em;color:#555;background:#f1f1f1;padding:7px 0;border-radius:8px;text-decoration:none;transition:.2s}
@@ -569,32 +481,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .mnav-social a[data-s="line"]:hover,.fin-social .fs-ic[data-s="line"]:hover,.mnav-social a[data-s="line"]:active{background:none!important;color:#06C755!important;border-color:transparent!important}
 .mnav-social{gap:6px}.fin-social{gap:6px}
 
-/* 選手故事：小米 */
-.act-mi{position:relative;background:linear-gradient(180deg,#0c0908,#15100e);color:#fff;padding:110px 0;overflow:hidden}
-.act-mi .in{max-width:var(--maxw,1160px);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.05fr 1fr;gap:46px;align-items:center}
-.act-mi .kicker{color:#F09595}
-.act-mi h2{color:#fff}
-.act-mi h2 i{font-style:normal;color:var(--red,#C81015)}
-.act-mi p{color:#d3ccc4;margin-top:16px;max-width:520px;line-height:2}
-.act-mi .quote{color:#f5c451;font-family:var(--serif,serif);font-weight:700;font-size:1.15rem;border-left:4px solid var(--red,#C81015);padding-left:16px}
-.act-mi .vis{position:relative;padding:0 6% 30px 0;perspective:900px;overflow:visible}
-.act-mi .vis .now{transform-origin:70% 50%;will-change:transform,filter;transition:transform .08s linear,filter .12s linear;position:relative;z-index:2}
-.act-mi .vis.impact .now{animation:miJab .5s cubic-bezier(.2,.9,.25,1)}
-@keyframes miJab{0%{filter:brightness(1)}22%{transform:scale(1.5) translateX(-2%) rotateY(-6deg);filter:brightness(1.35) contrast(1.08)}55%{transform:scale(1.32)}100%{filter:brightness(1)}}
-.act-mi .vis .punch-glow{position:absolute;z-index:1;top:44%;left:62%;width:60%;height:60%;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(200,16,21,.75),rgba(200,16,21,.25) 45%,transparent 70%);filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .15s,transform .1s}
-.act-mi .vis .punch-ring{position:absolute;z-index:3;top:44%;left:62%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.2);border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
-.act-mi .vis.impact .punch-ring{animation:miShock .55s ease-out}
-@keyframes miShock{0%{opacity:.9;transform:translate(-50%,-50%) scale(.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
-.act-mi .vis .now{width:100%;border-radius:8px;display:block;box-shadow:0 30px 70px rgba(0,0,0,.6)}
-.act-mi .vis .then{position:absolute;left:-14px;bottom:0;width:40%;border:5px solid #fff;border-radius:3px;transform:rotate(-5deg);box-shadow:0 18px 40px rgba(0,0,0,.6)}
-.act-mi .vis .then-lbl{position:absolute;left:-6px;bottom:-16px;background:var(--red,#C81015);color:#fff;font-family:var(--en,Oswald);font-weight:700;letter-spacing:.14em;font-size:.68rem;padding:5px 12px;transform:rotate(-5deg);z-index:3}
-@media(min-width:881px){.act-mi .vis{padding-right:0;margin-right:-10%}.act-mi .vis .now{width:120%}}
-@media(max-width:880px){.act-mi{padding:80px 0}.act-mi .in{grid-template-columns:1fr;gap:26px}
-/* 行動版：整張小米照滿版融進背景 */
-.act-mi .vis{padding:0;max-width:none;margin:0 -24px;width:calc(100% + 48px);overflow:hidden}
-.act-mi .vis .now{border-radius:0;box-shadow:none!important;-webkit-mask-image:radial-gradient(135% 78% at 66% 42%,#000 42%,rgba(0,0,0,.55) 66%,transparent 84%);mask-image:radial-gradient(135% 78% at 66% 42%,#000 42%,rgba(0,0,0,.55) 66%,transparent 84%)}
-.act-mi .vis .then{width:34%;left:8px;bottom:14px}.act-mi .vis .then-lbl{left:14px;bottom:-2px}
-.act-mi .vis .punch-glow{top:42%;left:66%}.act-mi .vis .punch-ring{top:42%;left:66%}}
 </style>
 <link rel="canonical" href="https://www.hsinchucombat.com/">
 <meta name="theme-color" content="#0c0a09">
@@ -708,8 +594,6 @@ body .svtab,body .vtab-wrap{display:none!important}
 <style id="hcf-home-coach-desktop-alignment">
 @media(min-width:881px){
  #actK .a2-in,#act2 .a2-in{max-width:none;margin-inline:0;text-align:left}
- /* Move only Mi's copy out of the centered container while preserving her photo placement. */
- #actMi .body{transform:translateX(min(0px,calc((var(--maxw,1160px) - 100vw)/2)));text-align:left}
 }
 </style>
 <link rel="stylesheet" href="/hcf-image-framing.css?v=20261109-preview9">
@@ -823,120 +707,6 @@ body .svtab,body .vtab-wrap{display:none!important}
     <div class="hcf-media-copy"><span class="hcf-media-label">PRIVATE COACHING / 看得見的指導</span><h2 id="coaching-preview-title">想有一位教練<br>專心帶你練</h2><p>從站姿、出拳到踢腿，把每一個動作拆開練習。一個人想慢慢學、兩個人想一起練，或團課時間難配合，都可以先問。</p><p class="hcf-media-price">一對一體驗 <strong>NT$1,400</strong>／60 分鐘</p><a class="hcf-media-cta" href="booking.html#private=unsure" data-intent="private">先問私教費用與時段 <span aria-hidden="true">→</span></a><a class="hcf-media-text-link" href="private-training.html#private-class-scenes">先看看教練怎麼帶 →</a><p class="hcf-media-note">兒少或親子同行，可先告知年齡與需求，由教練確認適合安排。</p></div>
   </div>
 </section>
-<!-- 第二幕 -->
-
-<!-- 五大目標 怎麼練最快 -->
-<section class="gv" id="goals5">
-  <div class="gv-in">
-    <div class="gv-head rv">
-      <div class="kicker" style="justify-content:center">WHY YOU'RE HERE / 你為什麼來</div>
-      <h2 class="h2">先別急著看課表<br>哪一個<i>是現在的你</i></h2>
-      <p>把影片滑過看看，點一個最像你的場景，我直接幫你把路排好。</p>
-    </div>
-
-    <div class="gv-stage" id="gvStage">
-      <div class="gvp" data-i="0">
-        <video src="goal_start.mp4" poster="gc_p3.jpg" muted loop playsinline preload="none" aria-label="完全新手上課實況"></video>
-        <div class="lab">
-          <span class="en">START · 完全新手</span><span class="nm">完全沒經驗</span>
-          <div class="det"><div class="dl">沒底子也能從新手團課開始；想多些個別指導，也可選私教。</div>
-            <div class="rt">選擇入門方式<s>→</s>體驗<s>→</s>持續練習</div>
-            <button class="pk" type="button" data-pick="0">這就是我 →</button></div>
-        </div>
-      </div>
-      <div class="gvp" data-i="1">
-        <video src="goal_shred.mp4" poster="gc_p4.jpg" muted loop playsinline preload="none" aria-label="泰拳燃脂打靶實況"></video>
-        <div class="lab">
-          <span class="en">SHRED · 減脂減重</span><span class="nm">想瘦、想流汗</span>
-          <div class="det"><div class="dl">不想再跑跑步機。一堂約 600–800 大卡，看得到改變。</div>
-            <div class="rt">泰拳燃脂<s>→</s>打靶<s>→</s>體能</div>
-            <button class="pk" type="button" data-pick="1">這就是我 →</button></div>
-        </div>
-      </div>
-      <div class="gvp" data-i="2">
-        <video src="goal_skill.mp4" poster="gc_p1.jpg" muted loop playsinline preload="none" aria-label="泰拳技術訓練實況"></video>
-        <div class="lab">
-          <span class="en">SKILL · 學技術</span><span class="nm">想學真功夫</span>
-          <div class="det"><div class="dl">拳腿膝肘、防守步法——從會打，到真的懂泰拳。</div>
-            <div class="rt">基本技術<s>→</s>組合防守<s>→</s>距離</div>
-            <button class="pk" type="button" data-pick="2">這就是我 →</button></div>
-        </div>
-      </div>
-      <div class="gvp" data-i="3">
-        <video src="goal_release.mp4" poster="gc_p2.jpg" muted loop playsinline preload="none" aria-label="下班紓壓打靶實況"></video>
-        <div class="lab">
-          <span class="en">RELEASE · 下班紓壓</span><span class="nm">想把壓力打掉</span>
-          <div class="det"><div class="dl">下班 60 分鐘，把今天的壓力，全部留在靶上。</div>
-            <div class="rt">熱身<s>→</s>技術<s>→</s>打靶爽練</div>
-            <button class="pk" type="button" data-pick="3">這就是我 →</button></div>
-        </div>
-      </div>
-      <div class="gv-result" id="gvResult" aria-live="polite"></div>
-    </div>
-    <div class="gv-dots" id="gvDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="gv-hint" id="gvHint">← 滑動切換 · 點你最像的場景 →</div>
-
-    <div class="gv-fight rv">
-      <div class="fb-tx">
-        <b>想認真打、站上擂台？</b>
-        <span>進階對打 → Clinch → 戰術 → 備賽，選手路線由總教練親自帶、限量名額。</span>
-      </div>
-      <a href="group-classes.html">看選手／進階路線 →</a>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  var stage=document.getElementById('gvStage');if(!stage)return;
-  var panels=[].slice.call(stage.querySelectorAll('.gvp'));
-  var result=document.getElementById('gvResult'),hint=document.getElementById('gvHint');
-  var vids=[].slice.call(stage.querySelectorAll('video'));
-  var hover=matchMedia('(hover:hover)').matches;
-  var DATA=[
-    {rh:'從<i>零</i>，穩穩開始',coach:'小米教練',steps:['$400 體驗課','2 堂私教入門','加入團課'],cta:'預約新手體驗'},
-    {rh:'把身體，<i>練回來</i>',coach:'高大可教練',steps:['泰拳燃脂團課','私人打靶','體能＋進度追蹤'],cta:'預約減脂體驗'},
-    {rh:'從會打，到<i>懂泰拳</i>',coach:'黃謙和 總教練',steps:['基本技術','組合＋防守','距離 Timing'],cta:'預約技術體驗'},
-    {rh:'把壓力，<i>留在靶上</i>',coach:'任一教練皆可',steps:['熱身','基本技術','打靶＋沙包'],cta:'預約紓壓體驗'}
-  ];
-  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-  function setActive(i){stage.classList.add('ready');panels.forEach(function(p,k){p.classList.toggle('active',k===i)});}
-  function clearActive(){stage.classList.remove('ready');panels.forEach(function(p){p.classList.remove('active')});}
-  panels.forEach(function(p,k){
-    if(hover)p.addEventListener('mouseenter',function(){if(!stage.classList.contains('revealed'))setActive(k)});
-    p.addEventListener('click',function(e){
-      if(e.target.closest('.pk'))return;if(stage.classList.contains('revealed'))return;
-      p.classList.contains('active')?clearActive():setActive(k);
-    });
-  });
-  if(hover)stage.addEventListener('mouseleave',function(){if(!stage.classList.contains('revealed'))clearActive();});
-  stage.addEventListener('click',function(e){var b=e.target.closest('.pk');if(!b)return;confirm(+b.dataset.pick);});
-  function confirm(i){
-    var d=DATA[i];panels.forEach(function(p,k){p.classList.toggle('chosen',k===i)});
-    var steps=d.steps.map(function(t,n){return '<div class="pn"><div class="s">STEP '+(n+1)+'</div><div class="t">'+esc(t)+'</div></div>'}).join('');
-    result.innerHTML='<div class="rk">你的路線</div><h3>+d rh+</h3>'
-      +'<div class="meta"><span class="m">建議教練 <b>'+esc(d.coach)+'</b></span></div>'
-      +'<div class="path">'+steps+'</div>'
-      +'<div class="acts"><a class="b1" href="booking.html">'+esc(d.cta)+' →</a><button class="again" type="button" id="gvAgain">← 換一個看看</button></div>';
-    stage.classList.add('revealed');
-    document.getElementById('gvAgain').addEventListener('click',function(){stage.classList.remove('revealed');clearActive();result.innerHTML='';});
-  }
-  /* 只在進入視窗時才播放，離開暫停（省效能/流量） */
-  var io=new IntersectionObserver(function(es){es.forEach(function(en){
-    vids.forEach(function(v){if(en.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}else v.pause();});
-  })},{threshold:.25});
-  io.observe(stage);
-  /* 行動版輪播圓點：偵測目前置中的那張＋點圓點捲動 */
-  var dots=[].slice.call(document.querySelectorAll('#gvDots i'));
-  if(dots.length){
-    var pio=new IntersectionObserver(function(es){es.forEach(function(en){
-      if(en.isIntersecting){var idx=panels.indexOf(en.target);dots.forEach(function(d,k){d.classList.toggle('on',k===idx)});}
-    })},{root:stage,threshold:.6});
-    panels.forEach(function(p){pio.observe(p)});
-    dots.forEach(function(d,i){d.addEventListener('click',function(){panels[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});});});
-  }
-})();
-</script>
-
 <aside class="first-visit-callout"><b>準備踏出第一步？</b><p>從報到到上課，先用四個步驟認識第一次來 HCF 的流程。</p><a href="first-time-muay-thai-guide.html">第一次來館導覽 →</a></aside>
 <!-- 首頁教練故事 -->
 <section class="hcf-discovery" aria-labelledby="discovery-title"><div class="wrap">
@@ -984,29 +754,6 @@ body .svtab,body .vtab-wrap{display:none!important}
     </div>
   </div>
 </section>
-
-
-
-<!-- 選手故事：小米 -->
-<section class="act-mi" id="actMi">
-  <div class="in">
-    <div class="body">
-      <div class="kicker">FIGHTER STORY / 選手故事</div>
-      <h2 class="h2">小米教練<br>從<i>谷底</i>到<i>擂台</i></h2>
-      <p>重度憂鬱、暴食厭食、躁鬱——她曾一年有一半時間在強制住院。直到戴上拳套、第一次揮拳打中的那一刻，內心那攤死水，開始流動。</p>
-      <p class="quote">「泰拳之於我，看似暴力的勇敢心，是最強壯的溫柔和愛。」</p>
-      <a class="a2-btn" href="story-mi.html">看小米的完整故事 →</a>
-    </div>
-    <div class="vis">
-      <span class="punch-glow" aria-hidden="true"></span>
-      <span class="punch-ring" aria-hidden="true"></span>
-      <img class="now" src="mi-fighter.jpg" alt="小米教練 戰鬥形象" loading="lazy" decoding="async">
-      <img class="then" src="mi-life.jpg" alt="小米 蛻變前的日常" loading="lazy" decoding="async">
-      <span class="then-lbl">曾經 · 62kg</span>
-    </div>
-  </div>
-</section>
-
 <section class="hcf-venue hcf-venue-home" id="venue-tour" data-venue-carousel aria-labelledby="venue-title" aria-roledescription="照片輪播">
   <div class="hcf-venue-shell">
     <span class="hcf-venue-kicker">INSIDE HCF</span>
@@ -1384,7 +1131,7 @@ var cards=[
  ['course_sc.jpg','肌力體能','STRENGTH','strength.html'],
  ['assets/training/partner-footwork.webp','團體課程','GROUP CLASSES','group-classes.html'],
  ['assets/training/coached-padwork.webp','私人課程','PRIVATE 1:1','private-training.html'],
- ['assets/covers/coaches-1280.webp','教練團隊','COACHES','team.html']
+ ['assets/covers/students-4649-480.webp','教練團隊','COACHES','team.html']
 ];
 var ft=document.getElementById('ftrack'),html='';
 cards.concat(cards).forEach(function(c){
@@ -1557,33 +1304,6 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
 </script>
 <script>
-/* 小米形象照：拳頭朝觀看者衝出(捲動猛烈放大+紅光+衝擊波+滑鼠3D傾斜) */
-(function(){var sec=document.getElementById('actMi');if(!sec)return;var now=sec.querySelector('.now'),vis=sec.querySelector('.vis'),glow=sec.querySelector('.punch-glow');if(!now)return;
-var rx=0,ry=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function upd(){var r=sec.getBoundingClientRect();var d=Math.abs((r.top+r.height/2)-innerHeight/2)/innerHeight;var prog=Math.max(0,Math.min(1,1-d));
-  var e=prog*prog;/* ease-in：越近爆發越快 */
-  var sc=1+e*0.55;/* 放大到 1.55 拳頭破框貼臉 */
-  now.style.transform='scale('+sc.toFixed(3)+') rotateY('+ry.toFixed(1)+'deg) rotateX('+rx.toFixed(1)+'deg)';
-  now.style.filter='brightness('+(1+e*0.18).toFixed(2)+') contrast('+(1+e*0.06).toFixed(2)+')';
-  now.style.boxShadow='0 '+(30+e*40)+'px '+(70+e*60)+'px rgba(0,0,0,.6), 0 0 '+(e*90).toFixed(0)+'px rgba(200,16,21,'+(e*0.55).toFixed(2)+')';
-  if(glow){glow.style.opacity=(e*0.9).toFixed(2);glow.style.transform='translate(-50%,-50%) scale('+(0.3+e*1.1).toFixed(2)+')';}
-}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-/* 進入中央觸發一次「刺拳」衝擊(閃光+衝擊波)，離開後可再觸發 */
-if(!reduce&&'IntersectionObserver'in window){var armed=true;
-  new IntersectionObserver(function(es){es.forEach(function(en){
-    if(en.isIntersecting&&en.intersectionRatio>0.6&&armed){armed=false;vis.classList.remove('impact');void vis.offsetWidth;vis.classList.add('impact');setTimeout(function(){vis.classList.remove('impact');},600);}
-    if(en.intersectionRatio<0.15)armed=true;
-  });},{threshold:[0,0.15,0.6]}).observe(sec);
-}
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&vis){
-  vis.addEventListener('pointermove',function(e){var r=vis.getBoundingClientRect();ry=((e.clientX-r.left)/r.width-.5)*-12;rx=((e.clientY-r.top)/r.height-.5)*9;upd();});
-  vis.addEventListener('pointerleave',function(){rx=0;ry=0;upd();});
-  /* 點一下 = 再補一拳 */
-  vis.addEventListener('click',function(){vis.classList.remove('impact');void vis.offsetWidth;vis.classList.add('impact');setTimeout(function(){vis.classList.remove('impact');},600);});
-}
-})();
-
 /* 總教練形象照：出拳破框衝出(捲動放大+紅光+衝擊波+滑鼠3D傾斜) */
 (function(){var sec=document.getElementById('act2');if(!sec)return;var cut=sec.querySelector('.cut'),vis=sec.querySelector('.a2-vis'),glow=sec.querySelector('.a2-glow');if(!cut||!vis)return;
 var rx=0,ry=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;

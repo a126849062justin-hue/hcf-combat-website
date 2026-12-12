@@ -859,16 +859,16 @@ svg {
 }
 .coach-banner {
   position: relative;
-  max-width: 1800px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1200px;
   margin: 0 auto;
-  overflow: hidden;
+  gap: 4px;
 }
 .coach-banner > img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16/8;
-  object-fit: cover;
-  object-position: center 35%;
 }
 .coach-banner-label {
   position: absolute;
@@ -892,24 +892,22 @@ svg {
 }
 .coach-roster {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 940px;
+  margin-inline: auto;
   gap: 30px;
 }
 .coach-photo {
   position: relative;
-  aspect-ratio: 3/3.8;
+  aspect-ratio: 4/5;
   overflow: hidden;
   background: #eae8e6;
 }
 .coach-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-  transition: transform 0.6s;
-}
-.coach:hover .coach-photo img {
-  transform: scale(1.03);
+  object-fit: contain;
+  object-position: center;
 }
 .coach-photo > span {
   position: absolute;
@@ -1842,14 +1840,13 @@ svg {
   .technique-note {
     font-size: 10px;
   }
-  .coach-banner > img {
-    aspect-ratio: 1.15;
-    object-position: 58% 50%;
-  }
   .coach-banner-label {
-    left: 20px;
-    bottom: 18px;
-    padding: 13px 17px;
+    position: static;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
   }
   .coach-banner-label span {
     font-size: 18px;
@@ -1865,9 +1862,6 @@ svg {
     display: grid;
     grid-template-columns: 43% 57%;
     align-items: center;
-  }
-  .coach-photo {
-    aspect-ratio: 3/4.2;
   }
   .coach-photo > span {
     font-size: 22px;
@@ -2211,4 +2205,4 @@ svg {
   margin: 10px 0;
 }
 
-.head-coach-card .coach-photo{background:#fff;aspect-ratio:1122/1402}.head-coach-card .coach-photo img{object-fit:contain;object-position:center}.head-coach-card:hover .coach-photo img{transform:none}
+.head-coach-card .coach-photo{background:#fff}
