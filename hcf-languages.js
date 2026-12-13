@@ -83,7 +83,8 @@
       if (!field && (active === 'en' || active === 'ko')) {
         const inline = el => el?.matches?.('b,strong,i,em,a,span,small,mark,u');
         if (inline(node.previousSibling) && /^[\p{L}\d]/u.test(shown)) shown = ' ' + shown;
-        if (inline(node.nextSibling) && /[\p{L}\d]$/u.test(shown)) shown += ' ';
+        if ((inline(node.nextSibling) && /[\p{L}\d]$/u.test(shown)) ||
+            (node.nextSibling?.nodeName === 'BR' && !/\s$/.test(shown))) shown += ' ';
       }
     }
     if (!record) originals.set(node, record = Object.create(null));
@@ -232,13 +233,24 @@
   function start() {
     if (!document.querySelector('.arena-header')) return mount();
     // Let React claim the server-rendered nodes before changing the fighters page.
-    const until = performance.now() + 3000;
-    function ready() {
-      if (root.classList.contains('arena-motion') || document.querySelector('.chapter-rail [aria-current]') ||
-          performance.now() >= until) mount();
-      else setTimeout(ready, 50);
+    // The rail already has aria-current in the HTML, so it is not a hydration signal.
+    // The motion class is set by the arena's client effect. Allow a load fallback
+    // for visitors who have reduced motion enabled or a blocked renderer.
+    const ready = new MutationObserver(() => {
+      if (root.classList.contains('arena-motion')) finish();
+    });
+    let timer;
+    function finish() {
+      ready.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener('load', fallback);
+      mount();
     }
-    ready();
+    function fallback() { timer = setTimeout(finish, 1000); }
+    if (root.classList.contains('arena-motion')) return finish();
+    ready.observe(root, {attributes:true, attributeFilter:['class']});
+    if (document.readyState === 'complete') fallback();
+    else window.addEventListener('load', fallback, {once:true});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once: true});
   else start();

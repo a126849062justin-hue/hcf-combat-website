@@ -128,3 +128,26 @@ test('late responses cannot overwrite the latest choice and failed downloads are
   assert.equal(d.documentElement.lang,'ko');
   w.close();
 });
+
+test('the server-rendered chapter rail alone must not trigger early translation', async () => {
+  const {w,d} = await setup('<body><header class="arena-header"></header><nav class="chapter-rail"><a aria-current="location">進場</a></nav></body>', 'en');
+  assert.equal(d.querySelector('#hcf-languages'),null);
+  assert.equal(d.querySelector('nav a').textContent,'進場');
+  d.documentElement.classList.add('arena-motion');
+  await tick();
+  assert.equal(d.querySelector('nav a').textContent,'Enter');
+  assert.equal(d.querySelectorAll('#hcf-languages button').length,5);
+  w.close();
+});
+
+test('all translated prices preserve the original amounts and language packs have matching keys', () => {
+  for (const code of codes) {
+    assert.deepEqual(Object.keys(packs[code]).sort(),Object.keys(packs.en).sort());
+    for (const [source,value] of Object.entries(packs[code])) {
+      assert.ok(value.trim(),source);
+      for (const match of source.matchAll(/\$([\d,]+)/g)) {
+        assert.ok(value.replace(/[.,\s]/g,'').includes(match[1].replaceAll(',','')),source+' '+code);
+      }
+    }
+  }
+});
