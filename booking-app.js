@@ -44,6 +44,7 @@
       var row = document.createElement('div'), label = document.createElement('dt'), value = document.createElement('dd');
       label.textContent = entry[0].replace(/_/g, '｜'); value.textContent = entry[1]; row.append(label, value);
       var input = Array.from(form.elements).find(function (el) { return el.name === entry[0] && !el.disabled; });
+      if (input && !input.matches('select, input[type=radio], input[type=checkbox]')) value.setAttribute('translate', 'no');
       if (input) {
         var edit = document.createElement('button'); edit.type = 'button'; edit.className = 'edit-answer'; edit.textContent = '修改'; edit.setAttribute('aria-label', '修改' + label.textContent);
         edit.addEventListener('click', function () {

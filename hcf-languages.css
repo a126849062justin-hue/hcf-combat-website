@@ -1,0 +1,93 @@
+/* One row in normal page flow. Keep the language names in their own scripts. */
+#hcf-languages {
+  box-sizing:border-box;
+  display:flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(2px,1vw,16px);
+  width:100%;
+  height:44px;
+  background:#111215;
+  color:#fff;
+  position:relative;
+  z-index:100;
+  font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Noto Sans TC",sans-serif;
+  letter-spacing:normal;
+  text-align:center;
+  text-transform:none;
+  isolation:isolate;
+}
+#hcf-languages svg { flex:none; color:#c4c6cc; margin-right:4px; }
+#hcf-languages button {
+  box-sizing:border-box;
+  position:relative;
+  flex:none;
+  padding:0 clamp(6px,1vw,15px);
+  min-width:44px;
+  height:44px;
+  margin:0;
+  border:none;
+  border-radius:0;
+  background:transparent;
+  font:inherit;
+  color:#d2d3d6;
+  text-transform:none;
+  letter-spacing:normal;
+  cursor:pointer;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+#hcf-languages button[aria-pressed=true], #hcf-languages button:hover { background:#28292e; color:white; }
+#hcf-languages button[aria-pressed=true]::after {
+  position:absolute;
+  content:"";
+  inset:auto 0 0;
+  height:3px;
+  background:#ef272f;
+}
+#hcf-languages button:focus-visible { outline:2px solid white; outline-offset:-4px; }
+#hcf-languages[aria-busy=true] button { cursor:progress; }
+#hcf-languages [role=status]:not(:empty) {
+  position:absolute;
+  top:100%;
+  background:#a50912;
+  padding:8px 14px;
+  color:white;
+  z-index:1;
+}
+html body header#nav.hcf-language-nav,html body .hcfx-lights { top:var(--hcf-language-offset,0px); }
+html body .arena-header { top:44px; }
+body.hcf-language-card { padding-top:66px; position:relative; }
+.hcf-language-card #hcf-languages { position:absolute; inset:0 0 auto; }
+body.hcf-audio-host #hcf-languages { display:none!important; }
+@media(max-width:420px) {
+  #hcf-languages { gap:1px; font-size:13px; }
+  #hcf-languages button { padding-inline:7px; }
+}
+@media(max-width:350px) {
+  #hcf-languages svg { display:none; }
+  #hcf-languages button { padding-inline:5px; }
+}
+
+/* Let longer labels wrap while retaining the original display fonts and imagery. */
+html[data-hcf-translated] body { overflow-wrap:anywhere; }
+html[data-hcf-translated] :is(h1,h2,h3,h4,p,li,label,button,a,legend,dt,dd) {
+  word-break:normal;
+  letter-spacing:normal;
+}
+html[data-hcf-translated] :is(h1,h2,h3) { text-wrap:balance; }
+html[data-hcf-translated] :is(.nav-links,.mnav) a[data-en]::before { display:none!important; }
+html[data-hcf-translated] #nav .nav-links { gap:clamp(8px,1.06vw,21px); }
+html[data-hcf-translated] #nav .nav-links a { font-size:clamp(12px,1vw,15px); letter-spacing:0; white-space:nowrap; }
+html[data-hcf-translated] #nav .ndd-m { width:max-content; }
+html[data-hcf-translated] :is(.mcta,.nav-in,.hd-in,.arena-header) a { line-height:1.25; }
+html[data-hcf-translated] :is(.nav-in,.hd-in) button { line-height:1.25; }
+html[data-hcf-translated] :is(.hero,.phero,.gh,.ph2) h1 { font-size:clamp(33px,5vw,76px); line-height:1.12; }
+html[data-hcf-translated] :is(.hero,.phero,.gh,.ph2) h1 :is(i,em,b,span) { white-space:normal; }
+html[lang=th] :is(h1,h2,h3,h4,li,p,label,button,legend) { line-height:1.45; }
+@media(max-width:760px) {
+  html[data-hcf-translated] :is(.hero,.phero,.gh,.ph2) h1 { font-size:clamp(29px,8vw,48px); }
+  html[data-hcf-translated] .mcta a { white-space:normal; font-size:12px; text-align:center; }
+  html[data-hcf-translated] :is(.nav-in,.hd-in) .btn { padding-inline:10px; font-size:13px; white-space:normal; }
+}
