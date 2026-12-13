@@ -124,6 +124,8 @@
 <link rel="stylesheet" href="hcf-info-covers.css?v=20261212">
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
 <link rel="stylesheet" href="hcf-course-guide.css?v=20261212">
+<link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261213" defer></script>
 </head>
 <body class="hcf-light-cover hcf-info-cover" data-page="sched">
 <header class="nav" id="nav"></header>
@@ -277,7 +279,7 @@ function render(){
   days.forEach(d=>{
     const items=[];d.times.forEach((t,ti)=>{const c=d.src[ti][d.col];if(c&&(f==='all'||f===c.cat))items.push({t,c});});
     if(!items.length)return;
-    h+=`<div class="mday"><div class="dh"><b>${d.z}</b><span>${d.en}</span></div>`;
+    h+=`<div class="mday"><div class="dh" data-weekday="${d.z}"><b>${d.z}</b><span>${d.en}</span></div>`;
     items.forEach(({t,c})=>{h+='<div class="mrow">'+tcol(t)+card(c)+'</div>';});
     h+='</div>';
   });
@@ -308,7 +310,7 @@ function hcfToday(){
   });
   const zh=['週一','週二','週三','週四','週五','週六','週日'][idx];
   document.querySelectorAll('.mday .dh').forEach(dh=>{
-    if(dh.querySelector('b').textContent===zh){
+    if(dh.dataset.weekday===zh){
       const t=document.createElement('span');t.className='tbg';t.textContent='TODAY';dh.appendChild(t);
       dh.closest('.mday').style.order='-1';
     }

@@ -136,7 +136,7 @@
 #skLb p{color:#ddd;font-size:.95rem;text-align:center}
 #skLb .x{position:absolute;top:18px;right:22px;color:#fff;font-size:1.6rem;font-weight:900}
 .fgal figure{cursor:zoom-in}
-/* 金句逐字浮現 */
+/* 按句顯示 讓翻譯保留完整語意 */
 .qband blockquote span{opacity:0;transform:translateY(14px);display:inline-block;transition:opacity .5s,transform .5s}
 .qband.lit blockquote span{opacity:1;transform:none}
 .kao-ring{padding:64px 24px;background:#fff;color:var(--ink);scroll-margin-top:88px}
@@ -160,6 +160,8 @@
 <link rel="stylesheet" href="hcf-clear-covers.css?v=20261101-clear2">
 <link rel="stylesheet" href="/hcf-image-framing.css?v=20261109-preview9">
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
+<link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261213" defer></script>
 </head>
 <body class="hcf-clear-cover" data-page="home">
 <header class="nav" id="nav"></header>
@@ -403,10 +405,10 @@
     },{threshold:.5}).observe(ba);
   }
 
-  /* 金句逐字浮現 */
+  /* 按句顯示 讓翻譯保留完整語意 */
   var q=document.querySelector('.qband blockquote');
   if(q){
-    q.innerHTML=q.innerHTML.replace(/<[^>]+>|([^<>\s])/g,function(m,ch){return ch?'<span>'+ch+'</span>':m;});
+    q.innerHTML=q.innerHTML.replace(/<[^>]+>|([^<>\s]+)/g,function(m,ch){return ch?'<span>'+ch+'</span>':m;});
     var sp=q.querySelectorAll('span');
     sp.forEach(function(x,i){x.style.transitionDelay=(i*28)+'ms'});
     new IntersectionObserver(function(es){
