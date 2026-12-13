@@ -698,15 +698,17 @@ svg {
   color: #f16b6e;
   margin-bottom: 4px;
 }
-/* Chapter 03 uses the full viewport. Keep seasonal controls off the ring. */
-body:has(.chapter-rail [href="#technique"][aria-current]) :is(#hcf-christmas .hcfx-dock, .arena-mobile-cta):not(:focus-within) {
+/* Keep floating widgets clear of the ring and printed coach names. */
+body:has(.chapter-rail [href="#technique"][aria-current]) .arena-mobile-cta:not(:focus-within),
+body:has(.chapter-rail :is([href="#technique"],[href="#coaches"])[aria-current]) #hcf-christmas .hcfx-dock:not(:focus-within) {
   visibility: hidden;
 }
-body:has(.chapter-rail [href="#technique"][aria-current]) #hcf-shark-assistant:not(:focus-within) {
+body:has(.chapter-rail :is([href="#technique"],[href="#coaches"])[aria-current]) #hcf-shark-assistant:not(:focus-within) {
   display: none !important;
 }
-body:has(.chapter-rail [href="#technique"][aria-current]) #hcfx-snow {opacity: .18}
-.technique {scroll-margin-top:-90px;background:#0b0b0f}
+body:has(.chapter-rail :is([href="#technique"],[href="#coaches"])[aria-current]) #hcfx-snow {opacity: .18}
+.technique, .coaches {scroll-margin-top:-90px}
+.technique {background:#0b0b0f}
 .technique-layout {
   isolation:isolate;
   position:relative;
@@ -865,7 +867,7 @@ html:has(.technique-layout[aria-modal]) {overflow:hidden}
   .technique-foot {padding:18px 5%;font-size:11px}
 }
 @media (max-width:760px) {
-  .technique {scroll-margin-top:-25px}
+  .technique, .coaches {scroll-margin-top:-25px}
   .fighter-portrait {grid-template-columns:4fr 3fr;padding-top:24px}
   .fighter-portrait header {grid-column:1/-1;margin-bottom:12px}
   .fighter-portrait header p:last-child {font-size:13px}
@@ -918,46 +920,45 @@ html:has(.technique-layout[aria-modal]) {overflow:hidden}
   line-height: 1.4;
   margin-top: 7px;
 }
+.coaches > .section {
+  padding-block: clamp(40px, 6svh, 72px);
+}
+.coaches :is(.chapter-marker, .section-heading, .coach-roster) {
+  max-width: 940px;
+  margin-inline: auto;
+}
+.coaches .chapter-marker {margin-bottom: 18px}
+.coaches .section-heading {margin-bottom: 26px}
+@media (min-width: 761px) {
+  .coaches .section-heading h2 span {margin-left: .25em}
+}
 .coach-roster {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 940px;
-  margin-inline: auto;
   gap: 30px;
 }
 .coach-photo {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  background: #eae8e6;
-}
-.coach-photo img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
+  height: auto;
 }
-.coach-photo > span {
-  position: absolute;
-  left: 15px;
-  top: 10px;
-  font-family: var(--display);
-  font-size: 32px;
-  color: #191919;
+.coach-meta {
+  position: relative;
+  padding: 21px 0;
+  border-bottom: 1px solid var(--line);
 }
-.coach-photo > svg {
+.coach-meta > svg {
   position: absolute;
-  bottom: 14px;
-  right: 14px;
+  top: 25px;
+  right: 0;
   background: var(--red);
   width: 40px;
   height: 40px;
   padding: 9px;
   stroke: white;
 }
-.coach-meta {
-  padding: 21px 0;
-  border-bottom: 1px solid var(--line);
+.coach:is(:hover, :focus-visible) .coach-meta {
+  border-color: var(--red);
 }
 .coach-meta small {
   font-size: 10px;
@@ -976,10 +977,10 @@ html:has(.technique-layout[aria-modal]) {overflow:hidden}
   color: #888;
 }
 .coach-meta p {
-  color: #aaa;
-  font-size: 11px;
-  line-height: 2;
-  margin-top: 18px;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 10px;
 }
 .transformation {
   background: #f2f0ed;
@@ -1850,41 +1851,17 @@ html:has(.technique-layout[aria-modal]) {overflow:hidden}
   .coach-banner-label strong {
     font-size: 18px;
   }
+  .coaches .section-heading {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .coaches .section-heading h2 {font-size: clamp(24px, 7.2vw, 36px)}
+  .coaches .section-heading h2 span {display: block}
+  .coaches .text-link {margin-top: 0; gap: 6px}
   .coach-roster {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-  .coach {
-    display: grid;
-    grid-template-columns: 43% 57%;
-    align-items: center;
-  }
-  .coach-photo > span {
-    font-size: 22px;
-    left: 10px;
-    top: 7px;
-  }
-  .coach-photo > svg {
-    width: 30px;
-    height: 30px;
-    padding: 7px;
-    bottom: 10px;
-    right: 10px;
-  }
-  .coach-meta {
-    padding: 16px 0 16px 22px;
-    border: 0;
-  }
-  .coach-meta h3 {
-    font-size: 24px;
-  }
-  .coach-meta p {
-    font-size: 11px;
-    margin-top: 13px;
-  }
-  .coach-meta small,
-  .coach-meta > span {
-    font-size: 8px;
   }
   .transformation-layout {
     grid-template-columns: 1fr;
@@ -2200,5 +2177,3 @@ html:has(.technique-layout[aria-modal]) {overflow:hidden}
   color: #d6d1d1;
   margin: 10px 0;
 }
-
-.head-coach-card .coach-photo{background:#fff}

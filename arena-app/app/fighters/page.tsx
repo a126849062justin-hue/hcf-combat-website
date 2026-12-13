@@ -163,6 +163,60 @@ export default function Fighters() {
             className="coaches chapter"
             aria-labelledby="coaches-heading"
           >
+            <div className="section">
+              <Marker n="04" en="MEET YOUR CORNER" />
+              <div className="section-heading">
+                <h2 id="coaches-heading">
+                  帶你練的<span>也走過這條路</span>
+                </h2>
+                <a className="text-link" href="/team.html">
+                  認識完整教練團隊 <Arrow />
+                </a>
+              </div>
+              <div className="coach-roster">
+                {[
+                  {
+                    n: "黃謙和",
+                    en: "HUANG CHIEN HO",
+                    role: "總教練",
+                    copy: "從基本拳腿到擂台經驗 陪你把每個細節練進身體",
+                    poster: "/assets/coaches/huang-fight",
+                    alt: "黃謙和總教練泰拳賽事海報",
+                    url: "/coach-huang.html",
+                  },
+                  {
+                    n: "高大可",
+                    en: "KAO DA KE",
+                    role: "泰拳教練",
+                    copy: "從自己的改變出發 陪伴每一位願意踏出第一步的人",
+                    poster: "/assets/coaches/kao-fight",
+                    alt: "高大可教練泰拳纏抱賽事海報",
+                    url: "/story-kao.html",
+                  },
+                ].map((c) => (
+                  <a className="coach" href={c.url} key={c.n}>
+                    <img
+                      className="coach-photo"
+                      src={`${c.poster}-1122.webp`}
+                      srcSet={`${c.poster}-640.webp 640w, ${c.poster}-1122.webp 1122w`}
+                      sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1100px) calc(43vw - 9px), min(calc(40vw - 15px), 455px)"
+                      width="1122"
+                      height="1402"
+                      alt={c.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="coach-meta">
+                      <Arrow />
+                      <small>{c.role}</small>
+                      <h3>{c.n}</h3>
+                      <span>{c.en}</span>
+                      <p>{c.copy}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
             <div className="coach-banner">
               <img
                 src="/assets/covers/students-4649-960.webp"
@@ -189,59 +243,6 @@ export default function Fighters() {
                   <br />
                   我們都在
                 </strong>
-              </div>
-            </div>
-            <div className="section">
-              <Marker n="04" en="MEET YOUR CORNER" />
-              <div className="section-heading">
-                <h2 id="coaches-heading">
-                  帶你練的
-                  <br />
-                  也走過這條路
-                </h2>
-                <a className="text-link" href="/team.html">
-                  認識完整教練團隊 <Arrow />
-                </a>
-              </div>
-              <div className="coach-roster">
-                {[
-                  {
-                    n: "黃謙和",
-                    en: "HUANG CHIEN HO",
-                    role: "總教練",
-                    copy: "從基本拳腿到擂台經驗 陪你把每個細節練進身體",
-                    img: "/assets/coaches/huang-head-coach-20261109-1200.webp",
-                    url: "/coach-huang.html",
-                  },
-                  {
-                    n: "高大可",
-                    en: "KAO DA KE",
-                    role: "泰拳教練",
-                    copy: "從自己的改變出發 陪伴每一位願意踏出第一步的人",
-                    img: "/coach_kao.webp",
-                    url: "/story-kao.html",
-                  },
-                ].map((c, i) => (
-                  <a className={"coach"+(i===0?" head-coach-card":"")} href={c.url} key={c.n}>
-                    <div className="coach-photo">
-                      <img
-                        src={c.img}
-                        alt={c.n + "教練形象照"}
-                        width="600"
-                        height="900"
-                        loading="lazy"
-                      />
-                      <span>0{i + 1}</span>
-                      <Arrow />
-                    </div>
-                    <div className="coach-meta">
-                      <small>{c.role}</small>
-                      <h3>{c.n}</h3>
-                      <span>{c.en}</span>
-                      <p>{c.copy}</p>
-                    </div>
-                  </a>
-                ))}
               </div>
             </div>
           </section>
