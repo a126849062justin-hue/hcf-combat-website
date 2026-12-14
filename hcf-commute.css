@@ -1,0 +1,18 @@
+.hcf-article .article-answer p+p{margin-top:12px!important}
+.hcf-article .article-photo img{height:auto}
+.route-links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}
+.route-links a{border:1px solid #e2c9ca;border-radius:8px;padding:8px 14px;font-weight:700;text-decoration:none}
+.route-links a::after{content:' ↗';font-family:sans-serif}
+.route-links a:hover{background:#fff4f4}
+.commute{scroll-margin-top:120px;background:#171717;color:#fff;padding:clamp(18px,4vw,32px);border-top:5px solid #c81015;border-radius:12px}
+.hcf-article .commute h2,.hcf-article .commute p{color:#fff;margin-top:0}
+.commute-input:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.commute input{width:6em;padding:6px 8px;border:0;border-radius:6px;font:700 1.2rem/1.5 sans-serif;color:#111;background:white;text-align:center}
+.hcf-article .commute :focus-visible{outline:3px solid #ff9296;outline-offset:4px}
+.hcf-article .commute #range-note{color:#ffa6a9;margin:8px 0 0}
+.leave-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 14px}
+.leave-grid div{background:#2c2c2c;padding:14px 8px;border-radius:8px;text-align:center;display:flex;flex-direction:column}
+.leave-grid strong{font:600 clamp(2rem,7vw,3.5rem)/1.4 Oswald,sans-serif;letter-spacing:.015em;margin-top:auto}
+.leave-grid b,.leave-grid span{font-size:.92rem;line-height:1.5}
+.leave-grid span{color:#eee}
+.hcf-article .commute a{color:white;text-decoration-color:#ff5559;text-decoration-thickness:2px}

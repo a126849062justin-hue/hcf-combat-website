@@ -50,7 +50,9 @@
 @media(max-width:600px){.hcf-article{padding-top:16px}.article-breadcrumb{margin-bottom:16px}.article-hero{padding-top:12px}.article-toc ol{grid-template-columns:1fr}.article-answer{padding:18px}.article-photo{grid-template-columns:1fr;gap:0}.article-photo img{height:300px}.article-photo figcaption{padding:16px 20px}.article-actions a{flex:1 1 210px}.article-table{margin-inline:0}.article-section{padding-top:28px}}
 
 /* White reading pages need a readable fixed navigation from the first screen. */
-body.hcf-reading{padding-top:68px}
+body.hcf-reading{--reading-nav-height:68px;padding-top:var(--reading-nav-height)}
+/* Keep the language strip above the fixed nav without shifting the article. */
+body.hcf-reading > #hcf-languages{top:calc(-1 * var(--reading-nav-height))}
 .hcf-reading .nav{background:#fff;box-shadow:0 1px 0 #e5e5e5}
 .hcf-reading .nav .nav-logo .nlk b{color:#111;text-shadow:none}
 .hcf-reading .nav .nav-links a:not(.nav-cta),.hcf-reading .nav .nav-links a[data-en]::before{color:#111}
