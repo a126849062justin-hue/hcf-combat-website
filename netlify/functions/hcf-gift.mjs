@@ -1,10 +1,10 @@
 import {getStore} from '@netlify/blobs';
 import {randomInt,createHash,verify,createPublicKey,timingSafeEqual} from 'node:crypto';
-import {publicKey} from '../gift/public.mjs';
+import {publicKey,deskKey} from '../gift/public.mjs';
 import {shell,page} from '../gift/page.mjs';
 
 export const config={path:'/gift'};
-const teacher=createPublicKey({key:Buffer.from(publicKey,'base64'),format:'der',type:'spki'});
+const teachers=[publicKey,deskKey].map(value=>createPublicKey({key:Buffer.from(value,'base64'),format:'der',type:'spki'}));
 const fixed={
  'Cache-Control':'private, no-store, max-age=0','Netlify-CDN-Cache-Control':'no-store',
  'X-Robots-Tag':'noindex, nofollow, noarchive, nosnippet, noimageindex',
@@ -20,7 +20,7 @@ const validCode=s=>typeof s==='string'&&/^[A-F0-9]{12}$/.test(s);
 function isAdmin(req,body,msg){
  const signature=req.headers.get('X-HCF-Signature')||'';
  if(signature.length!==88||!Number.isSafeInteger(msg.at)||Math.abs(Date.now()-msg.at)>300000)return false;
- return verify('sha256',Buffer.from(body),{key:teacher,dsaEncoding:'ieee-p1363'},Buffer.from(signature,'base64'));
+ return teachers.some(key=>verify('sha256',Buffer.from(body),{key,dsaEncoding:'ieee-p1363'},Buffer.from(signature,'base64')));
 }
 function expose(row,staff=false){
  const {kind,who,weights,prize,serial,issued,drawn,redeemed,voided}=row;
@@ -46,11 +46,21 @@ export default async function handler(req,ctx){
    if(typeof token!=='string'||!/^[A-F0-9]{12}-[A-Za-z0-9_-]{32}$/.test(token))return fail();
  }else if(!isAdmin(req,raw,m))return fail(403);
  const id=student?token.slice(0,12):m.id;
- if(!validCode(id))return fail();
+ if(action==='batch'){
+   if(!Array.isArray(m.ids)||!m.ids.length||m.ids.length>25||!m.ids.every(validCode))return fail(400);
+ }else if(!validCode(id))return fail();
  // Keep previews and production separate. The same production store survives subsequent releases.
  try{
   const name=new URL(req.url).hostname==='www.hsinchucombat.com'?'hcf-prize-live-v1':'hcf-prize-stage-v1';
   const store=getStore({name,consistency:'strong'});
+  // Only authenticated desks may read the latest status. Neither proof nor link is returned.
+  if(action==='batch'){
+    const tickets=await Promise.all(m.ids.map(async code=>{
+      const row=await store.get('ticket/'+code,{type:'json'});
+      return row?expose(row,true):null;
+    }));
+    return json({tickets});
+  }
   const key='ticket/'+id;
   if(action==='issue'){
     const {kind,who,weights,hash}=m;
