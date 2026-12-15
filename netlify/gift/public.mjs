@@ -1,1 +1,2 @@
 export const publicKey = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEfpxKHLXIHcfYprAoeLu5rZVvWoSfqe1EjypDa12Pnpj/g3DQpMx6CVVOwwjQaEuJUAEJHtRNGDThs2NnEv9bcQ==";
+export const deskKey = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAER9qu1sFSvXWDhihn1QfwNrS+imeq2GR0DUZzhHob3oGswxEaPrjz7FcJOQnIyAlRQyLHbzBa5WMacbfhj7MUqg==';
