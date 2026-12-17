@@ -19,4 +19,18 @@
   window.addEventListener('pageshow', calculate);
   calculate();
   travel.closest('.commute-input').hidden = false;
+
+  // Keep floating controls off route links and departure times on phones.
+  if ('IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      document.body.classList.toggle('reading-directions', visible.size > 0);
+    }, {rootMargin: '-60px 0px'});
+    document.querySelectorAll('#hsinchu-city, #xiangshan, #hsinchu-county, #routes, .arrival-routes, .arrival-more, #departure, .hcf-arrival')
+      .forEach(section => observer.observe(section));
+  }
 })();

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 400 514" width="400" height="514" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <radialGradient id="glint">
+   <stop stop-color="#fff9cd"/><stop offset=".12" stop-color="#ffce69"/><stop offset="1" stop-color="#e29737" stop-opacity="0"/>
+  </radialGradient>
+  <g id="pine" fill="none" stroke-linecap="round">
+   <path d="M-7 0Q49 15 85 66" stroke="#85a681" stroke-width="1.5"/>
+   <path d="M-1 24l22 9M-6 15l34 18M1 7l44 32M12 13l25 38M28 22l22 39M33 23l10 28M41 33l21 30M50 33l14 21M56 39l17 27M65 47l16 28M43 34l-2 17M3 7l13 25M70 51l5 22M11 13l1 11M64 45l7 20" stroke="#509276"/>
+   <path d="M6 5l32-3M14 11l46 2M26 16l19-1M30 19l40 5M41 27l16-1M43 28l37 8M49 33l16 2M56 39l36 10M63 43l18 6M70 48l23 12M75 55l20 11M27 16l45 15M11 8l44 9" stroke="#8aac70"/>
+  </g>
+  <g id="sprig">
+   <use href="#pine" transform="translate(0 20) rotate(-23) scale(.8)"/>
+   <use href="#pine" transform="translate(8 18) rotate(13)"/>
+   <use href="#pine" transform="translate(3 69) rotate(25) scale(.8)"/>
+   <use href="#pine" transform="translate(24 24) rotate(-42) scale(.54)"/>
+   <use href="#pine" transform="translate(37 36) rotate(-9) scale(.76)"/>
+  </g>
+  <g id="spark">
+   <circle r="11" fill="url(#glint)" opacity=".45"/>
+   <path d="M0-7 1-1 5 0 1 1 0 7-1 1-5 0-1-1Z" fill="#fff2be"/>
+  </g>
+ </defs>
+ <g opacity=".44">
+  <use href="#sprig" transform="translate(-12 8)"/>
+  <use href="#sprig" transform="translate(397 150) scale(-.88 .88)"/>
+  <use href="#sprig" transform="translate(0 363) rotate(-9) scale(.93 .93)"/>
+  <use href="#sprig" transform="translate(411 465) scale(-1 -1)"/>
+ </g>
+ <g fill="#ffdb88" opacity=".65">
+  <circle cx="119" cy="130" r="1.6"/><circle cx="49" cy="164" r=".9"/><circle cx="75" cy="48" r="1.2"/>
+  <circle cx="333" cy="66" r="1.8"/><circle cx="290" cy="81" r=".9"/><circle cx="45" cy="308" r="1.2"/>
+  <circle cx="254" cy="325" r="1.6"/><circle cx="285" cy="287" r=".9"/><circle cx="391" cy="293" r="1"/>
+  <circle cx="302" cy="396" r="1.3"/><circle cx="235" cy="497" r=".7"/><circle cx="160" cy="456" r="1"/>
+  <circle cx="31" cy="488" r=".9"/><circle cx="115" cy="375" r="1.6"/><circle cx="58" cy="366" r=".9"/>
+ </g>
+ <use href="#spark" x="93" y="89"/><use href="#spark" x="361" y="113"/><use href="#spark" x="26" y="241"/>
+ <use href="#spark" x="309" y="246"/><use href="#spark" x="96" y="343"/><use href="#spark" x="371" y="463"/>
+ <g fill="url(#glint)" opacity=".58">
+  <circle cx="23" cy="65" r="22"/><circle cx="135" cy="12" r="5"/><circle cx="318" cy="39" r="14"/>
+  <circle cx="342" cy="180" r="7"/><circle cx="385" cy="145" r="16"/><circle cx="18" cy="278" r="6"/>
+  <circle cx="17" cy="405" r="21"/><circle cx="370" cy="418" r="11"/><circle cx="35" cy="418" r="6"/>
+ </g>
+</svg>
