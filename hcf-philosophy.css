@@ -1,0 +1,143 @@
+/* The cover art has a dark left side for type. Leave the shark in full colour. */
+.phil-stage {
+  --head:calc(68px + var(--hcfx-clearance,0px));
+  position:relative;
+  isolation:isolate;
+  background:#020b15;
+  color:white;
+  overflow:hidden;
+  padding-top:var(--head);
+}
+.phil-stage-art {position:absolute;inset:var(--head) 0 0;z-index:-1;touch-action:pan-y pinch-zoom}
+.phil-stage-art img {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right top;
+  opacity:0;transition:opacity .65s ease;
+}
+.phil-stage-art img.active {opacity:1}
+.phil-stage .wrap {
+  width:100%;max-width:1740px;margin:auto;
+  padding:clamp(52px,6vw,110px) 6.8vw clamp(68px,6vw,120px);
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:clamp(490px,49vw,980px);
+}
+.phil-stage h1 {display:flex;align-items:center;gap:.85em;font:800 clamp(14px,1.2vw,21px)/1.55 var(--sans);letter-spacing:.09em}
+.phil-stage h1::before {content:"";width:1.65em;height:.82em;transform:skew(-23deg);background:linear-gradient(90deg,#ed101a 25%,transparent 25% 37%,#ed101a 37% 62%,transparent 62% 74%,#ed101a 74%)}
+.phil-stage h1 span {font:600 .74em/1.4 var(--en);letter-spacing:.24em;color:#d5e4ef}
+.phil-lines {display:grid;margin:clamp(24px,2.4vw,42px) 0 clamp(38px,4vw,68px);width:min(33vw,625px)}
+.phil-lines p {
+  position:relative;grid-area:1/1;align-self:center;
+  font:900 clamp(54px,6.75vw,124px)/1.18 var(--sans);
+  letter-spacing:.024em;text-shadow:0 4px 18px #0003;
+  transform:skew(-8deg);visibility:hidden;opacity:0;
+  transition:opacity .32s,visibility 0s .32s;
+}
+.phil-lines p.active {visibility:visible;opacity:1;transition-delay:.18s,0s}
+.phil-lines strong {display:block;font-weight:inherit;position:relative;width:fit-content;isolation:isolate}
+.phil-lines strong::before {
+  content:"";position:absolute;inset:50% -.22em .04em -.14em;
+  background:#df0711;transform:skew(-16deg,-3deg);z-index:-1;
+}
+.phil-switch {width:min(34vw,522px);display:flex;gap:clamp(10px,1.25vw,20px);align-items:center}
+.phil-switch[hidden] {display:none}
+.phil-switch button {
+  font:700 clamp(15px,1.32vw,22px)/1.4 var(--sans);position:relative;
+  background:none;color:#c3cfdb;border:0;border-top:2px solid #ffffff50;
+  text-align:left;cursor:pointer;min-height:48px;flex:1;padding:12px 0 6px;
+}
+.phil-switch b {font:600 .72em/1 var(--en);letter-spacing:.08em;margin-right:.55em;color:inherit}
+.phil-switch button:is([aria-pressed=true],:hover) {border-color:#ff2633;color:white}
+.phil-switch .phil-toggle {
+  flex:none;display:grid;place-items:center;min-height:44px;width:44px;height:44px;
+  border:1px solid #ffffff80;border-radius:50%;padding:0;color:white;background:#04111b66;
+}
+.phil-toggle::before {content:"";height:14px;width:11px;border-inline:3px solid}
+.phil-toggle[data-play]::before {height:0;width:0;margin-left:3px;border:8px solid transparent;border-left:12px solid white;border-right:0}
+.phil-stage button:focus-visible,.phil-viewer button:focus-visible {outline:3px solid white;outline-offset:4px}
+.phil-stage + .seamA .wedge {background:#020b15}
+.phil-stage + .seamA .ribbon {top:24px}
+.phil-stage + .seamA {margin-top:-1px}
+html[data-hcf-translated] .phil-lines p {font-size:clamp(33px,3.6vw,74px);line-height:1.35;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere}
+html[data-hcf-translated] .phil-lines strong::before {inset:60% -.12em 0}
+html[data-hcf-translated] .phil-switch {width:min(40vw,620px)}
+html[data-hcf-translated] .phil-switch b {display:block;margin:0 0 3px}
+@media (max-width:900px) {
+  body.phil-reading :is(.hcfx-dock,#totop,#hcf-shark-assistant):not(:focus-within) {visibility:hidden!important}
+  .phil-stage {--head:calc(56px + var(--hcfx-clearance,0px))}
+  .phil-stage-art {position:relative;inset:auto;width:100%;height:clamp(245px,81vw,470px)}
+  .phil-stage-art img {object-position:right 0}
+  .phil-stage-art::after {content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#020b15);pointer-events:none}
+  .phil-stage .wrap {min-height:0;padding:0 6vw 52px;margin-top:-.5rem;position:relative}
+  .phil-stage h1 {font-size:14px}
+  .phil-lines {width:100%;margin:14px 0 26px}
+  .phil-lines p {font-size:clamp(28px,9.3vw,68px);letter-spacing:0;line-height:1.46}
+  .phil-lines strong {display:inline-block;margin-left:.35em}
+  .phil-switch,html[data-hcf-translated] .phil-switch {width:min(100%,540px);gap:12px}
+  .phil-switch button {font-size:16px}
+  .phil-stage + .seamA .ribbon {top:6px}
+  .phil-stage + .seamA .wedge {height:65px}
+  html[data-hcf-translated] .phil-lines p {font-size:clamp(26px,6.5vw,42px)}
+  html[data-hcf-translated] .phil-lines strong {display:block;margin-left:0}
+  html[data-hcf-translated] .phil-switch button {font-size:clamp(13px,3.5vw,17px);overflow-wrap:anywhere}
+}
+@media(max-width:360px){.phil-switch b{display:none}.phil-stage h1 span{letter-spacing:.16em}}
+
+/* Keep lettering, gloves and the fin inside each poster at every width. */
+.manifesto h2 {font:900 clamp(30px,4vw,60px)/1.35 var(--serif);margin-bottom:20px}
+.manifesto h2 i {font-style:normal;color:var(--red)}
+.manifesto p.intro {font:600 clamp(16px,1.55vw,20px)/1.8 var(--sans);color:var(--ink2);margin-bottom:18px}
+.codes {padding:36px 0 78px}
+.codes .wrap {max-width:1480px;padding-inline:clamp(34px,5vw,80px)}
+.code {
+  scroll-margin-top:104px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  align-items:center;gap:clamp(30px,4.5vw,74px);padding:clamp(46px,5.5vw,92px) 0;
+}
+.code+.code {border-top:1px solid var(--line)}
+.code.flip {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.code.flip .phil-poster {order:2}
+.phil-poster {display:block;position:relative;cursor:zoom-in;box-shadow:0 14px 34px #08152421}
+.phil-poster img {display:block;width:100%;height:auto}
+.phil-poster:focus-visible {outline:3px solid var(--red);outline-offset:5px}
+.phil-poster svg {position:absolute;bottom:12px;right:12px;background:#020b15a6;border:1px solid #ffffff69;border-radius:50%;width:42px;height:42px;stroke:white;fill:none;padding:10px;transition:background .2s}
+.phil-poster:is(:hover,:focus-visible) svg {background:#c81015}
+.phil-code {display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.phil-code img {width:62px;height:62px;object-fit:contain}
+.phil-code .en {font:700 clamp(14px,1.42vw,23px)/1.2 var(--en);letter-spacing:.14em;color:var(--red)}
+.phil-code .cno {display:block;font:600 11px/1.5 var(--en);letter-spacing:.2em;color:#656565;margin-bottom:3px}
+.code .cbody h2 {font:900 clamp(30px,3.3vw,56px)/1.2 var(--serif);letter-spacing:.05em}
+.code .motto {font-weight:700;color:#171717;font-size:clamp(17px,1.4vw,22px);margin:14px 0 8px}
+.code .t {color:var(--ink2);line-height:1.92}
+.code .t b {color:var(--ink)}
+@media(max-width:900px){
+  .codes .wrap {padding-inline:0;max-width:720px}
+  .codes {padding:22px 0 0}
+  .code,.code.flip {grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 0 36px}
+  .code+.code {border:0;padding-top:0}
+  .code.flip .phil-poster {order:0}
+  .code .cbody {padding-inline:6vw}
+  .code .phil-code {float:right;gap:8px;margin:0 0 6px 8px}
+  .phil-code img {width:44px;height:44px}
+  .code .motto {clear:both}
+  .phil-poster svg {width:34px;height:34px;bottom:7px;right:7px;padding:8px}
+  .manifesto {padding-top:36px}
+  .manifesto p {font-size:1rem}
+}
+.phil-viewer {
+  border:0;padding:0;margin:auto;width:100%;max-width:100%;height:100dvh;max-height:none;
+  background:#03080e;color:#fff;overscroll-behavior:contain;
+}
+.phil-viewer::backdrop {background:#03080ef2}
+.phil-viewer[open] {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.phil-viewer img {width:100%;min-height:0;object-fit:contain;touch-action:pan-x pan-y pinch-zoom}
+.phil-viewer button {background:#ffffff18;border:1px solid #ffffff80;width:44px;height:44px;border-radius:50%;color:white;font:400 26px/1 sans-serif;cursor:pointer;flex:none}
+.phil-viewer button:hover {background:#c81015}
+.phil-viewer nav {display:flex;align-items:center;justify-content:center;gap:18px;flex:none;padding:6px 12px max(6px,env(safe-area-inset-bottom))}
+.phil-viewer .exit {position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:#08121cd1}
+html:has(.phil-viewer[open]) {overflow:hidden}
+@media(orientation:landscape) and (max-height:550px){
+  .phil-viewer img {height:100%;width:100%}
+  .phil-viewer nav {position:absolute;bottom:10px;right:10px;background:#020b15d9;border-radius:32px;padding:3px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .phil-stage-art img,.phil-lines p,.phil-poster svg,.code.rv {transition:none}
+  .code.rv {transform:none;opacity:1}
+}
