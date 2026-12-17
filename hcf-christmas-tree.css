@@ -126,15 +126,15 @@
  .wish-tree-layout{width:100%;max-width:none}
  .wish-tree-copy{padding-inline:24px}
  .wish-tree-side{width:100%;min-width:0}
- .wish-tree-scene{width:100%;aspect-ratio:auto;height:350vw;min-height:105svh;margin-top:24px;perspective:1600px}
- .wish-tree-world{inset:22px 0 36px}
- .wish-tree-photo{left:var(--mx,var(--x));top:var(--my,var(--y));width:21.5%;padding:4px 4px 3px;transform:translate(-50%,-50%) translateZ(10px) rotate(var(--tilt));transform-origin:center;box-shadow:2px 4px 0 #e6ddca,5px 12px 18px #00180e4d}
+ .wish-tree-scene{width:100%;aspect-ratio:auto;height:558vw;min-height:105svh;margin-top:24px;perspective:1600px}
+ .wish-tree-world{inset:22px 0 72px}
+ .wish-tree-photo{left:var(--mx,var(--x));top:var(--my,var(--y));width:var(--mw,21.5%);padding:4px 4px 3px;transform:translate(-50%,-50%) translateZ(10px) rotate(var(--tilt));transform-origin:center;box-shadow:2px 4px 0 #e6ddca,5px 12px 18px #00180e4d}
  .wish-photo-number{font-size:clamp(5px,1.5vw,9px);padding-top:4px}
  .wish-tree-star{width:20%;left:40%;top:0;transform:translateZ(24px);filter:drop-shadow(0 0 14px #ffc74ccc) drop-shadow(0 0 30px #ffcf6377)}
  .wish-tree-star:hover{transform:translateZ(24px)}
  .wish-tree-star-note{left:63%;top:5.2%;font-size:9px;letter-spacing:.12em}
  .wish-tree-star::before{inset:-65%;background:radial-gradient(circle,#ffda8b8c,transparent 66%)}
- .wish-tree-sign{bottom:-20px;font-size:11px;letter-spacing:.08em}
+ .wish-tree-sign{bottom:26px;font-size:13px;letter-spacing:.1em}
  .wish-tree-films{margin:26px 16px 0}
  .wish-tree-tools{padding-inline:16px;font-size:11px}
  .wish-tree-status{padding-inline:20px}
@@ -189,4 +189,91 @@
 .wish-tree-world > .wish-tree-photo:first-of-type::before{height:10vw}
 @media(min-width:901px){
  .wish-tree-world > .wish-tree-photo:first-of-type:is(:hover,:focus-visible,.is-near)::before{height:4vw}
+}
+
+/* On phones the tree is a full-width night scene. Keep the photos
+   themselves unfiltered and let the paper catch the light. */
+@media(max-width:900px){
+ .wish-tree-scene{
+   background:radial-gradient(ellipse 75% 18% at 50% 6%,#35574788,transparent),
+              linear-gradient(180deg,#031a19,#072f28 38%,#031e1a 82%,#041713);
+   overflow:clip;perspective:none;
+ }
+ .wish-tree-world{transform:none;transform-style:flat;transition:none;will-change:auto}
+ .wish-tree-art{width:114%;left:-7%;top:-5%;height:105%;opacity:.88}
+ .wish-tree-spotlights{inset:0;z-index:0;background:url("/assets/christmas-20261217/evergreen.svg") center top/100% auto repeat-y}
+ .wish-tree-spotlights::before,.wish-tree-spotlights::after{inset:0 -15%;opacity:.6;background:conic-gradient(from 152deg at 50% 0%,transparent,#e7c66e18 15deg,transparent 25deg)}
+ .wish-tree-scene .wish-tree-aura,.wish-tree-scene.is-lit .wish-tree-aura{
+   top:0;left:-18%;width:136%;height:94vw;margin-top:-47vw;pointer-events:none;
+   opacity:.84;background:radial-gradient(ellipse,#d8b65a88,#75bb804d 39%,transparent 71%);
+ }
+ .wish-tree-scene.is-lit .wish-tree-aura{opacity:1;background:radial-gradient(ellipse,#ffeebbba,#d29d4d66 42%,transparent 71%)}
+ .wish-tree-aura::before,.wish-tree-aura::after{display:none}
+ .wish-tree-sparkles{z-index:0}
+ .wish-tree-world::before{
+   content:"";position:absolute;inset:-22px 0 auto;height:39vw;pointer-events:none;
+   background:repeating-conic-gradient(from 0deg at 50% 45%,#ffce650e 0 2deg,transparent 3deg 12deg),
+              radial-gradient(circle at 50% 45%,#ffba4088,transparent 36%);
+   mask-image:radial-gradient(ellipse closest-side,#000 55%,transparent);
+ }
+ .wish-tree-world>.wish-tree-star{
+   width:25%;left:37.5%;top:0;color:#ffd265;
+   transform:scale(calc(.9 + .22 * var(--rise, .5))) rotate(calc((var(--rise,1) - 1)* -10deg));
+   filter:drop-shadow(0 0 7px #ffcc6f) drop-shadow(0 0 29px #ffbb4199);
+ }
+ .wish-tree-star::after{
+   content:"";position:absolute;inset:-12%;border-radius:100%;border:1px dashed #ffdb8f70;
+   box-shadow:0 0 0 1.45vw #ffc0690e,0 0 0 1.65vw #ffdf882b;pointer-events:none;
+ }
+ .wish-tree-world>.wish-tree-star[aria-pressed=true]{color:#fff2ba;filter:drop-shadow(0 0 14px #ffe3a5) drop-shadow(0 0 24px #ffa100)}
+ .wish-tree-star-note{top:2.4%;left:68%;color:#ffe3a3;font-size:clamp(7px,2.2vw,12px);letter-spacing:.15em;transform:rotate(-8deg)}
+ .wish-tree-world>.wish-tree-photo:first-of-type::before{height:calc(16vw + 12px)}
+ .wish-tree-photo::before{height:6vw;background:linear-gradient(#ffd79055,#ffeccb)}
+ .wish-tree-photo{
+   --focus:1;
+   --off:calc(1 - var(--focus));
+   z-index:2;padding:clamp(4px,1.2vw,9px) clamp(4px,1.2vw,9px) 3px;
+   border:1px solid #fff9dd;
+   box-shadow:0 2px #cebc99,0 7px 15px #0007;
+   transform:translate(-50%,-50%) perspective(650px)
+             rotateY(calc(var(--side,0)*var(--off)*-37deg))
+             rotateZ(calc(var(--tilt) * (.58 + var(--off)*1.15)))
+             scale(calc(1.045 - var(--off)*.215));
+   transition:none;
+ }
+ .wish-tree-photo::after{
+   content:"";position:absolute;inset:-1px;pointer-events:none;
+   box-shadow:inset 0 0 0 1px #fff6ba,0 0 4px #ffe399,0 0 18px #ffd665a3;
+   opacity:var(--focus);
+ }
+ .wish-photo-number{letter-spacing:.14em;font-size:clamp(5px,1.58vw,11px);color:#735933}
+ .wish-photo-pin{height:4.6vw;width:2.3vw;left:48.85%;top:-2vw;box-shadow:0 2px 4px #381e0280}
+ .wish-strand{--globe:clamp(20px,6.2vw,48px);height:1.15%;transform:translate(-50%,-50%)}
+ .wish-strand svg{stroke:#dfac54;stroke-width:1.35}
+ .wish-strand.is-passing svg,.wish-strand.is-reached svg{stroke:#ffe790;filter:drop-shadow(0 0 3px #ffbd53)}
+ .wish-tree-scene.is-travelling:not(.is-lit) .wish-strand:not(.is-reached,.is-passing){opacity:.7}
+ .wish-strand.is-passing .wish-tree-lamp{animation:none;filter:brightness(1.35)}
+ .wish-strand.is-passing::after{
+   content:"";position:absolute;left:var(--spark-x);top:var(--spark-y);pointer-events:none;
+   width:14vw;aspect-ratio:1;transform:translate(-50%,-50%);
+   background:radial-gradient(circle,#fff 0 5%,#ffeeb7 9%,#ffc65bb0 18%,transparent 68%);
+ }
+ .wish-strand.is-passing::before{
+   content:"";position:absolute;z-index:2;pointer-events:none;
+   left:var(--spark-x);top:var(--spark-y);width:10vw;aspect-ratio:1;
+   transform:translate(-50%,-50%);background:#fffadb;
+   clip-path:polygon(50% 0,56% 43%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 43%);
+ }
+ .wish-tree-sign{color:#ffdf99;z-index:3;font-weight:600}
+ .wish-tree-sign::before,.wish-tree-sign::after{content:"✦";margin:0 12px;color:#e8b259}
+ .wish-tree-scene.is-finale .wish-tree-sign{color:#ffefca;text-shadow:0 0 13px #ffb12d}
+ .wish-tree-feature.is-still .wish-tree-photo,.wish-tree-photo:focus-visible{transform:translate(-50%,-50%) rotate(var(--tilt))}
+ /* Make room for the photos. The booking bar and open chat stay usable. */
+ body.wish-tree-in-view .hcfx-dock:not(:focus-within),
+ body.wish-tree-in-view #totop:not(:focus-visible),
+ body.wish-tree-in-view #hcf-shark-assistant:not(:focus-within){visibility:hidden!important}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ .wish-strand{transition:opacity .28s ease-out}
+ .wish-tree-sign{transition:text-shadow .5s,color .5s}
 }

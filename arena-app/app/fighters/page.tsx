@@ -381,6 +381,24 @@ export default function Fighters() {
           </section>
         </main>
       </ArenaContentProvider>
+      <aside className="hcf-arrival" aria-labelledby="arrival-title">
+        <div className="arrival-in">
+          <div>
+            <p className="arrival-address">新竹市北區林森路 301 號 2 樓</p>
+            <h2 className="arrival-heading" id="arrival-title">從哪裡出發來上課</h2>
+            <div className="arrival-actions">
+              <a className="arrival-book" href="/booking" data-cta data-intent="trial">安排第一堂體驗</a>
+              <a href="/schedule">查看最新課表</a>
+            </div>
+          </div>
+          <div className="arrival-places">
+            <a href="/hsinchu-muay-thai#hsinchu-city"><b>新竹市</b><span>香山區 東區 北區</span></a>
+            <a href="/hsinchu-muay-thai#hsinchu-county"><b>新竹縣</b><span>竹北竹東等各鄉鎮市</span></a>
+            <a href="/miaoli-hsinchu-muay-thai#miaoli-city"><b>苗栗市</b><span>搭火車來回安排</span></a>
+            <a href="/miaoli-hsinchu-muay-thai#miaoli-county"><b>苗栗縣</b><span>頭份竹南等各鄉鎮市</span></a>
+          </div>
+        </div>
+      </aside>
       <footer className="arena-footer">
         <a className="wordmark" href="/">
           <span>HCF</span>
