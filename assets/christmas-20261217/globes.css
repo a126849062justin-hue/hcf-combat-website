@@ -1,0 +1,15 @@
+/* The glass is always square even when the tree artwork stretches. */
+.hcfx-bulb,.wish-tree-lamp{--bulb:#ffbe43;--core:#fff4ae;--edge:#a34306;--glow:#ffb22996}
+.hcfx-bulb[data-hcfx-color="red"],.wish-tree-lamp[data-hcfx-color="red"]{--bulb:#ff4f39;--core:#ff9c77;--edge:#7c0513;--glow:#fa412482}
+.hcfx-bulb[data-hcfx-color="green"],.wish-tree-lamp[data-hcfx-color="green"]{--bulb:#28c999;--core:#9bffda;--edge:#004a42;--glow:#48e8b580}
+.hcfx-lights i,.wish-tree-lamp{
+ display:block;width:var(--globe);height:var(--globe);border-radius:50%;
+ background:url("filigree.svg") center/contain no-repeat,radial-gradient(circle at 36% 33%,var(--core),var(--bulb) 26%,var(--edge) 71%,var(--bulb) 92%);
+ box-shadow:0 1px 2px #46170680,0 0 calc(var(--globe)*.36) var(--bulb),0 0 calc(var(--globe)*.9) var(--glow);
+ transition:filter .2s;
+}
+.hcfx-lights i::before,.wish-tree-lamp::before{
+ content:"";position:absolute;left:35%;width:30%;height:17%;top:-12%;
+ border-radius:25% 25% 0 0;background:linear-gradient(90deg,#92501c,#f0b952 22%,#fff9d5 45%,#e0a238 62%,#874315 83%,#ffc559);
+ box-shadow:0 1px 1px #4d1d0a80;
+}

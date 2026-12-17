@@ -13,6 +13,46 @@
   const motion = root.querySelector('[data-tree-motion]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  // Match each garland to the free space between two rows of cards.
+  const compact = matchMedia('(max-width:900px)');
+  const colors = ['gold','red','gold','green'];
+  function hangLights() {
+    world.querySelectorAll('.wish-strand').forEach(wire => wire.remove());
+    const key = compact.matches ? '--my' : '--y';
+    const rows = [...new Set(photos.map(card => parseFloat(card.style.getPropertyValue(key))))].sort((a,b)=>a-b);
+    const lights = document.createDocumentFragment();
+    for (let i = 1; i < rows.length; i++) {
+      const strand = document.createElement('button');
+      strand.type = 'button';
+      strand.className = 'wish-strand';
+      strand.setAttribute('aria-label','點擊切換這串聖誕燈的顏色');
+      strand.style.top = (rows[i-1]+rows[i])/2 + '%';
+      strand.style.width = (36 + (i-1)*56/(rows.length-2)) + '%';
+      strand.innerHTML = '<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0Q50 20 100 0" vector-effect="non-scaling-stroke"/></svg>';
+      const count = 4 + (compact.matches ? i : 2*i);
+      const lamps = [];
+      function paint(offset) {
+        lamps.forEach((lamp,j) => { lamp.dataset.hcfxColor = colors[(j+i+offset)%colors.length]; });
+      }
+      for (let j=0; j<count; j++) {
+        const t = j/(count-1);
+        const lamp = document.createElement('span');
+        lamp.className = 'wish-tree-lamp';
+        lamp.style.left = t*100 + '%';
+        lamp.style.top = 4*t*(1-t)*100 + '%';
+        lamp.style.setProperty('--delay', -(i*0.34+j*0.23) + 's');
+        lamps.push(lamp);
+        strand.append(lamp);
+      }
+      let offset = 0;
+      paint(offset);
+      strand.addEventListener('click',()=>paint(++offset));
+      lights.append(strand);
+    }
+    world.insertBefore(lights,star);
+  }
+  hangLights();
+  compact.addEventListener('change',hangLights);
   let near = null, scheduled = 0, scrollFrame = 0, pointer = null, celebrationTimer = 0, touchTimer = 0;
   function pose(pitch = innerWidth <= 900 ? 1 : 2, yaw = innerWidth <= 900 ? -1.5 : -2, light = 42) {
     if (paused || reduced.matches) {pitch = 0; yaw = 0;}
@@ -26,6 +66,7 @@
   };
   scene.addEventListener('pointermove', event => {
     if (innerWidth <= 900 || !fine.matches || event.pointerType !== 'mouse') return;
+    if (event.target.closest('.wish-strand')) {pointer = null;setNear(null);return;}
     pointer = {x:event.clientX,y:event.clientY};
     if (scheduled) return;
     scheduled = requestAnimationFrame(() => {

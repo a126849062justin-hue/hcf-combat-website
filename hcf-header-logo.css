@@ -1,0 +1,19 @@
+/* Match the header, including the switch to a white bar on scroll. */
+header a.hcf-brand-link{display:flex;align-items:center;flex-shrink:0;gap:0}
+header a.hcf-brand-link img.hcf-mark{
+ display:block;width:clamp(108px,10vw,132px);height:auto;aspect-ratio:2.55;object-fit:contain;
+ margin:0;padding:0;border-radius:0;box-shadow:none;
+}
+header#nav a.hcf-brand-link .hcf-mark-white{display:none}
+body:not(.hcf-reading,.hcf-light-cover,.hcf-stories-page) header#nav:not(.sc) .hcf-brand-link .hcf-mark-black{display:none}
+body:not(.hcf-reading,.hcf-light-cover,.hcf-stories-page) header#nav:not(.sc) .hcf-brand-link .hcf-mark-white{display:block}
+header#nav.hcfvl-has-design a.hcf-brand-link .hcf-mark{width:clamp(124px,11vw,158px)}
+/* The competition page is a hydrated export. Keep its accessible home link. */
+.arena-header a.wordmark{width:124px;aspect-ratio:2.51;background:url("/assets/hcf-wordmark-white.webp") center/contain no-repeat}
+.arena-header a.wordmark :is(span,small){display:none}
+@media(max-width:920px){
+ header a.hcf-brand-link img.hcf-mark,header#nav.hcfvl-has-design a.hcf-brand-link .hcf-mark,.arena-header a.wordmark{width:clamp(88px,26vw,110px)}
+}
+@media(max-width:360px){
+ header a.hcf-brand-link img.hcf-mark,header#nav.hcfvl-has-design a.hcf-brand-link .hcf-mark,.arena-header a.wordmark{width:82px}
+}

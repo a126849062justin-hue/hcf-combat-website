@@ -7,7 +7,7 @@ await cp("out/_next", resolve(root, "arena-runtime/_next"), {
 });
 // Keep sitewide scripts and styles when replacing the exported page.
 const home = await readFile(resolve(root, "index.html"), "utf8");
-const shared = home.match(/<script id="hcf-(?:christmas|language)-loader"[^>]*><\/script>|<link id="hcf-language-style"[^>]*>/g) || [];
+const shared = home.match(/<script id="hcf-(?:christmas|language)-loader"[^>]*><\/script>|<link id="hcf-(?:language-style|header-logo)"[^>]*>/g) || [];
 let page = await readFile("out/fighters.html", "utf8");
 for (const tag of shared) {
   if (!page.includes(tag)) page = page.replace("</head>", tag + "\n</head>");

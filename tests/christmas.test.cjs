@@ -44,3 +44,23 @@ test('only three distinct valid gloves complete the round and repeated taps do n
   assert.equal(state.collected.length,3);
   assert.deepEqual(rules.restore(JSON.stringify(state)),state);
 });
+
+test('tree, album and image index share the same photos and feature the antlers first',()=>{
+  const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+  const home=read('index.html'), article=read('christmas-student-wishes.html');
+  const cards=[...home.matchAll(/<a class="wish-tree-photo" href="([^"]+)"[^>]+>/g)];
+  const files=cards.map(match=>match[1]);
+  assert.match(files[0],/card-4698-960\.webp$/);
+  assert.match(files[1],/card-4712-960\.webp$/);
+  assert.equal(new Set(files).size,files.length);
+  assert.ok(home.includes(files.length+' 張照片 收藏每一份祝福'));
+  for(const key of ['--my','--y']){
+    const positions=cards.map(([tag])=>parseFloat(tag.split(key+':')[1]));
+    assert.ok(positions.slice(1).every(y=>y>positions[0]),key);
+  }
+  const album=[...article.matchAll(/<figure class="wish-photo">.*?<img src="([^"]+)"/g)].map(m=>m[1].replace('-480.webp','-960.webp'));
+  assert.deepEqual(album.slice(1,3),files.slice(0,2)); // One cover precedes the gallery.
+  assert.deepEqual(album.sort(),files.sort());
+  const indexed=[...read('sitemap.xml').matchAll(/<image:loc>https:\/\/www\.hsinchucombat\.com\/(.*?)<\/image:loc>/g)].map(m=>m[1]);
+  assert.ok(files.every(file=>indexed.includes(file)));
+});
