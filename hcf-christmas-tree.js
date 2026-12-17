@@ -69,8 +69,9 @@
     near?.classList.remove('is-near'); near = next; near?.classList.add('is-near');
   };
   scene.addEventListener('pointermove', event => {
-    if (innerWidth <= 900 || !fine.matches || event.pointerType !== 'mouse') return;
-    if (event.target.closest('.wish-strand')) {pointer = null;setNear(null);return;}
+    if (compact.matches || !fine.matches || event.pointerType !== 'mouse') return;
+    if (!event.movementX && !event.movementY && pointer) return;
+    if (event.target.closest('.wish-strand,.wish-tree-star')) {pointer = null;setNear(null);return;}
     pointer = {x:event.clientX,y:event.clientY};
     if (scheduled) return;
     scheduled = requestAnimationFrame(() => {
@@ -79,15 +80,15 @@
       const r = scene.getBoundingClientRect();
       const px = Math.max(-1,Math.min(1,(pointer.x-r.left)/r.width*2-1));
       const py = Math.max(-1,Math.min(1,(pointer.y-r.top)/r.height*2-1));
-      pose(-py*2,px*2.5,50+px*18);
+      // The cards move with the branches. Use their projected positions.
       let closest = null, distance = Infinity;
       for (const card of photos) {
-        const x = r.left + r.width * parseFloat(card.style.getPropertyValue('--x')) / 100;
-        const y = r.top + r.height * parseFloat(card.style.getPropertyValue('--y')) / 100;
-        const d = Math.hypot((pointer.x-x), (pointer.y-y)*.75);
+        const box = card.getBoundingClientRect();
+        const d = Math.hypot(pointer.x-box.left-box.width/2, (pointer.y-box.top-box.height/2)*.75);
         if (d < distance) { closest = card; distance = d; }
       }
-      setNear(distance < r.width * .145 ? closest : null);
+      pose(-py*1.5,px*2.5,50+px*18);
+      setNear(distance < r.width * .105 ? closest : null);
     });
   }, {passive:true});
   scene.addEventListener('pointerleave', () => {pointer = null;setNear(null);pose();});
@@ -99,6 +100,10 @@
     if (lit && !reduced.matches && !paused) {
       scene.classList.add('is-celebrating');
       celebrationTimer = setTimeout(() => scene.classList.remove('is-celebrating'), 1900);
+    }
+    if (!compact.matches && !paused && !reduced.matches && pine && spinStart === null) {
+      spinStart = performance.now();
+      scrollPose();
     }
     status.textContent = lit ? '謝謝你讓這棵樹多了一道光' : '每一個你都是這棵樹上的光';
   });
@@ -113,11 +118,11 @@
     scene.classList.add('is-touch-lit');
     touchTimer = setTimeout(() => scene.classList.remove('is-touch-lit'), 1450);
   }, {passive:true});
-  let paused = reduced.matches;
+  let paused = false;
   function updateMotion() {
     root.classList.toggle('is-still', paused || reduced.matches);
     motion.setAttribute('aria-pressed', String(paused || reduced.matches));
-    motion.textContent = reduced.matches ? '已依裝置設定減少動畫' : paused ? '開啟燈光動畫' : '暫停燈光動畫';
+    motion.textContent = reduced.matches ? '已依裝置設定減少動畫' : paused ? '開啟聖誕樹動畫' : '暫停聖誕樹動畫';
     motion.disabled = reduced.matches;
     pose();
     if (paused || reduced.matches) clearScroll();
@@ -135,18 +140,61 @@
   const cards = photos.map(card => ({
     card,
     y:parseFloat(card.style.getPropertyValue('--my'))/100,
-    side:parseFloat(card.style.getPropertyValue('--mx'))/50-1
+    side:parseFloat(card.style.getPropertyValue('--mx'))/50-1,
+    row:parseFloat(card.style.getPropertyValue('--y'))/100,
+    x:parseFloat(card.style.getPropertyValue('--x'))/50-1
   }));
   for (const {card,side} of cards) card.style.setProperty('--side',side);
   const aura = scene.querySelector('.wish-tree-aura');
   const motes = scene.querySelector('.wish-tree-sparkles');
-  let inView = false;
+  let inView = false, pine = null, loading = false, spinStart = null;
+  // Desktop only. Keep the inline SVG if Canvas is unavailable or loading fails.
+  async function loadPine() {
+    if (compact.matches || pine || loading || !inView) return;
+    loading = true;
+    try {
+      const module = await import('./hcf-tree-orbit.js?v=20261217-orbit');
+      if (!compact.matches && inView) {
+        pine = module.createPine(world);
+        scrollPose();
+      }
+    } catch (_) { /* The original illustration stays interactive. */ }
+    finally { loading = false; }
+  }
+  function releasePine() {
+    pine?.remove();
+    pine = null;
+    scene.classList.remove('has-pine');
+  }
+  function desktopPose(progress, width, height, still) {
+    let turn = still ? 0 : clamp((progress-.04)/.92);
+    if (spinStart !== null) {
+      const elapsed = clamp((performance.now()-spinStart)/3700);
+      if (elapsed < 1) {
+        turn += smooth(elapsed);
+        scrollPose();
+      } else spinStart = null;
+    }
+    if (pine) {
+      pine.draw(turn,width,height);
+      scene.classList.add('has-pine');
+    }
+    const phase = turn * Math.PI * 2;
+    world.style.setProperty('--orbit-yaw',(pine ? 0 : 16*Math.sin(phase)).toFixed(2)+'deg');
+    star.style.setProperty('--twist',(phase*180/Math.PI).toFixed(2)+'deg');
+    return phase;
+  }
   function clearScroll() {
     cancelAnimationFrame(scrollFrame);
     scrollFrame = 0;
+    spinStart = null;
+    star.style.removeProperty('--twist');
+    world.style.removeProperty('--orbit-yaw');
     document.body.classList.remove('wish-tree-in-view');
     scene.classList.remove('is-travelling','is-finale');
-    for (const {card} of cards) card.style.removeProperty('--focus');
+    for (const {card} of cards) {
+      for (const key of ['--focus','--drift','--face']) card.style.removeProperty(key);
+    }
     for (const wire of wires) {
       wire.classList.remove('is-passing','is-reached');
       wire.style.removeProperty('--spark-x');
@@ -158,26 +206,40 @@
   }
   function drawScroll() {
     scrollFrame = 0;
-    if (!compact.matches || !inView || document.hidden || dialog.open) return;
+    if (!inView || document.hidden || dialog.open) return;
     const rect = scene.getBoundingClientRect();
     const height = window.visualViewport?.height || innerHeight;
     const line = height * .50;
     const local = line - rect.top;
     const inside = local >= 0 && local <= rect.height;
-    document.body.classList.toggle('wish-tree-in-view',inside);
-    if (paused || reduced.matches) return;
+    const mobile = compact.matches;
     const span = world.offsetHeight;
     const y = local - world.offsetTop;
-    const reach = Math.min(rect.width * .52, height * .5);
+    const reach = Math.min(rect.width * (mobile ? .52 : .31), height * .5);
     const progress = clamp(y / span);
+    const still = paused || reduced.matches;
+    const phase = mobile ? 0 : desktopPose(progress,rect.width,span,still);
+    document.body.classList.toggle('wish-tree-in-view',inside);
+    if (still) return;
     scene.classList.add('is-travelling');
     scene.classList.toggle('is-finale',progress > .89);
     // A moving pool of light behind the photos, with slower foreground dust.
     aura.style.transform = 'translate3d(0,'+Math.round(local)+'px,0)';
     motes.style.transform = 'translate3d(0,'+Math.round((progress-.5)*rect.width*.45)+'px,0)';
-    star.style.setProperty('--rise',smooth(clamp(1-Math.abs(y-rect.width*.14)/reach)).toFixed(3));
-    for (const {card,y:row,side} of cards) {
+    star.style.setProperty('--rise',smooth(clamp(1-Math.abs(y-rect.width*(mobile ? .14 : .07))/reach)).toFixed(3));
+    for (const item of cards) {
+      const {card} = item;
+      const row = mobile ? item.y : item.row;
+      const side = mobile ? item.side : item.x;
       const distance = (row*span-y)/reach;
+      if (!mobile && Math.abs(row*span-y) < height*.55+rect.width*.28) {
+        // Sway along each tier without carrying a face to the back of the tree.
+        const swing = Math.sin(phase + side*.75 - row*.9);
+        const amplitude = (.012 + .028*Math.sin(row*Math.PI)) * (1 - .95*Math.abs(side));
+        const drift = rect.width * amplitude * swing;
+        card.style.setProperty('--drift',drift.toFixed(1)+'px');
+        card.style.setProperty('--face',(swing*12-side*14).toFixed(1)+'deg');
+      }
       const focus = smooth(clamp(1-Math.abs(distance+side*.13)));
       const next = focus.toFixed(3);
       if (card.style.getPropertyValue('--focus')!==next) card.style.setProperty('--focus',next);
@@ -195,16 +257,25 @@
     }
   }
   function scrollPose() {
-    if (compact.matches && inView && !scrollFrame && !document.hidden && !dialog.open)
+    if (inView && !scrollFrame && !document.hidden && !dialog.open)
       scrollFrame=requestAnimationFrame(drawScroll);
   }
   const stageObserver = new IntersectionObserver(entries => {
     inView = entries[entries.length-1].isIntersecting;
-    if (inView) scrollPose(); else clearScroll();
+    if (inView) {loadPine();scrollPose();}
+    else {clearScroll();releasePine();}
   },{rootMargin:'100px'});
   stageObserver.observe(scene);
-  compact.addEventListener('change',() => {clearScroll();pose();scrollPose();});
-  window.addEventListener('scroll',scrollPose,{passive:true});
+  compact.addEventListener('change',() => {
+    clearScroll();
+    if (compact.matches) releasePine(); else loadPine();
+    pose();
+    scrollPose();
+  });
+  window.addEventListener('scroll',() => {
+    if (!compact.matches) setNear(null);
+    scrollPose();
+  },{passive:true});
   window.addEventListener('resize',() => {setNear(null);pose();scrollPose();},{passive:true});
   window.visualViewport?.addEventListener('resize',scrollPose,{passive:true});
   document.addEventListener('visibilitychange', () => {
@@ -245,6 +316,7 @@
   function open(item) {
     items = item.hasAttribute('data-tree-film') ? films : photos;
     current = items.indexOf(item); trigger = item;
+    spinStart = null;
     render(); oldOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden'; dialog.showModal();
     dialog.querySelector('[data-tree-close]').focus({preventScroll:true});
