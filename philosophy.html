@@ -16,31 +16,12 @@
 .manifesto{padding:60px 0 10px;text-align:center}
 .manifesto p{font-family:var(--serif);font-weight:700;font-size:clamp(1.15rem,3.2vw,1.6rem);line-height:2.1;color:var(--ink);max-width:760px;margin:0 auto}
 .manifesto p i{font-style:normal;color:var(--red)}
-.codes{padding:50px 0 90px}
-.code{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:54px;align-items:center;padding:70px 0}
-.code+.code{border-top:1px dashed var(--line)}
-.code.flip .sym{order:2}
-.sym{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
-.sym::before{content:none}
-.sym .box{position:relative;z-index:1;width:100%;aspect-ratio:1/1;max-width:330px;background:transparent;display:flex;align-items:center;justify-content:center}
-.sym .box::before{content:none}
-.tri{width:0;height:0;border-left:84px solid transparent;border-right:84px solid transparent;border-top:140px solid var(--red);filter:drop-shadow(0 14px 30px rgba(200,16,21,.5))}
-.sym img{width:62%;filter:drop-shadow(0 14px 30px rgba(200,16,21,.4))}
-.anchor{font-size:9.5rem;color:var(--red);line-height:1;filter:drop-shadow(0 14px 30px rgba(200,16,21,.5))}
-.cno{position:absolute;z-index:2;top:-10px;left:-6px;font-family:var(--en);font-weight:700;font-size:.74rem;letter-spacing:.3em;background:var(--red);color:#fff;padding:7px 14px}
-.cbody .en{font-family:var(--en);font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:1.6px var(--ink)}
-.cbody h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,5vw,2.7rem);letter-spacing:.1em;margin-top:6px}
-.cbody h2 i{font-style:normal;color:var(--red)}
-.cbody .motto{margin-top:14px;font-family:var(--serif);font-weight:700;font-size:1.18rem;border-left:5px solid var(--red);padding-left:16px}
-.cbody p.t{margin-top:14px;color:var(--ink2);max-width:520px}
-.cbody p.t b{color:var(--ink)}
 .creed{margin-top:30px;text-align:center;padding:64px 24px;background:var(--carbon);color:#fff;position:relative;overflow:hidden}
 .creed::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
 .creed .in{position:relative;z-index:2}
 .creed .x{font-family:var(--en);letter-spacing:.3em;font-weight:600;font-size:clamp(1rem,3.4vw,1.5rem)}
 .creed .x i{font-style:normal;color:var(--red)}
 .creed p{color:#cfcfcf;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto}
-@media(max-width:880px){.code{grid-template-columns:1fr;gap:34px;padding:54px 0}.code.flip .sym{order:0}.sym{min-height:0}}
 
 /* 真實館內合照：保留完整人物與原始比例。 */
 .philosophy-community{padding:72px 0 80px;background:#fff;color:var(--ink);scroll-margin-top:100px;border-top:1px solid var(--line)}
@@ -57,30 +38,9 @@
 .philosophy-community .community-actions a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 @media(max-width:760px){.philosophy-community{padding:48px 0 54px}.philosophy-community .community-grid{grid-template-columns:1fr;gap:28px}.philosophy-community .community-actions{align-items:flex-start;flex-direction:column}}
 
-/* ===== 互動升級：捲動敘事分段浮現 + 3D 傾斜符號 ===== */
-.sym{perspective:1000px}
-.sym .box{transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);opacity:0;transform:scale(.84) translateY(20px)}
-.sym .box::after{content:"";position:absolute;inset:-14%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(200,16,21,.30),transparent 62%);opacity:0;transition:opacity .35s}
-.sym:hover .box::after{opacity:1}
-.sym img{position:relative;z-index:1;transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
-.codes .cbody .en,.codes .cbody h2,.codes .cbody .motto,.codes .cbody p.t{opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.codes .cbody .en{transform:translateX(-34px)}
-.codes .cbody h2{transform:translateX(-22px)}
-.codes .cbody .motto{transform:translateX(20px)}
-.codes .cbody p.t{transform:translateY(18px)}
-.code.in .box{opacity:1;transform:none;transition-delay:.10s}
-.code.in .en{opacity:1;transform:none;transition-delay:.04s}
-.code.in h2{opacity:1;transform:none;transition-delay:.14s}
-.code.in .motto{opacity:1;transform:none;transition-delay:.24s}
-.code.in p.t{opacity:1;transform:none;transition-delay:.34s}
-@media(hover:none){.sym img{animation:symFloat 6.5s ease-in-out infinite}}
-@keyframes symFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-12px) rotate(1.2deg)}}
-@media(prefers-reduced-motion:reduce){
-.sym .box,.codes .cbody .en,.codes .cbody h2,.codes .cbody .motto,.codes .cbody p.t{transition:opacity .01s!important;transform:none!important;opacity:1!important}
-.sym img{animation:none!important}
-}
-
 </style>
+<link rel="stylesheet" href="hcf-philosophy.css?v=20261217-art">
+<script defer src="hcf-philosophy.js?v=20261217-art"></script>
 <link rel="canonical" href="https://www.hsinchucombat.com/philosophy">
 <meta name="theme-color" content="#C81015">
 <meta property="og:locale" content="zh_TW">
@@ -89,32 +49,47 @@
 <meta property="og:title" content="品牌哲學｜HCF 新竹格鬥">
 <meta property="og:description" content="HCF 新竹格鬥品牌哲學：HONOR 榮譽、COURAGE 勇氣、FAITH 信念。在逆境中重生，看到你自己有多強大。">
 <meta property="og:url" content="https://www.hsinchucombat.com/philosophy">
-<meta property="og:image" content="https://www.hsinchucombat.com/og-cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://www.hsinchucombat.com/assets/philosophy-20261217/honor-poster-share.jpg">
+<meta property="og:image:alt" content="榮譽 出拳有力 收拳有禮">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="品牌哲學｜HCF 新竹格鬥">
 <meta name="twitter:description" content="HCF 新竹格鬥品牌哲學：HONOR 榮譽、COURAGE 勇氣、FAITH 信念。在逆境中重生，看到你自己有多強大。">
-<meta name="twitter:image" content="https://www.hsinchucombat.com/og-cover.jpg">
+<meta name="twitter:image:alt" content="榮譽 出拳有力 收拳有禮">
+<meta name="twitter:image" content="https://www.hsinchucombat.com/assets/philosophy-20261217/honor-poster-share.jpg">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.hsinchucombat.com/philosophy", "url": "https://www.hsinchucombat.com/philosophy", "name": "品牌哲學｜HCF 新竹格鬥", "description": "HCF 新竹格鬥品牌哲學：HONOR 榮譽、COURAGE 勇氣、FAITH 信念。在逆境中重生，看到你自己有多強大。", "inLanguage": "zh-Hant", "isPartOf": {"@type": "WebSite", "name": "HCF 新竹格鬥", "url": "https://www.hsinchucombat.com/"}, "about": {"@id": "https://www.hsinchucombat.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://www.hsinchucombat.com/"}, {"@type": "ListItem", "position": 2, "name": "品牌哲學", "item": "https://www.hsinchucombat.com/philosophy"}]}, {"@type": "SportsActivityLocation", "@id": "https://www.hsinchucombat.com/#org", "name": "HCF 新竹格鬥 Hsinchu Combat", "url": "https://www.hsinchucombat.com/", "telephone": "+886-925-571-225", "image": "https://www.hsinchucombat.com/assets/final-logo.png", "address": {"@type": "PostalAddress", "streetAddress": "北區林森路 301 號 2 樓", "addressLocality": "新竹市", "addressRegion": "新竹市", "addressCountry": "TW"}, "areaServed": [{"@type": "City", "name": "新竹市"}, {"@type": "AdministrativeArea", "name": "新竹縣"}, {"@type": "City", "name": "苗栗市"}, {"@type": "AdministrativeArea", "name": "苗栗縣"}], "hasMap": "https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.hsinchucombat.com/philosophy", "url": "https://www.hsinchucombat.com/philosophy", "name": "品牌哲學｜HCF 新竹格鬥", "description": "HCF 新竹格鬥品牌哲學：HONOR 榮譽、COURAGE 勇氣、FAITH 信念。在逆境中重生，看到你自己有多強大。", "image": ["https://www.hsinchucombat.com/assets/philosophy-20261217/honor-poster-1672.webp","https://www.hsinchucombat.com/assets/philosophy-20261217/courage-poster-1672.webp","https://www.hsinchucombat.com/assets/philosophy-20261217/faith-poster-1672.webp"], "inLanguage": "zh-Hant", "isPartOf": {"@type": "WebSite", "name": "HCF 新竹格鬥", "url": "https://www.hsinchucombat.com/"}, "about": {"@id": "https://www.hsinchucombat.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://www.hsinchucombat.com/"}, {"@type": "ListItem", "position": 2, "name": "品牌哲學", "item": "https://www.hsinchucombat.com/philosophy"}]}, {"@type": "SportsActivityLocation", "@id": "https://www.hsinchucombat.com/#org", "name": "HCF 新竹格鬥 Hsinchu Combat", "url": "https://www.hsinchucombat.com/", "telephone": "+886-925-571-225", "image": "https://www.hsinchucombat.com/assets/final-logo.png", "address": {"@type": "PostalAddress", "streetAddress": "北區林森路 301 號 2 樓", "addressLocality": "新竹市", "addressRegion": "新竹市", "addressCountry": "TW"}, "areaServed": [{"@type": "City", "name": "新竹市"}, {"@type": "AdministrativeArea", "name": "新竹縣"}, {"@type": "City", "name": "苗栗市"}, {"@type": "AdministrativeArea", "name": "苗栗縣"}], "hasMap": "https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
 <link rel="stylesheet" href="hcf-stories.css?v=20261108">
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
 <link rel="stylesheet" href="hcf-christmas-wishes.css?v=20261208">
 <link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
-<script id="hcf-language-loader" src="/hcf-languages.js?v=20261217-local" defer></script>
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261217-art" defer></script>
 <link id="hcf-arrival-style" rel="stylesheet" href="/hcf-arrival.css?v=20261217">
 </head>
 <body data-page="phil">
 <header class="nav" id="nav"></header>
 
-<section class="phero">
-  <div class="phero-ghost">PHILOSOPHY</div>
-  <div class="phero-in">
-    <div class="kicker">WHY CHOOSE HCF / 品牌哲學</div>
-    <h1>在逆境中重生<br>看到自己有多<i>強大</i></h1>
-    <p>致力於推廣格鬥運動——它不是外人眼中的暴力，而是一種精神。</p>
+<section class="phil-stage" aria-labelledby="phil-heading">
+  <div class="phil-stage-art" aria-hidden="true">
+    <img class="active" fetchpriority="high" src="assets/philosophy-20261217/honor-cover-1600.webp" srcset="assets/philosophy-20261217/honor-cover-800.webp 800w, assets/philosophy-20261217/honor-cover-1600.webp 1600w" sizes="(max-width: 580px) 130vw, 100vw" width="1600" height="1000" alt="" draggable="false">
+    <img fetchpriority="low" src="assets/philosophy-20261217/courage-cover-1600.webp" srcset="assets/philosophy-20261217/courage-cover-800.webp 800w, assets/philosophy-20261217/courage-cover-1600.webp 1600w" sizes="(max-width: 580px) 130vw, 100vw" width="1600" height="1000" alt="" draggable="false">
+    <img fetchpriority="low" src="assets/philosophy-20261217/faith-cover-1600.webp" srcset="assets/philosophy-20261217/faith-cover-800.webp 800w, assets/philosophy-20261217/faith-cover-1600.webp 1600w" sizes="(max-width: 580px) 130vw, 100vw" width="1600" height="1000" alt="" draggable="false">
+  </div>
+  <div class="wrap">
+    <h1 id="phil-heading">品牌哲學<span lang="en" translate="no">HCF PHILOSOPHY</span></h1>
+    <div class="phil-lines">
+      <p class="active">出拳有力<strong>收拳有禮</strong></p>
+      <p>帶著害怕<strong>踏上擂台</strong></p>
+      <p>掌聲會停<strong>練習不停</strong></p>
+    </div>
+    <div class="phil-switch" role="group" aria-label="HCF 品牌哲學" hidden>
+      <button type="button" data-value="honor" aria-pressed="true"><b aria-hidden="true">01</b>榮譽</button>
+      <button type="button" data-value="courage" aria-pressed="false"><b aria-hidden="true">02</b>勇氣</button>
+      <button type="button" data-value="faith" aria-pressed="false"><b aria-hidden="true">03</b>信念</button>
+      <button type="button" class="phil-toggle" aria-label="暫停輪播"></button>
+    </div>
   </div>
 </section>
 
@@ -126,6 +101,8 @@
 
 <section class="manifesto dotbg">
   <div class="wrap rv">
+    <h2>在逆境中重生<br>看到自己有多<i>強大</i></h2>
+    <p class="intro">致力於推廣格鬥運動——它不是外人眼中的暴力，而是一種精神。</p>
     <p>人生就像一場沒有盡頭的拳賽，生活會不斷用重拳將你擊倒。<br>但真正的勇者，不是從未倒下，<i>而是每次倒下後都能重新站起</i>。<br>別害怕失敗——在這裡，我們將喚醒你體內潛藏的強大力量。</p>
   </div>
 </section>
@@ -133,31 +110,49 @@
 <section class="codes dotbg">
   <div class="wrap">
 
-    <article class="code rv">
-      <div class="sym"><span class="cno">CODE 01</span><div class="box"><picture><source srcset="philo-honor.webp" type="image/webp"><img src="philo-honor.png" alt="倒三角形 · 穩固根基" loading="lazy"></picture></div></div>
+    <article class="code rv" id="honor" aria-labelledby="honor-title">
+      <a class="phil-poster" href="assets/philosophy-20261217/honor-poster-1672.webp" aria-haspopup="dialog">
+        <img src="assets/philosophy-20261217/honor-poster-1672.webp" srcset="assets/philosophy-20261217/honor-poster-800.webp 800w, assets/philosophy-20261217/honor-poster-1672.webp 1672w" sizes="(max-width: 720px) 100vw, (max-width: 900px) 720px, (max-width: 1480px) 52vw, 760px" width="1672" height="941" alt="榮譽 出拳有力 收拳有禮" loading="lazy" decoding="async">
+        <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7"/></svg>
+      </a>
       <div class="cbody">
-        <div class="en">HONOR</div>
-        <h2>榮<i>譽</i></h2>
+        <div class="phil-code">
+          <img src="philo-honor.webp" width="62" height="62" alt="倒三角形 · 穩固根基" loading="lazy">
+          <div><span class="cno">CODE 01</span><span class="en" lang="en" translate="no">HONOR</span></div>
+        </div>
+        <h2 id="honor-title">榮譽</h2>
         <div class="motto">承認失敗，不找藉口。</div>
         <p class="t"><b>倒三角形——穩固根基，直面挑戰。</b>它象徵著我們不屈的意志與穩固的根基。在風暴與挑戰面前，我們如同紮根大地的磐石，將每一次打擊轉化為向下的力量。無論世界如何動盪，我們始終屹立不搖。</p>
       </div>
     </article>
 
-    <article class="code flip rv">
-      <div class="sym"><span class="cno">CODE 02</span><div class="box"><picture><source srcset="philo-courage.webp" type="image/webp"><img src="philo-courage.png" alt="蒙空鯊魚 · 主動出擊" loading="lazy"></picture></div></div>
+    <article class="code flip rv" id="courage" aria-labelledby="courage-title">
+      <a class="phil-poster" href="assets/philosophy-20261217/courage-poster-1672.webp" aria-haspopup="dialog">
+        <img src="assets/philosophy-20261217/courage-poster-1672.webp" srcset="assets/philosophy-20261217/courage-poster-800.webp 800w, assets/philosophy-20261217/courage-poster-1672.webp 1672w" sizes="(max-width: 720px) 100vw, (max-width: 900px) 720px, (max-width: 1480px) 52vw, 760px" width="1672" height="941" alt="勇氣 帶著害怕 踏上擂台" loading="lazy" decoding="async">
+        <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7"/></svg>
+      </a>
       <div class="cbody">
-        <div class="en">COURAGE</div>
-        <h2>勇<i>氣</i></h2>
+        <div class="phil-code">
+          <img src="philo-courage.webp" width="62" height="62" alt="蒙空鯊魚 · 主動出擊" loading="lazy">
+          <div><span class="cno">CODE 02</span><span class="en" lang="en" translate="no">COURAGE</span></div>
+        </div>
+        <h2 id="courage-title">勇氣</h2>
         <div class="motto">承擔後果，絕不逃避。</div>
         <p class="t"><b>蒙空鯊魚——主動出擊，求勝渴望。</b>這不僅僅是一條鯊魚，它是海洋中的頂級掠食者，是我們靈魂深處對勝利的渴望。在人生的海洋中，我們拒絕做被動的獵物，而是主動出擊的戰士，用行動和實力去爭取屬於自己的榮耀。</p>
       </div>
     </article>
 
-    <article class="code rv">
-      <div class="sym"><span class="cno">CODE 03</span><div class="box"><picture><source srcset="philo-faith.webp" type="image/webp"><img src="philo-faith.png" alt="海錨 · 堅定信念" loading="lazy"></picture></div></div>
+    <article class="code rv" id="faith" aria-labelledby="faith-title">
+      <a class="phil-poster" href="assets/philosophy-20261217/faith-poster-1672.webp" aria-haspopup="dialog">
+        <img src="assets/philosophy-20261217/faith-poster-1672.webp" srcset="assets/philosophy-20261217/faith-poster-800.webp 800w, assets/philosophy-20261217/faith-poster-1672.webp 1672w" sizes="(max-width: 720px) 100vw, (max-width: 900px) 720px, (max-width: 1480px) 52vw, 760px" width="1672" height="941" alt="信念 掌聲會停 練習不停" loading="lazy" decoding="async">
+        <svg viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><path d="M2 9V2h7M15 2h7v7M22 15v7h-7M9 22H2v-7"/></svg>
+      </a>
       <div class="cbody">
-        <div class="en">FAITH</div>
-        <h2>信<i>念</i></h2>
+        <div class="phil-code">
+          <img src="philo-faith.webp" width="62" height="62" alt="海錨 · 堅定信念" loading="lazy">
+          <div><span class="cno">CODE 03</span><span class="en" lang="en" translate="no">FAITH</span></div>
+        </div>
+        <h2 id="faith-title">信念</h2>
         <div class="motto">親手重建，絕不認輸。</div>
         <p class="t"><b>海錨——堅定信念，人生航標。</b>在波濤洶湧的人生大海中，海錨是我們最堅實的依靠。無論遭遇多大的風浪，信念如錨，讓我們在失敗後親手重建，絕不認輸，始終鎖定那個「為自己贏一次」的目標。</p>
       </div>
@@ -173,6 +168,16 @@
   </div>
 </section>
 
+
+<dialog class="phil-viewer" aria-label="品牌哲學海報">
+  <button type="button" class="exit" aria-label="關閉" autofocus>×</button>
+  <img alt="">
+  <nav aria-label="品牌哲學海報">
+    <button type="button" data-prev aria-label="上一張海報">‹</button>
+    <output aria-live="polite"></output>
+    <button type="button" data-next aria-label="下一張海報">›</button>
+  </nav>
+</dialog>
 
 <section class="philosophy-community" id="hcf-community" aria-labelledby="community-title">
   <div class="wrap community-grid">
@@ -209,25 +214,7 @@
 
 <script src="hcf.js?v=20261109-arena"></script>
 <script src="hcf-analytics.js?v=20261104-audit" defer></script>
-<script>
-/* ===== 品牌哲學：3D 傾斜符號（桌機游標，手機保留浮動） ===== */
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  document.querySelectorAll('.codes .sym').forEach(function(sym){
-    var box=sym.querySelector('.box'),img=sym.querySelector('img');
-    if(!box||!img)return;
-    sym.addEventListener('pointermove',function(e){
-      var r=box.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width-0.5, py=(e.clientY-r.top)/r.height-0.5;
-      img.style.transform='rotateY('+(px*24).toFixed(2)+'deg) rotateX('+(-py*24).toFixed(2)+'deg) scale(1.07)';
-      box.style.setProperty('--gx',(px*70+50).toFixed(1)+'%');
-      box.style.setProperty('--gy',(py*70+50).toFixed(1)+'%');
-    });
-    sym.addEventListener('pointerleave',function(){img.style.transform='';});
-  });
-})();
-</script>
+
 <script src="hcf-stories.js?v=20261108" defer></script>
 </body>
 </html>
