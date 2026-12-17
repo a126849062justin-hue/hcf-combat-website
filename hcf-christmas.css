@@ -1,3 +1,4 @@
+@import url("/assets/christmas-20261217/globes.css");
 /* Seasonal styles stay scoped to the Christmas component. */
 #hcf-christmas,.hcfx-home{--hcfx-red:#c81015;--hcfx-gold:#e5c790;--hcfx-cream:#fff5e0;--hcfx-green:#14352c;font-family:"Noto Sans TC","PingFang TC",sans-serif;color:var(--hcfx-cream);line-height:1.6}
 #hcf-christmas *,#hcf-christmas *::before,#hcf-christmas *::after,.hcfx-home *,.hcfx-home *::before,.hcfx-home *::after{box-sizing:border-box}
@@ -6,24 +7,22 @@
 #hcf-christmas button:disabled{cursor:default;opacity:.55}
 #hcf-christmas [hidden]{display:none!important}
 #hcfx-snow{position:fixed;inset:0;width:100%;height:100%;z-index:135;pointer-events:none}
-.hcfx-lights{position:fixed;top:0;left:0;right:0;height:24px;display:flex;justify-content:space-around;pointer-events:none;z-index:9998;border-top:1px solid #8b755c66}
-.hcfx-bulb{--bulb:#ffd46b;--glow:#ffc44d99;position:relative;display:flex;justify-content:center;align-items:flex-start;flex-shrink:0;width:36px;height:24px;padding:0;border:0;background:transparent;pointer-events:auto;color:var(--bulb)}
-.hcfx-bulb[data-hcfx-color="red"]{--bulb:#ff6865;--glow:#ff454d88}.hcfx-bulb[data-hcfx-color="green"]{--bulb:#91edb6;--glow:#50dc8b88}
-.hcfx-lights i{display:block;width:4px;height:7px;border-radius:0 0 60% 60%;background:var(--bulb);box-shadow:0 0 8px var(--bulb);pointer-events:none;transition:filter .2s}
+.hcfx-lights{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;pointer-events:none;z-index:9998;border-top:2px solid #345443;--globe:clamp(21px,1.75vw,26px)}
+.hcfx-bulb{--drop:5px;position:relative;display:flex;justify-content:center;align-items:flex-start;flex-shrink:0;width:44px;height:calc(var(--drop) + var(--globe));padding:0;border:0;background:transparent;pointer-events:auto;color:var(--bulb)}
+.hcfx-bulb:nth-child(even){--drop:8px}
+.hcfx-bulb::before{content:"";position:absolute;width:2px;height:var(--drop);top:0;background:#375343}
+.hcfx-lights i{position:relative;flex-shrink:0;margin-top:var(--drop);pointer-events:none}
 #hcf-christmas .hcfx-bulb:focus-visible{outline-offset:-2px;border-radius:5px}
 .hcfx-bulb.hcfx-lit i{animation:hcfx-light-pulse .75s ease-out}
-.hcfx-bulb.hcfx-lit::after{content:"";position:absolute;top:9px;left:50%;width:22px;height:22px;border:1px solid var(--bulb);border-radius:50%;pointer-events:none;animation:hcfx-light-ring .75s ease-out both}
+.hcfx-bulb.hcfx-lit::after{content:"";position:absolute;top:calc(var(--drop) + var(--globe)/2);left:50%;width:var(--globe);height:var(--globe);border:1px solid var(--bulb);border-radius:50%;pointer-events:none;animation:hcfx-light-ring .75s ease-out both}
 @keyframes hcfx-light-pulse{35%{filter:brightness(1.7) drop-shadow(0 0 10px var(--bulb))}to{filter:none}}
 @keyframes hcfx-light-ring{from{opacity:.8;transform:translate(-50%,-50%) scale(.3)}to{opacity:0;transform:translate(-50%,-50%) scale(3.5)}}
 @media(hover:hover){.hcfx-bulb:hover i{filter:brightness(1.5) drop-shadow(0 0 6px var(--bulb))}}
-@media(max-width:920px){.hcfx-bulb:nth-child(n+9){display:none}}
-@media(min-width:921px){
- .hcfx-lights{height:34px;border-top:2px solid #43624e;filter:drop-shadow(0 1px 2px #0002)}
- .hcfx-bulb{width:44px;height:32px}
- .hcfx-lights i{position:relative;flex-shrink:0;width:12px;height:20px;margin-top:6px;border:1px solid #fff9;border-radius:42% 42% 50% 50%;background:radial-gradient(ellipse at 35% 27%,#fff 0 8%,var(--bulb) 52%);box-shadow:0 0 8px var(--bulb),0 0 20px var(--glow),0 0 34px var(--glow);transform:rotate(-9deg)}
- .hcfx-lights i::before{content:"";position:absolute;top:-8px;left:4px;width:2px;height:8px;background:#43624e}
- .hcfx-lights i::after{content:"";position:absolute;top:-3px;left:1px;width:8px;height:4px;background:#42634d;border-radius:2px 2px 0 0}
- .hcfx-bulb:nth-child(even) i{transform:rotate(9deg)}
+@media(max-width:920px){
+ .hcfx-lights{height:24px;--globe:clamp(15px,4vw,18px)}
+ .hcfx-bulb{--drop:3px;width:36px;min-height:24px}
+ .hcfx-bulb:nth-child(even){--drop:6px}
+ .hcfx-bulb:nth-child(n+9){display:none}
 }
 .hcfx-dock{position:fixed;bottom:20px;left:16px;display:flex;align-items:center;gap:4px;z-index:170;filter:drop-shadow(0 4px 14px #0003)}
 .hcfx-dock button{border:1px solid #d1b27970;background:#14352cf5;color:#fff5e0;min-height:46px}
@@ -105,9 +104,25 @@
 .hcf-audio-host>#hcf-christmas{display:none}
 @media(max-width:720px){
  .hcfx-home-inner{padding:34px 25px 26px;grid-template-columns:1fr;gap:0}.hcfx-home h2{font-size:32px;line-height:1.5}.hcfx-home-copy{max-width:480px;margin:auto;width:100%}.hcfx-home p{font-size:14px;margin-bottom:18px}.hcfx-home-note{font-size:9px}.hcfx-present{height:290px;margin-top:16px}.hcfx-present-word{font-size:70px;top:9px}.hcfx-present .hcfx-gift-art{transform:translate(-50%,-50%) scale(.82)}.hcfx-present-caption{bottom:3px;font-size:10px}.hcfx-home-bottom{margin:0 25px;padding:15px 0 18px;font-size:8px;letter-spacing:.12em;gap:16px}
- .hcfx-dock{left:12px;gap:3px}.hcfx-dock-open{padding:6px 9px;font-size:11px!important;gap:6px}.hcfx-dock-open>svg{width:22px;height:22px}.hcfx-dock-open small{font-size:7px}.hcfx-snow-switch{width:38px;font-size:18px!important}.hcfx-lights i{width:3px;height:5px}
+ .hcfx-dock{left:12px;gap:3px}.hcfx-dock-open{padding:6px 9px;font-size:11px!important;gap:6px}.hcfx-dock-open>svg{width:22px;height:22px}.hcfx-dock-open small{font-size:7px}.hcfx-snow-switch{width:38px;font-size:18px!important}
  #hcfx-dialog{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border-radius:12px}.hcfx-dialog-layout{display:block;min-height:0}.hcfx-scene{height:112px;min-height:0;padding:21px 22px;border-right:0;border-bottom:1px solid #c6b27c25}.hcfx-scene-word{font-size:22px;line-height:1.1;letter-spacing:.01em;margin-top:10px;max-width:210px;white-space:nowrap}.hcfx-scene-word br{display:none}.hcfx-scene-word em{display:block}.hcfx-scene-kicker{font-size:8px}.hcfx-scene .hcfx-gift-art{left:auto;right:-52px;top:62px;transform:translateY(-50%) scale(.34)}.hcfx-scene-bottom,.hcfx-tree{display:none}.hcfx-close{right:9px;top:9px;width:38px;height:38px;background:#0b201acc}.hcfx-play{padding:21px 21px 16px}.hcfx-play>.hcfx-eyebrow{font-size:9px;letter-spacing:.15em}.hcfx-play h2{font-size:26px;margin:7px 0}.hcfx-play #hcfx-description{font-size:12px;max-width:290px}.hcfx-progress{margin-top:16px}.hcfx-glove{padding:9px 3px 10px}.hcfx-glove-art{width:61px}.hcfx-glove b{font-size:13px}.hcfx-glove small{font-size:7px}.hcfx-message{font-size:11px;min-height:35px;margin-top:13px}.hcfx-footer{margin-top:10px;padding-top:7px;font-size:9px;gap:2px}.hcfx-footer button{font-size:10px!important}.hcfx-wish{padding:16px}.hcfx-wish h3{font-size:22px}.hcfx-wish-body{font-size:12px;margin-bottom:11px}.hcfx-wish-tools{margin-top:12px}.hcfx-complete .hcfx-message{font-size:10px}
 }
 @media(max-width:720px){.hcfx-close{position:sticky;top:9px;right:auto;width:44px;height:44px;margin:9px 9px -53px auto}.hcfx-snow-switch{width:44px}}
 @media(max-width:359px){.hcfx-scene .hcfx-gift-art{display:none}.hcfx-play{padding:17px 15px 12px}.hcfx-play h2{font-size:24px}.hcfx-glove-art{width:52px}.hcfx-home-inner{padding-inline:20px}.hcfx-home h2{font-size:29px}.hcfx-home-bottom{flex-wrap:wrap;gap:8px}.hcfx-scene-word{font-size:23px}}
 @media(prefers-reduced-motion:reduce){#hcf-christmas *,#hcf-christmas *::before,#hcf-christmas *::after,.hcfx-home *,.hcfx-home *::before,.hcfx-home *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hcfx-glove:hover,.hcfx-home-cta:hover{transform:none}}
+
+/* Clear the pendant bulbs while the seasonal strip is mounted. */
+body:has(#hcf-christmas){--hcfx-clearance:clamp(29px,2.55vw,35px)}
+body:has(#hcf-christmas) header.nav .nav-in,
+body:has(#hcf-christmas) header>.wrap.nav,
+body:has(#hcf-christmas) header.arena-header{
+ box-sizing:border-box;padding-top:var(--hcfx-clearance);min-height:calc(58px + var(--hcfx-clearance))
+}
+body:has(#hcf-christmas) header#nav.hcfvl-has-design .nav-in{min-height:calc(68px + var(--hcfx-clearance))}
+body:has(#hcf-christmas) :is(header.hd .hd-in,header.site-header,header.case-nav){padding-top:var(--hcfx-clearance)}
+@media(max-width:920px){
+ body:has(#hcf-christmas){--hcfx-clearance:24px}
+ body:has(#hcf-christmas) header.nav .nav-in,
+ body:has(#hcf-christmas) header#nav.hcfvl-has-design .nav-in,
+ body:has(#hcf-christmas) header>.wrap.nav{min-height:76px}
+}

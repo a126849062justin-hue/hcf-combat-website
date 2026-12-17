@@ -36,7 +36,7 @@ async function startChristmas(rules) {
   window.__hcfChristmasStarting = true;
   if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
   const css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/hcf-christmas.css?v=20261123';
+  css.rel = 'stylesheet'; css.href = '/hcf-christmas.css?v=20261217';
   const ready = new Promise(resolve => {css.onload=()=>resolve(true);css.onerror=()=>resolve(false);});
   document.head.append(css);
   if (!await ready) {window.__hcfChristmasStarting=false;return;}

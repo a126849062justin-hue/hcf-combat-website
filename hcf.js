@@ -5,7 +5,7 @@ var page=document.body.dataset.page||'';
 // The booking wizard owns its navigation; keep the lead integration below active.
 if(page==='booking')return;
 var NAV='<div class="nav-in">\
-<a class="nav-logo" href="index.html"><img src="assets/final-logo.png" alt="HCF"><span class="nlk"><b>HCF</b><em>COMBAT SYSTEM</em></span></a>\
+<a class="nav-logo hcf-brand-link" href="index.html" aria-label="HCF 新竹格鬥首頁"><img class="hcf-mark hcf-mark-black" src="/assets/hcf-wordmark-black.webp" width="520" height="203" alt="HCF 新竹格鬥"><img class="hcf-mark hcf-mark-white" src="/assets/hcf-wordmark-white.webp" width="520" height="207" alt="HCF 新竹格鬥"></a>\
 <nav class="nav-links">\
 <a href="index.html" data-p="home" data-en="HOME">首頁</a>\
 <a href="news.html" data-p="news" data-en="EVENTS">最新活動</a>\
