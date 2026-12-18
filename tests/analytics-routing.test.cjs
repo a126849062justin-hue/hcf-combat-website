@@ -41,3 +41,14 @@ test('unknown tags never enter analytics and normal referrer or stored attributi
  assert.equal(attribution('', 'instagram','https://www.hsinchucombat.com/').event.params.source,'instagram');
  assert.equal(attribution('?utm_source=__proto__',null,'').event.params.source,'direct');
 });
+test('AI referrals stay distinct across booking steps without storing prompts or URLs',()=>{
+ for(const [host,expected] of Object.entries({'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','www.perplexity.ai':'perplexity','copilot.microsoft.com':'copilot','gemini.google.com':'gemini','claude.ai':'claude'})){
+  const first=attribution('',null,'https://'+host+'/chat/PRIVATE_VALUE?q=PRIVATE_VALUE');
+  assert.equal(first.event.params.source,expected);
+  assert.equal(attribution('',first.stored,'https://www.hsinchucombat.com/courses').event.params.source,expected);
+  assert(!JSON.stringify(first).includes('PRIVATE_VALUE'));
+ }
+ assert.equal(attribution('?utm_source=chatgpt.com',null,'').event.params.source,'chatgpt');
+ assert.equal(attribution('',null,'https://notchatgpt.com/').event.params.source,'referral');
+ assert.equal(attribution('',null,'https://chatgpt.com.example.org/').event.params.source,'referral');
+});

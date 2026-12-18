@@ -5,18 +5,35 @@
   var names = new Set(['shark_guide_start','shark_guide_complete','shark_booking_click','shark_minimize','booking_prefill','booking_start','booking_step_view','booking_step_complete','booking_step_leave','booking_edit','booking_submit_success','booking_submit_failure','booking_line_open','booking_copy','booking_entry','first_visit_view','first_visit_video','design_case_view','design_case_entry','design_inquiry_click']);
   var local = !['www.hsinchucombat.com','hsinchucombat.com'].includes(location.hostname);
   var source = 'direct';
+  // Retain only the provider name, never the referring URL or search terms.
+  var providers = {
+    'chatgpt.com':'chatgpt', 'chat.openai.com':'chatgpt', 'perplexity.ai':'perplexity',
+    'gemini.google.com':'gemini', 'copilot.microsoft.com':'copilot', 'claude.ai':'claude'
+  };
+  var aliases = {
+    google:'google',google_maps:'google',google_business_profile:'google',instagram:'instagram',
+    ig:'instagram',facebook:'facebook',fb:'facebook',youtube:'youtube',threads:'threads',
+    referral:'referral',chatgpt:'chatgpt',perplexity:'perplexity',gemini:'gemini',copilot:'copilot',claude:'claude'
+  };
+  function identify(host) {
+    var domain = Object.keys(providers).find(function(d){return host===d || host.endsWith('.'+d);});
+    if (domain) return providers[domain];
+    if (/(^|\.)google\./.test(host)) return 'google';
+    if (/(^|\.)instagram\.com$/.test(host)) return 'instagram';
+    if (/(^|\.)(facebook\.com|fb\.com)$/.test(host)) return 'facebook';
+    if (/(^|\.)youtube\.com$/.test(host)) return 'youtube';
+    if (/(^|\.)threads\.(net|com)$/.test(host)) return 'threads';
+    return host && host !== location.hostname ? 'referral' : 'direct';
+  }
   try {
-    var prior = sessionStorage.getItem('hcf-entry-source');
     var ref = document.referrer ? new URL(document.referrer).hostname : '';
-    var tagged = new URLSearchParams(location.search || '').get('utm_source') || '';
-    var aliases = {google:'google',google_maps:'google',google_business_profile:'google',instagram:'instagram',ig:'instagram',facebook:'facebook',fb:'facebook',youtube:'youtube',threads:'threads',referral:'referral'};
-    tagged = Object.prototype.hasOwnProperty.call(aliases,tagged.toLowerCase()) ? aliases[tagged.toLowerCase()] : '';
-    if (tagged) {source=tagged;sessionStorage.setItem('hcf-entry-source',source);}
-    else if (prior && /^(direct|google|instagram|facebook|youtube|threads|referral)$/.test(prior)) source = prior;
-    else {
-      source = /(^|\.)google\./.test(ref) ? 'google' : /(^|\.)instagram\.com$/.test(ref) ? 'instagram' : /(^|\.)(facebook\.com|fb\.com)$/.test(ref) ? 'facebook' : /(^|\.)youtube\.com$/.test(ref) ? 'youtube' : /(^|\.)threads\.(net|com)$/.test(ref) ? 'threads' : ref && ref !== location.hostname ? 'referral' : 'direct';
-      sessionStorage.setItem('hcf-entry-source', source);
-    }
+    var tag = (new URLSearchParams(location.search || '').get('utm_source') || '').toLowerCase();
+    var sources = Object.assign({},providers,aliases);
+    var tagged = Object.prototype.hasOwnProperty.call(sources,tag) ? sources[tag] : '';
+    source = tagged || identify(ref);
+    var prior = sessionStorage.getItem('hcf-entry-source');
+    if (!tagged && (prior === 'direct' || Object.values(aliases).includes(prior))) source = prior;
+    sessionStorage.setItem('hcf-entry-source',source);
   } catch (_) {}
   window.hcfGrowthTrack = function (name, data) {
     if (!names.has(name)) return;
