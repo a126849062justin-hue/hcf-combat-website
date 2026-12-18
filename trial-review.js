@@ -215,6 +215,7 @@
     // delivery cannot undo an accepted inbox record or prompt duplicate retries.
     Promise.resolve().then(function(){return fetch('https://formsubmit.co/ajax/'+LEAD_EMAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});}).catch(function(){});
     document.getElementById('doneReceipt').textContent='APP 收件編號 '+result.id;
+    document.querySelector('.hcf-public-review').hidden=false;
     track('trial_review_submit');
     document.getElementById('recMain').textContent=rec.main;document.getElementById('recReason').textContent=rec.reason;
     document.getElementById('recAlt').textContent=rec.alt;
