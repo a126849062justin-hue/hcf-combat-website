@@ -135,7 +135,7 @@
   async function load(lang) {
     if (lang === sourceLang) return null;
     if (!packs.has(lang)) {
-      const promise = fetch('/languages/' + lang + '.json?v=20261217-art', {credentials: 'omit'})
+      const promise = fetch('/languages/' + lang + '.json?v=20261218-local', {credentials: 'omit'})
         .then(response => {
           if (!response.ok) throw new Error('Language unavailable');
           return response.json();
