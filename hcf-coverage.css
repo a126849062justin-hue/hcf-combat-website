@@ -1,0 +1,22 @@
+.hcf-coverage {
+  background:#131314; color:#fff; margin-top:32px; padding:clamp(20px,3vw,34px);
+  border-top:4px solid #c81015; scroll-margin-top:110px; overflow-wrap:anywhere;
+}
+.hcf-coverage h3 {font-size:clamp(1.14rem,3vw,1.4rem); color:#fff; margin:0 0 16px; line-height:1.55}
+.hcf-coverage a {
+  display:grid; grid-template-columns:7.3rem minmax(9rem,1fr) 2fr 12px; align-items:center;
+  min-height:52px; gap:12px; border-top:1px solid #3d3e41; color:white; padding:13px 0;
+  text-decoration:none; line-height:1.55;
+}
+.hcf-coverage a::after {content:""; width:8px; height:8px; border:solid #ff666a; border-width:2px 2px 0 0}
+.hcf-coverage time, .hcf-coverage em {font:700 .82rem/1.5 Arial,sans-serif; color:#ff9497; letter-spacing:.075em}
+.hcf-coverage a b {color:white; font-size:1rem}
+.hcf-coverage a span {font-size:.95rem; color:#f0f0f1}
+.hcf-coverage a:hover span, .hcf-coverage a:focus-visible span {text-decoration:underline; text-underline-offset:4px}
+.hcf-coverage a:focus-visible {outline:2px solid white; outline-offset:3px}
+.hcf-coverage p {margin:0 0 14px; font-size:.88rem; color:#c8c8ca; line-height:1.8}
+@media (max-width:780px) {
+  .hcf-coverage a {grid-template-columns:1fr 12px; gap:3px 10px}
+  .hcf-coverage a > * {grid-column:1}
+  .hcf-coverage a::after {grid-column:2; grid-row:2}
+}

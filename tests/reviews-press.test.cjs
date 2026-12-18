@@ -44,3 +44,18 @@ test('press materials and article anchors lead to existing resources', () => {
     }
   }
 });
+
+test('coach and press pages identify the same public sources and current location', () => {
+  const coach = read('coach-huang.html');
+  const person = JSON.parse(coach.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1]);
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person.sameAs[0], 'https://www.tkba.tw/Fighter/A00080');
+  assert.equal(person.subjectOf.url, 'https://www.youtube.com/watch?v=pKzXWJIAmsg');
+  for (const html of [coach, read('partnership.html')]) {
+    const archive = html.match(/id="media-archive"[^>]*>([^]*?)<\/section>/)[1];
+    assert.ok(archive.includes(person.sameAs[0]));
+    assert.ok(archive.includes(person.subjectOf.url));
+    assert.match(archive, /tw\.sports\.yahoo\.com\/news\//);
+    assert.ok(archive.includes('新竹市北區林森路 301 號 2 樓'));
+  }
+});
