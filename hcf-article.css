@@ -8,7 +8,7 @@
 .hcf-article a:focus-visible,.hcf-article summary:focus-visible,.article-table:focus-visible{outline:3px solid #c81015;outline-offset:5px}
 .article-hero{padding:18px 0 34px;border-bottom:1px solid #ddd}
 .article-eyebrow{font-family:var(--en, sans-serif);font-size:.78rem;font-weight:700;letter-spacing:.14em;color:#a70d12}
-.hcf-article h1{font-family:var(--serif,serif);font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.3;color:#111;margin:14px 0 20px;letter-spacing:-.02em}
+.hcf-article h1{text-wrap:balance;overflow-wrap:anywhere;font-family:var(--serif,serif);font-size:clamp(2rem,5.4vw,3.2rem);line-height:1.3;color:#111;margin:14px 0 20px;letter-spacing:-.02em}
 .hcf-article h1 span{display:block;color:#c81015}
 .article-description{font-size:1.08rem;color:#444;max-width:720px;line-height:1.9}
 .article-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;color:#555;font-size:.82rem}
@@ -67,3 +67,6 @@ body.hcf-reading > #hcf-languages{top:calc(-1 * var(--reading-nav-height))}
  body.hcf-reading.mnav-lock{overflow:hidden}
  body.hcf-reading.mnav-lock .nav{z-index:1300}
 }
+
+/* Leave the course assistant available without covering the reading column. */
+@media(max-width:880px){body.hcf-reading{--hcf-speech-display:none}}
