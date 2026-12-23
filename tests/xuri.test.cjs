@@ -57,3 +57,8 @@ test('green tea calculator awards one cup per complete NT$1,000 and rejects inva
     assert.equal(error.hidden, false);
   }
 });
+
+test('the counter shortcut goes directly to the shop without any pairing or member code', () => {
+  const matches = read('_redirects').split('\n').map(row => row.trim().split(/\s+/)).filter(([url]) => url === '/tea');
+  assert.deepEqual(matches, [['/tea', 'https://hcf-admin-free.a126849062justin.workers.dev/?xuri=shop', '302']]);
+});
