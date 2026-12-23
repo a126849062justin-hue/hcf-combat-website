@@ -15,7 +15,7 @@
   host.style.visibility = 'hidden';
   const root = host.attachShadow({mode: 'open'});
   const sheet = document.createElement('link');
-  sheet.rel = 'stylesheet'; sheet.href = '/hcf-assistant.css?v=20261109-arena';
+  sheet.rel = 'stylesheet'; sheet.href = '/hcf-assistant.css?v=20261223-tea';
   const widget = document.createElement('div');
   widget.className = 'widget'; widget.dataset.mood = 'ready';
   widget.innerHTML = `
