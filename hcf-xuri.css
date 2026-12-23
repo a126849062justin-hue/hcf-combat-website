@@ -1,0 +1,177 @@
+/* HCF and Xu Ri Tea share this campaign on the home and news pages. */
+.xuri-teaser {
+  display:inline-flex; align-items:center; align-self:flex-start; gap:10px;
+  max-width:100%; margin-bottom:8px; padding:3px 18px 3px 5px;
+  color:#fff; background:#102631; border:1px solid #ffffff75;
+  border-radius:40px; line-height:1.35; font:800 .9rem/1.4 var(--sans);
+  box-shadow:0 3px 12px #00142744;
+}
+.xuri-teaser img {width:46px; height:46px; padding:2px; background:white; border-radius:50%}
+.xuri-teaser span {color:#ffce5e}
+.xuri-teaser::after,.xuri-primary::after,.xuri-shop::after,.xuri-line::after {
+  content:""; flex:none; width:.45em; height:.45em; border:solid currentColor;
+  border-width:0 2px 2px 0; transform:rotate(45deg); margin-top:-.18em;
+}
+.xuri-teaser:hover {background:#a70d12}
+.xuri-teaser:focus-visible,.xuri :focus-visible,.xuri-calc :focus-visible {
+  outline:3px solid #2180e6; outline-offset:4px;
+}
+.xuri,.xuri-calc {scroll-margin-top:80px; font-family:var(--sans); line-height:1.5; overflow-wrap:anywhere}
+.xuri {
+  --navy:#092536; --crimson:#c80e19; color:var(--navy);
+  isolation:isolate; position:relative; overflow:hidden;
+  background:linear-gradient(112deg,#fff 48%,#f7fbfc); border-bottom:1px solid #dce4e6;
+}
+.xuri::before {
+  content:""; position:absolute; z-index:-1; inset:0 0 0 45%; opacity:.42;
+  background:radial-gradient(circle,#86b0bf 1.25px,transparent 1.5px) center / 11px 11px;
+  mask-image:radial-gradient(ellipse closest-side at 60% 48%,black 40%,transparent);
+}
+.xuri::after {
+  content:""; position:absolute; z-index:-1; width:15%; height:100%; top:0; right:0;
+  background:linear-gradient(112deg,transparent 60%,var(--navy) 60% 66%,transparent 66% 70%,var(--crimson) 70%);
+}
+.xuri-in {
+  width:min(1140px,88%); margin:auto; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"head art" "offer art"; column-gap:3%;
+  padding:clamp(45px,5.3vw,76px) 0;
+}
+.xuri-head {grid-area:head; align-self:end}
+.xuri-brands {display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; font-size:clamp(.82rem,1.4vw,1rem)}
+.xuri-brands b {font-weight:900; letter-spacing:.03em}
+.xuri-brands i {height:15px; width:15px; position:relative; transform:rotate(45deg)}
+.xuri-brands i::before,.xuri-brands i::after {
+  content:""; display:block; height:3px; width:100%; background:var(--crimson); position:absolute; top:6px;
+}
+.xuri-brands i::after {transform:rotate(90deg)}
+.xuri-brands span {
+  font-size:.8em; font-weight:800; color:white; background:var(--crimson);
+  padding:4px 13px; letter-spacing:.1em; clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);
+}
+.xuri #xuri-title {
+  font:900 clamp(50px,6.25vw,82px)/1.1 var(--sans); color:var(--navy);
+  letter-spacing:-.05em; margin:24px 0 0; text-wrap:balance;
+}
+.xuri #xuri-title span,.xuri #xuri-title em {display:block; width:fit-content; transform:skewX(-7deg)}
+.xuri #xuri-title em {
+  position:relative; color:var(--crimson); font-style:normal; font-size:1.08em;
+}
+.xuri #xuri-title em::after {
+  content:""; position:absolute; z-index:-1; bottom:-4%; left:0; width:104%; height:22%;
+  background:#ffd568; clip-path:polygon(0 50%,100% 5%,93% 44%,0 95%);
+}
+.xuri-art {
+  position:relative; grid-area:art; align-self:center; justify-self:center;
+  display:block; width:min(100%,500px); isolation:isolate;
+}
+.xuri-art::before {
+  content:""; position:absolute; inset:4% -3% 17%; z-index:-1; border-radius:50%;
+  background:linear-gradient(#ffe583,#ffbc32 52%,#f78d19);
+  mask-image:linear-gradient(#000 0 59%,transparent 59% 60%,#000 60% 71%,transparent 71% 73%,#000 73% 81%,transparent 81%);
+}
+.xuri-art img {display:block; width:100%; height:auto; object-fit:contain}
+.xuri-offer {grid-area:offer; align-self:start; margin-top:28px}
+.xuri .xuri-rate {font-size:clamp(1.12rem,2vw,1.55rem); font-weight:700; margin:0; line-height:1.48}
+.xuri-rate strong {display:block; color:var(--navy); font-weight:900; font-size:1.23em}
+.xuri .xuri-example {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:18px 0 0;
+  border-block:1px solid #d0dadd; padding:12px 0; font-size:1rem; width:fit-content;
+}
+.xuri-example span {color:#455865}
+.xuri-example b {font-weight:800}
+.xuri-example strong {font-size:1.22em; color:#ba0a15; font-weight:900}
+.xuri-example i {width:22px; height:2px; background:currentColor; position:relative}
+.xuri-example i::after {
+  content:""; width:6px; height:6px; position:absolute; right:0; top:-3px;
+  border-top:2px solid; border-right:2px solid; transform:rotate(45deg);
+}
+.xuri-actions {display:flex; gap:12px 22px; align-items:center; flex-wrap:wrap; margin-top:22px}
+.xuri-actions a,.xuri-line {
+  display:inline-flex; align-items:center; justify-content:center; min-height:48px;
+  font-weight:800; text-decoration:none; gap:12px; font-size:1rem;
+}
+.xuri .xuri-primary {color:white; padding:12px 26px; background:var(--crimson); border-radius:4px}
+.xuri .xuri-primary:hover {background:#a10c12}
+.xuri .xuri-shop {color:var(--navy); text-decoration:underline; text-underline-offset:5px}
+.xuri-shop::after,.xuri-line::after {transform:rotate(-90deg); margin-top:0; background:linear-gradient(45deg,transparent 40%,currentColor 41% 58%,transparent 59%)}
+.xuri-shop:hover {text-decoration-thickness:2px}
+@media(prefers-reduced-motion:no-preference) {
+  .xuri-art img {transition:transform .32s ease-out}
+  .xuri-art:is(:hover,:focus-visible) img {transform:translateY(-4px) rotate(-2deg) scale(1.025)}
+}
+.xuri-calc {background:#092536; color:white}
+.xuri-calc-in {
+  width:min(1140px,88%); margin:auto; display:grid; gap:18px 28px; align-items:center;
+  grid-template-columns:1.45fr 1fr 1fr auto; padding:32px 0;
+}
+.xuri-calc h2 {color:#fff; font:900 clamp(1.35rem,2.1vw,1.8rem)/1.35 var(--sans); margin:0}
+.xuri-calc p {margin:6px 0 0; font-size:.92rem; color:#d6e4ea}
+.xuri-money {display:flex; gap:10px; margin-top:5px; align-items:center; background:#fff; color:#344d5c; padding-inline:14px; border-radius:4px}
+.xuri-money span {white-space:nowrap}
+.xuri-money input {
+  border:0; width:100%; min-width:0; padding:10px 0; font:800 1.35rem/1.4 var(--sans);
+  background:white; color:#092536; font-variant-numeric:tabular-nums;
+}
+.xuri-money input:focus {outline:none}
+.xuri-money:focus-within {outline:3px solid #ffcc53; outline-offset:3px}
+.xuri-field label {font-size:.88rem; color:#fff; font-weight:700}
+.xuri-calc #xuri-error {color:#ffcccc}
+.xuri-calc output {display:flex; align-items:baseline; flex-wrap:wrap; justify-content:center; gap:4px 8px}
+.xuri-calc output strong {color:#ffce56; font:800 2.8rem/1.2 var(--en); font-variant-numeric:tabular-nums}
+.xuri-line {color:#fff; padding:11px 18px; border-radius:4px; border:1px solid #b8cfd7}
+html[lang="en"] .xuri-calc output span:last-child {display:none}
+.xuri-line:hover {color:#092536; background:#fff}
+.xuri [hidden],.xuri-calc[hidden],.xuri-calc [hidden] {display:none}
+html[data-hcf-translated] .xuri #xuri-title {font-size:clamp(34px,4.4vw,60px); letter-spacing:-.025em; line-height:1.25}
+html[data-hcf-translated] .xuri-example span {width:100%}
+:lang(th) .xuri #xuri-title {line-height:1.45}
+body.xuri-reading {--hcf-speech-display:none}
+@media(max-width:1060px) {
+  body.xuri-reading :is(#hcf-shark-assistant,.hcfx-dock,#totop):not(:focus-within) {visibility:hidden!important}
+  .xuri-calc-in {grid-template-columns:1fr 1fr}
+  .xuri-calc-copy {grid-column:1 / -1}
+  .xuri-line {grid-column:1 / -1; justify-self:start}
+  .xuri-example span {width:100%}
+  .xuri::after {top:auto; bottom:0; width:10%; height:42%}
+  .xuri .xuri-brands {gap:6px 8px}
+  .xuri-actions {column-gap:14px}
+}
+@media(max-width:760px) {
+  .xuri-teaser {gap:7px; font-size:.78rem; padding-right:13px; margin-bottom:3px}
+  .xuri-teaser img {width:38px; height:38px}
+  .xuri::before {inset:6% 0 39%; mask-image:radial-gradient(ellipse closest-side,black 20%,transparent)}
+  .xuri::after {display:none}
+  .xuri-in {
+    width:min(94%,510px); grid-template-columns:100%; grid-template-areas:"head" "art" "offer";
+    text-align:center; padding:34px 0 36px;
+  }
+  .xuri #xuri-title {font-size:clamp(28px,8.6vw,44px); margin:14px 0 0; line-height:1.3}
+  .xuri #xuri-title span,.xuri #xuri-title em {display:inline-block}
+  .xuri-brands,.xuri-example,.xuri-actions {justify-content:center}
+  .xuri-art {width:min(66vw,305px); margin-top:12px}
+  .xuri-offer {margin-top:9px}
+  .xuri .xuri-example {margin:12px auto 0; font-size:.84rem; padding:10px 0; gap:4px 6px}
+  .xuri-example span {width:auto}
+  .xuri-example i {width:16px}
+  .xuri-actions {margin-top:16px; gap:6px 16px}
+  .xuri-actions a {font-size:.9rem; gap:8px}
+  .xuri .xuri-primary {padding:10px 16px}
+  .xuri-calc-in {gap:16px 12px; padding:26px 0; width:min(88%,510px); grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  .xuri-calc output {gap:5px; font-size:.9rem; align-self:end; min-height:49px}
+  .xuri-calc output strong {font-size:2.05rem}
+  .xuri-money {padding-inline:10px; gap:6px}
+  .xuri-money input {font-size:1.15rem}
+  html[data-hcf-translated] .xuri #xuri-title {font-size:clamp(23px,6.8vw,32px)}
+  html[data-hcf-translated] .xuri-calc-in {grid-template-columns:1fr}
+  html[data-hcf-translated] .xuri-calc output {justify-content:flex-start}
+  html[data-hcf-translated] .xuri-teaser {font-size:.72rem}
+}
+@media(max-width:360px) {
+  .xuri-in {padding-block:24px}
+  .xuri-art {width:60vw; margin-top:7px}
+  .xuri .xuri-example {margin-top:6px; padding:7px 0}
+  .xuri-example span {width:100%}
+  .xuri-actions {gap:5px 10px}
+  .xuri .xuri-primary {padding-inline:12px}
+}
