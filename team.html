@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<title>新竹泰拳教練團隊 黃謙和與高大可 HCF 新竹格鬥</title>
-<meta name="description" content="認識 HCF 新竹格鬥的黃謙和總教練與高大可教練。了解兩位教練的泰拳實戰經歷、教學專長與日常訓練，找到適合你的團體課或私人課。">
+<title>新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥</title>
+<meta name="description" content="認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -20,8 +20,6 @@
 .cphoto{position:relative}
 .cphoto::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--red);z-index:0}
 .coach:nth-child(even) .cphoto::before{background:var(--carbon)}
-.cphoto img{position:relative;z-index:1;width:100%;aspect-ratio:3/3.6;object-fit:cover;filter:grayscale(.12) contrast(1.04)}
-.cphoto .nick{position:absolute;z-index:2;left:-14px;top:24px;background:#fff;color:var(--red);font-family:var(--serif);font-weight:900;font-size:1.15rem;letter-spacing:.08em;padding:8px 16px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
 .cghost{position:absolute;z-index:0;right:0;top:6px;font-family:var(--en);font-weight:700;font-size:clamp(3rem,9vw,6.4rem);line-height:1;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1.2px rgba(17,17,17,.1);white-space:nowrap;pointer-events:none}
 .cbody{position:relative;z-index:1}
 .cbody .role{font-family:var(--en);letter-spacing:.34em;font-size:.7rem;color:var(--red);font-weight:600}
@@ -57,36 +55,24 @@ article.coach .cbtn{display:inline-block}
 .cardlink{display:inline-block;margin-top:12px;border:1.5px solid var(--carbon);color:var(--carbon);font-weight:700;font-size:.84rem;padding:9px 18px;transition:.22s}
 .cardlink:hover{background:var(--carbon);color:#fff}
 
-/* ===== 鉑金閃卡 ===== */
-.pcard{perspective:1200px;cursor:pointer;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;overflow:visible!important;background:none!important;display:block;aspect-ratio:3/3.7}
-.pc-front .nick{left:14px;top:auto;bottom:48px}
-.pc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.85,.25,1);transform:rotateX(var(--rx)) rotateY(var(--ry))}
+/* 教練名片由海報原始比例決定高度 */
+.pcard{perspective:1200px;cursor:pointer;--rx:0deg;--ry:0deg;scroll-margin-top:calc(84px + var(--hcfx-clearance,0px));width:100%;min-width:0;justify-self:center}
+.pc-inner{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.25,1);transform:rotateX(var(--rx)) rotateY(var(--ry))}
 .pcard.flip .pc-inner{transform:rotateY(180deg)}
-.pc-front,.pc-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;
-  padding:9px;background:conic-gradient(from 210deg,#d9dde3,#8d949e 18%,#f4f6f8 32%,#a7adb6 52%,#e8ebef 68%,#878e98 84%,#d9dde3);
-  box-shadow:0 22px 54px rgba(17,17,17,.35)}
-.pcard.legend .pc-front,.pcard.legend .pc-back{background:conic-gradient(from 210deg,#f5d77a,#9a7a26 18%,#ffefb8 34%,#b8923a 52%,#f8e29a 68%,#8a6c1e 84%,#f5d77a)}
-.pc-front img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
-.pc-back{transform:rotateY(180deg)}
-.holo{position:absolute;inset:9px;border-radius:8px;pointer-events:none;mix-blend-mode:color-dodge;opacity:.6;
-  background:linear-gradient(115deg,transparent 22%,rgba(255,70,190,.5) 38%,rgba(70,255,225,.45) 50%,rgba(255,215,80,.45) 62%,transparent 78%);
-  background-size:260% 260%;background-position:var(--mx) var(--my)}
-.glare{position:absolute;inset:9px;border-radius:8px;pointer-events:none;mix-blend-mode:overlay;
-  background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.5),transparent 46%)}
-@media(hover:none){.holo{animation:holoIdle 5.5s ease-in-out infinite alternate}}
-@keyframes holoIdle{from{background-position:18% 30%}to{background-position:82% 70%}}
-.pc-rar{position:absolute;top:18px;left:18px;font-family:var(--en,Oswald);font-size:.62rem;letter-spacing:.3em;font-weight:700;color:#111;background:rgba(255,255,255,.88);padding:4px 10px;border-radius:3px}
-.pcard.legend .pc-rar{background:#111;color:#F5D77A}
-.pc-no{position:absolute;top:20px;right:18px;font-family:var(--en,Oswald);font-size:.66rem;letter-spacing:.14em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.pc-hint{position:absolute;bottom:14px;right:16px;font-size:.68rem;color:#fff;background:rgba(17,17,17,.6);padding:4px 10px;border-radius:999px;backdrop-filter:blur(3px)}
-.pc-back .pc-hint.b{color:#bbb;background:rgba(255,255,255,.08)}
+.pc-front,.pc-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--carbon);box-shadow:0 18px 48px rgba(17,17,17,.18)}
+.pc-front{display:block;width:100%;cursor:pointer;border:0;font:inherit;color:white}
+.pc-front img{width:100%;height:auto;object-fit:contain;background:white}
+.pc-hint{position:relative;display:block;color:#fff;font:700 .8rem/1.5 var(--sans);letter-spacing:.09em;padding:11px 15px}
+.pc-back .pc-hint{border:1px solid #666;background:transparent;border-radius:30px;padding:7px 14px;cursor:pointer}
+.pc-front:hover .pc-hint,.pc-back .pc-hint:hover{background:var(--red)}
+.pcard :focus-visible,.team-posters a:focus-visible{outline:3px solid #f33;outline-offset:-3px}
+.pc-back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;padding:15px;overflow:auto}
 .pc-back>b,.pc-back>i,.pc-back>img,.pc-back>span{position:relative}
-.pc-back{display:flex}
 .pc-back::before{content:"";position:absolute;inset:9px;border-radius:8px;background:#101012 radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:16px 16px}
 .pc-back{flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 .pc-back b{font-family:var(--serif,'Noto Serif TC');font-weight:900;font-size:1.5rem;color:#fff}
 .pc-en{font-style:normal;font-family:var(--en,Oswald);font-size:.62rem;letter-spacing:.26em;color:#9a9a9a}
-.pc-qr{width:42%;max-width:150px;border-radius:8px;border:5px solid #fff}
+.pc-qr{width:42%;max-width:150px;height:auto;aspect-ratio:1;object-fit:contain;flex:none;border-radius:8px;border:5px solid #fff}
 .pc-scan{font-size:.74rem;color:#bbb}
 .pc-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 14px}
 .pc-acts a,.pc-acts button{font-family:inherit;font-size:.76rem;font-weight:700;padding:8px 13px;border-radius:999px;border:0;cursor:pointer;color:#fff!important}
@@ -101,31 +87,32 @@ article.coach .cbtn{display:inline-block}
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HCF 新竹格鬥">
-<meta property="og:title" content="新竹泰拳教練團隊 黃謙和與高大可 HCF 新竹格鬥">
-<meta property="og:description" content="認識 HCF 新竹格鬥的黃謙和總教練與高大可教練。了解兩位教練的泰拳實戰經歷、教學專長與日常訓練，找到適合你的團體課或私人課。">
+<meta property="og:title" content="新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥">
+<meta property="og:description" content="認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。">
 <meta property="og:url" content="https://www.hsinchucombat.com/team">
 <meta property="og:image" content="https://www.hsinchucombat.com/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="新竹泰拳教練團隊 黃謙和與高大可 HCF 新竹格鬥">
-<meta name="twitter:description" content="認識 HCF 新竹格鬥的黃謙和總教練與高大可教練。了解兩位教練的泰拳實戰經歷、教學專長與日常訓練，找到適合你的團體課或私人課。">
+<meta name="twitter:title" content="新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥">
+<meta name="twitter:description" content="認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。">
 <meta name="twitter:image" content="https://www.hsinchucombat.com/og-cover.jpg">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.hsinchucombat.com/team", "url": "https://www.hsinchucombat.com/team", "name": "新竹泰拳教練團隊 黃謙和與高大可 HCF 新竹格鬥", "description": "認識 HCF 新竹格鬥的黃謙和總教練與高大可教練。了解兩位教練的泰拳實戰經歷、教學專長與日常訓練，找到適合你的團體課或私人課。", "inLanguage": "zh-Hant", "isPartOf": {"@type": "WebSite", "name": "HCF 新竹格鬥", "url": "https://www.hsinchucombat.com/"}, "about": {"@id": "https://www.hsinchucombat.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://www.hsinchucombat.com/"}, {"@type": "ListItem", "position": 2, "name": "教練團隊", "item": "https://www.hsinchucombat.com/team"}]}, {"@type": "SportsActivityLocation", "@id": "https://www.hsinchucombat.com/#org", "name": "HCF 新竹格鬥 Hsinchu Combat", "url": "https://www.hsinchucombat.com/", "telephone": "+886-925-571-225", "image": "https://www.hsinchucombat.com/assets/final-logo.png", "address": {"@type": "PostalAddress", "streetAddress": "北區林森路 301 號 2 樓", "addressLocality": "新竹市", "addressRegion": "新竹市", "addressCountry": "TW"}, "areaServed": [{"@type": "City", "name": "新竹市"}, {"@type": "AdministrativeArea", "name": "新竹縣"}, {"@type": "City", "name": "苗栗市"}, {"@type": "AdministrativeArea", "name": "苗栗縣"}], "hasMap": "https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.hsinchucombat.com/team","url":"https://www.hsinchucombat.com/team","name":"新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥","description":"認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。","inLanguage":"zh-Hant","isPartOf":{"@type":"WebSite","name":"HCF 新竹格鬥","url":"https://www.hsinchucombat.com/"},"about":{"@id":"https://www.hsinchucombat.com/#org"},"mentions":[{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-huang","name":"黃謙和","jobTitle":"總教練","knowsAbout":["泰拳","踢拳","散打","MMA"],"image":"https://www.hsinchucombat.com/assets/coaches/huang-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-kao","name":"高大可","jobTitle":"教練","knowsAbout":["泰拳","纏抱"],"image":"https://www.hsinchucombat.com/assets/coaches/kao-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-alex","name":"Alex","jobTitle":"重量訓練教練","knowsAbout":["重量訓練"],"image":"https://www.hsinchucombat.com/assets/coaches/alex-weight-training-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://www.hsinchucombat.com/"},{"@type":"ListItem","position":2,"name":"教練團隊","item":"https://www.hsinchucombat.com/team"}]},{"@type":"SportsActivityLocation","@id":"https://www.hsinchucombat.com/#org","name":"HCF 新竹格鬥 Hsinchu Combat","url":"https://www.hsinchucombat.com/","telephone":"+886-925-571-225","image":"https://www.hsinchucombat.com/assets/final-logo.png","address":{"@type":"PostalAddress","streetAddress":"北區林森路 301 號 2 樓","addressLocality":"新竹市","addressRegion":"新竹市","addressCountry":"TW"},"areaServed":[{"@type":"City","name":"新竹市"},{"@type":"AdministrativeArea","name":"新竹縣"},{"@type":"City","name":"苗栗市"},{"@type":"AdministrativeArea","name":"苗栗縣"}],"hasMap":"https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
 
 <style id="hcf-mobile-fix">/* MOBILE-FIX */
 .pc-front,.pc-back{transition:opacity 0s linear .4s}
 .pcard.flip .pc-front{opacity:0}
 .pcard:not(.flip) .pc-back{opacity:0}
 @media(max-width:560px){
-  .pc-back{gap:7px}
+  .pc-back{gap:7px;justify-content:safe center}
   .pc-back b{font-size:1.25rem}
   .pc-qr{width:36%;max-width:118px}
   .pc-scan{font-size:.66rem}
   .pc-acts{gap:6px;padding:0 8px}
   .pc-acts a,.pc-acts button{font-size:.72rem;padding:7px 11px}
+  .cphoto::before{inset:10px -10px -10px 10px}
 }
 </style>
 <link rel="stylesheet" href="hcf-training-media.css?v=20261101">
@@ -134,20 +121,27 @@ article.coach .cbtn{display:inline-block}
 <style>
 /* Keep the artwork and its lettering clear of the fixed navigation and page title. */
 body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
-.team-cover.phero{display:block;min-height:0;padding-top:68px}
+.team-cover.phero{display:block;min-height:0;padding-top:calc(68px + var(--hcfx-clearance,0px))}
+@media(max-width:920px){body:has(#hcf-christmas) .team-cover.phero{padding-top:76px}}
 .team-cover.phero::after{display:none}
-.team-posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.team-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.team-posters a{display:grid;grid-template-rows:auto 1fr;background:var(--carbon);color:#fff}
+.team-posters a>span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,2.4vw,40px);font-weight:700;letter-spacing:.06em;border-top:3px solid var(--red);transition:background .2s}
+.team-posters a>span::after{content:"↘";font:600 1.3rem/1 var(--sans)}
+.team-posters a:hover>span,.team-posters a:focus-visible>span{background:var(--red)}
+.team-posters a+a>span{border-left:1px solid #393939}
 .team-posters img{width:100%;height:auto}
 .team-cover .phero-in{padding:clamp(32px,5vw,72px) 24px 24px}
 .team-cover h1{font-size:clamp(28px,4vw,54px)}
 .team-cover h1 span{display:inline-block}
 .team-cover .phero-in p{max-width:42em}
-@media(max-width:640px){.team-posters{grid-template-columns:100%}}
+@media(max-width:700px){.team-posters{grid-template-columns:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc-inner,.pc-front,.pc-back{transition:none}.pcard.spot{animation:none}}
 </style>
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
 <link rel="stylesheet" href="hcf-course-guide.css?v=20261212">
 <link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
-<script id="hcf-language-loader" src="/hcf-languages.js?v=20261217-local" defer></script>
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261224-team" defer></script>
 <link id="hcf-arrival-style" rel="stylesheet" href="/hcf-arrival.css?v=20261217">
 </head>
 <body class="hcf-clear-cover" data-page="team">
@@ -155,13 +149,23 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
 
 <section class="phero team-cover">
   <div class="team-posters">
-    <img src="assets/coaches/huang-fight-1122.webp" srcset="assets/coaches/huang-fight-640.webp 640w, assets/coaches/huang-fight-1122.webp 1122w" sizes="(max-width: 640px) 100vw, 50vw" width="1122" height="1402" alt="黃謙和總教練 現役選手 泰拳專長" fetchpriority="high" decoding="async">
-    <img src="assets/coaches/kao-fight-1122.webp" srcset="assets/coaches/kao-fight-640.webp 640w, assets/coaches/kao-fight-1122.webp 1122w" sizes="(max-width: 640px) 100vw, 50vw" width="1122" height="1402" alt="高大可教練 現役選手 泰拳與纏抱專長" fetchpriority="high" decoding="async">
+    <a href="#card-huang">
+      <img src="assets/coaches/huang-fight-1122.webp" srcset="assets/coaches/huang-fight-640.webp 640w, assets/coaches/huang-fight-1122.webp 1122w" sizes="(max-width: 700px) 100vw, 33.34vw" width="1122" height="1402" alt="黃謙和總教練 現役選手 泰拳專長" fetchpriority="high" decoding="async">
+      <span>認識黃謙和</span>
+    </a>
+    <a href="#card-kao">
+      <img src="assets/coaches/kao-fight-1122.webp" srcset="assets/coaches/kao-fight-640.webp 640w, assets/coaches/kao-fight-1122.webp 1122w" sizes="(max-width: 700px) 100vw, 33.34vw" width="1122" height="1402" alt="高大可教練 現役選手 泰拳與纏抱專長" decoding="async">
+      <span>認識高大可</span>
+    </a>
+    <a href="#card-alex">
+      <img src="assets/coaches/alex-weight-training-1122.webp" srcset="assets/coaches/alex-weight-training-640.webp 640w, assets/coaches/alex-weight-training-1122.webp 1122w" sizes="(max-width: 700px) 100vw, 33.34vw" width="1122" height="1402" alt="Alex 教練 重量訓練專長" decoding="async">
+      <span>認識 Alex</span>
+    </a>
   </div>
   <div class="phero-in">
     <div class="kicker">COACHING STAFF</div>
-    <h1>每一位教練 <span>都還站在<i>擂台上</i></span></h1>
-    <p>HCF 不請「退役講師」。帶你的每一個人，現在仍在比賽、仍在贏——他們教的，是上週才在擂台驗證過的東西。</p>
+    <h1>HCF <i>教練團隊</i></h1>
+    <p>跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。</p>
   </div>
 </section>
 
@@ -177,15 +181,11 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
     <article class="coach head rv">
       <div class="cphoto pcard legend" id="card-huang" data-coach="huang">
         <div class="pc-inner">
-          <div class="pc-front">
-            <img class="head-coach-poster" src="/assets/coaches/huang-head-coach-20261109-1200.webp" srcset="/assets/coaches/huang-head-coach-20261109-640.webp 640w, /assets/coaches/huang-head-coach-20261109-1200.webp 1122w" sizes="(max-width: 760px) calc(100vw - 48px), 480px" width="1122" height="1402" alt="黃謙和總教練 HCF 紅黑白形象海報" loading="lazy" decoding="async">
-            <span class="holo"></span><span class="glare"></span>
-            <span class="pc-rar">LEGENDARY</span>
-            <span class="pc-no">HCF-001</span>
-            <div class="nick">「格鬥鋼鐵人」</div>
+          <button type="button" class="pc-front">
+            <img src="assets/coaches/huang-fight-1122.webp" srcset="assets/coaches/huang-fight-640.webp 640w, assets/coaches/huang-fight-1122.webp 1122w" sizes="(max-width: 880px) min(420px, 92vw), (max-width: 1160px) 50vw, 580px" width="1122" height="1402" alt="黃謙和總教練 現役選手 泰拳專長" loading="lazy" decoding="async">
             <span class="pc-hint">點擊翻面 ⤾</span>
-          </div>
-          <div class="pc-back">
+          </button>
+          <div class="pc-back" inert>
             <b>黃謙和</b><i class="pc-en">HUANG CHIEN-HO · LEGENDARY CARD</i>
             <img class="pc-qr" src="qr_huang.png" alt="黃謙和 教練名片 QR Code">
             <span class="pc-scan">掃描收藏這張教練名片</span>
@@ -194,7 +194,7 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
               <a href="booking.html">預約上課</a>
               <button type="button" class="pc-share" data-name="黃謙和">📤 分享名片</button>
             </span>
-            <span class="pc-hint b">點擊翻回 ⤾</span>
+            <button type="button" class="pc-hint b">點擊翻回 ⤾</button>
           </div>
         </div>
       </div>
@@ -224,15 +224,11 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
     <article class="coach flip rv">
       <div class="cphoto pcard plat" id="card-kao" data-coach="kao">
         <div class="pc-inner">
-          <div class="pc-front">
-            <picture><source srcset="coach_kao.webp" type="image/webp"><img src="coach_kao.jpg" alt="教練 高大可 鉑金閃卡" loading="lazy" decoding="async"></picture>
-            <span class="holo"></span><span class="glare"></span>
-            <span class="pc-rar">PLATINUM</span>
-            <span class="pc-no">HCF-002</span>
-            <div class="nick">「逆襲狂人」</div>
+          <button type="button" class="pc-front">
+            <img src="assets/coaches/kao-fight-1122.webp" srcset="assets/coaches/kao-fight-640.webp 640w, assets/coaches/kao-fight-1122.webp 1122w" sizes="(max-width: 880px) min(420px, 92vw), (max-width: 1160px) 50vw, 580px" width="1122" height="1402" alt="高大可教練 現役選手 泰拳與纏抱專長" loading="lazy" decoding="async">
             <span class="pc-hint">點擊翻面 ⤾</span>
-          </div>
-          <div class="pc-back">
+          </button>
+          <div class="pc-back" inert>
             <b>高大可</b><i class="pc-en">KAO DA-KE · PLATINUM CARD</i>
             <img class="pc-qr" src="qr_kao.png" alt="高大可 教練名片 QR Code">
             <span class="pc-scan">掃描收藏這張教練名片</span>
@@ -241,7 +237,7 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
               <a href="booking.html">預約上課</a>
               <button type="button" class="pc-share" data-name="高大可">📤 分享名片</button>
             </span>
-            <span class="pc-hint b">點擊翻回 ⤾</span>
+            <button type="button" class="pc-hint b">點擊翻回 ⤾</button>
           </div>
         </div>
       </div>
@@ -263,6 +259,38 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
           <span>零基礎逆襲的最佳證明</span>
         </div>
         <a class="cbtn" href="story-kao.html">他的完整蛻變故事 →</a><a class="cbtn card-link" href="card-kao.html">數位名片 →</a>
+      </div>
+    </article>
+
+    <!-- Alex -->
+    <article class="coach rv">
+      <div class="cphoto pcard plat" id="card-alex" data-coach="alex">
+        <div class="pc-inner">
+          <button type="button" class="pc-front">
+            <img src="assets/coaches/alex-weight-training-1122.webp" srcset="assets/coaches/alex-weight-training-640.webp 640w, assets/coaches/alex-weight-training-1122.webp 1122w" sizes="(max-width: 880px) min(420px, 92vw), (max-width: 1160px) 50vw, 580px" width="1122" height="1402" alt="Alex 教練 重量訓練專長" loading="lazy" decoding="async">
+            <span class="pc-hint">點擊翻面 ⤾</span>
+          </button>
+          <div class="pc-back" inert>
+            <b>Alex</b><i class="pc-en">HCF · WEIGHT TRAINING</i>
+            <img class="pc-qr" src="assets/coaches/alex-qr.png" alt="Alex 教練名片 QR Code">
+            <span class="pc-scan">掃描收藏這張教練名片</span>
+            <span class="pc-acts">
+              <a href="https://lin.ee/7lidUv0" target="_blank" rel="noopener">LINE 詢問課程</a>
+              <a href="booking.html">預約上課</a>
+              <button type="button" class="pc-share" data-name="Alex">📤 分享名片</button>
+            </span>
+            <button type="button" class="pc-hint b">點擊翻回 ⤾</button>
+          </div>
+        </div>
+      </div>
+      <div class="cbody">
+        <div class="cghost" aria-hidden="true">STRENGTH</div>
+        <div class="role">WEIGHT TRAINING</div>
+        <h2>Alex<small>重量訓練教練</small></h2>
+        <div class="cquote">第一次重訓該從多重開始</div>
+        <p class="cbio">從空手深蹲到拿起啞鈴，你可以帶著想練的動作來找 Alex，一起試試適合你的重量。</p>
+        <p class="cbio">預約時，在「三個月後最希望看到什麼改變」寫下你想跟 Alex 練的動作或目標。</p>
+        <a class="cbtn" href="/booking">預約體驗</a><a class="cbtn card-link" href="https://lin.ee/7lidUv0" target="_blank" rel="noopener">LINE 詢問課程</a>
       </div>
     </article>
 
@@ -294,15 +322,13 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
 /* ===== 鉑金閃卡互動 ===== */
 (function(){
   document.querySelectorAll('.pcard').forEach(function(card){
-    var inner=card.querySelector('.pc-inner');
+    var front=card.querySelector('.pc-front'),back=card.querySelector('.pc-back');
     card.addEventListener('pointermove',function(e){
-      if(card.classList.contains('flip'))return;
+      if(e.pointerType!=='mouse'||card.classList.contains('flip')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
       var r=card.getBoundingClientRect();
       var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
       card.style.setProperty('--ry',((px-.5)*14)+'deg');
       card.style.setProperty('--rx',((.5-py)*12)+'deg');
-      card.style.setProperty('--mx',(px*100)+'%');
-      card.style.setProperty('--my',(py*100)+'%');
     });
     card.addEventListener('pointerleave',function(){
       card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');
@@ -317,19 +343,20 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
         return;
       }
       card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');
-      card.classList.toggle('flip');
+      var flipped=card.classList.toggle('flip');
+      front.inert=flipped;back.inert=!flipped;
+      if(e.detail===0)(flipped?back.querySelector('a'):front).focus({preventScroll:true});
       if(window.hcfTrack&&card.classList.contains('flip'))hcfTrack('coach_card_flip',{coach:card.dataset.coach});
     });
   });
   /* 名片深連結：被分享的卡片自動捲到並發光 */
   if(location.hash.indexOf('#card-')===0){
-    var t=document.querySelector(location.hash);
-    if(t){setTimeout(function(){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('spot');},600);}
+    var t=document.getElementById(location.hash.slice(1));
+    if(t){setTimeout(function(){t.scrollIntoView({block:'center'});t.classList.add('spot');},600);}
   }
 })();
 </script>
 <script src="hcf.js?v=20261109-arena"></script>
 <script src="hcf-analytics.js?v=20261104-audit" defer></script>
-<style>#card-huang .pc-front .head-coach-poster{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;filter:none}#card-huang .pc-front .holo,#card-huang .pc-front .glare,#card-huang .pc-front .nick{display:none}</style>
 </body>
 </html>
