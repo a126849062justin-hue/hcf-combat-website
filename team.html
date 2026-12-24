@@ -56,7 +56,7 @@ article.coach .cbtn{display:inline-block}
 .cardlink:hover{background:var(--carbon);color:#fff}
 
 /* 教練名片由海報原始比例決定高度 */
-.pcard{perspective:1200px;cursor:pointer;--rx:0deg;--ry:0deg;scroll-margin-top:96px;width:100%;min-width:0;justify-self:center}
+.pcard{perspective:1200px;cursor:pointer;--rx:0deg;--ry:0deg;scroll-margin-top:calc(84px + var(--hcfx-clearance,0px));width:100%;min-width:0;justify-self:center}
 .pc-inner{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.25,1);transform:rotateX(var(--rx)) rotateY(var(--ry))}
 .pcard.flip .pc-inner{transform:rotateY(180deg)}
 .pc-front,.pc-back{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--carbon);box-shadow:0 18px 48px rgba(17,17,17,.18)}
@@ -121,7 +121,8 @@ article.coach .cbtn{display:inline-block}
 <style>
 /* Keep the artwork and its lettering clear of the fixed navigation and page title. */
 body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
-.team-cover.phero{display:block;min-height:0;padding-top:68px}
+.team-cover.phero{display:block;min-height:0;padding-top:calc(68px + var(--hcfx-clearance,0px))}
+@media(max-width:920px){body:has(#hcf-christmas) .team-cover.phero{padding-top:76px}}
 .team-cover.phero::after{display:none}
 .team-posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .team-posters a{display:grid;grid-template-rows:auto 1fr;background:var(--carbon);color:#fff}
