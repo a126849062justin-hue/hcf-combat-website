@@ -44,9 +44,9 @@ main{padding-top:calc(68px + var(--hcfx-clearance,0px))}
 .coach-actions .trial{padding:12px 26px;background:var(--red);color:white;text-decoration:none}
 .coach-actions .trial:hover{background:white;color:var(--red)}
 .coach-actions .more::after{content:"↓";margin-left:8px}
-.court-story,.lesson{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,6vw,84px);padding-block:clamp(56px,7vw,104px)}
+.court-story,.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,84px);padding-block:clamp(56px,7vw,104px)}
 .court-story{align-items:center;scroll-margin-top:calc(68px + var(--hcfx-clearance,0px));}
-.court-story img{grid-row:1;max-width:100%;height:auto}
+.court-story img{grid-row:1;min-width:0;width:100%;max-width:100%;height:auto}
 main h2{font:900 clamp(28px,3vw,44px)/1.32 var(--serif);margin-top:14px;text-wrap:balance}
 .weight{display:flex;align-items:baseline;margin:28px 0;font:700 clamp(54px,6vw,92px)/1.05 var(--en)}
 .weight small{font-size:.25em;margin-left:.2em}
