@@ -55,6 +55,60 @@ article.coach .cbtn{display:inline-block}
 .cardlink{display:inline-block;margin-top:12px;border:1.5px solid var(--carbon);color:var(--carbon);font-weight:700;font-size:.84rem;padding:9px 18px;transition:.22s}
 .cardlink:hover{background:var(--carbon);color:#fff}
 
+/* Alex 的教練介紹與球賽紀錄 */
+.alex-profile{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.alex-profile .cbody h2 small{color:#606060;letter-spacing:.1em}
+.alex-profile .cbio,.alex-story p{line-height:1.9;text-wrap:pretty}
+.alex-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.alex-actions .cbtn{margin:0;text-align:center;background:var(--red);color:#fff;line-height:1.5;padding:13px 22px}
+.alex-actions .cbtn:hover{background:var(--redD)}
+.alex-actions .alex-link{display:inline-flex;align-items:center;gap:10px;padding:11px 10px;font-weight:700}
+.alex-booking-note{margin-top:12px;color:#555;font-size:.9rem;max-width:36em}
+.alex-link::after{content:"↓";color:var(--red);font-size:1.25rem;line-height:1}
+.alex-link:hover{text-decoration:underline;text-underline-offset:5px}
+.alex-story{
+  --space:clamp(26px,4vw,52px);
+  grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 44%;
+  grid-template-areas:"heading photo" "story photo";scroll-margin-top:calc(84px + var(--hcfx-clearance,0px));
+  background:#101113;color:#fff;
+}
+.alex-heading{grid-area:heading;align-self:end;padding:var(--space) var(--space) 0}
+.alex-eyebrow{display:flex;align-items:center;gap:12px;font:600 .77rem/1.4 var(--en);letter-spacing:.27em}
+.alex-eyebrow::before{content:"";background:var(--red);width:34px;height:5px;transform:skew(-22deg)}
+.alex-heading h3{font:900 clamp(1.8rem,3.1vw,2.45rem)/1.34 var(--sans);letter-spacing:.035em;margin-top:12px;text-wrap:balance}
+.alex-progress{display:flex;align-items:center;gap:.19em;margin-top:20px;font:700 clamp(4rem,7vw,6.25rem)/1 var(--en);font-variant-numeric:tabular-nums}
+.alex-progress small{font-size:.215em;margin-left:.18em;color:#d2d2d2}
+.alex-progress svg{width:.62em;flex:none;color:#ed262c}
+.alex-stats{display:flex;gap:8px 16px;flex-wrap:wrap;margin:16px 0 0;font-size:.92rem;color:#dedede;font-weight:600}
+.alex-stats span{border-left:3px solid #ed262c;padding-left:10px}
+.alex-photo{grid-area:photo;position:relative;align-self:center;isolation:isolate}
+.alex-photo img{width:100%;height:auto;display:block}
+.alex-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(#10111399,transparent 28%,transparent 92%,#10111344)}
+.alex-photo figcaption{position:absolute;top:4%;left:8%;font:700 clamp(54px,7vw,100px)/1 var(--en);letter-spacing:.05em;transform:skew(-10deg);color:#fff}
+.alex-photo figcaption::after{content:"";display:block;width:40%;height:6px;background:var(--red);margin-top:12px}
+.alex-notes{grid-area:story;padding:0 var(--space) var(--space);align-self:start}
+.alex-notes p{color:#e1e2e5;margin-top:16px}
+.alex-notes h4{margin-top:24px;font-size:1.22rem;line-height:1.45;letter-spacing:.03em}
+.alex-notes h4+p{margin-top:8px}
+.alex-notes .alex-actions{border-top:1px solid #ffffff35;padding-top:22px}
+.alex-notes .alex-line{font-weight:700;text-decoration:underline;text-underline-offset:5px;padding:10px}
+@media(max-width:880px){
+  .alex-profile{grid-template-columns:minmax(0,1fr)}
+  .alex-profile .cbody{max-width:580px;justify-self:center}
+  .alex-story{grid-template-columns:1fr;grid-template-areas:"heading" "photo" "story";max-width:580px;justify-self:center;width:100%}
+  .alex-heading{padding-bottom:24px}
+  .alex-progress{font-size:clamp(3.7rem,15vw,5rem)}
+  .alex-notes{padding-top:8px}
+  .alex-photo figcaption{font-size:clamp(48px,15vw,84px)}
+}
+@media(max-width:628px){
+  .alex-story{--space:24px;justify-self:center;width:calc(100% + 48px);max-width:none}
+  .alex-actions{gap:6px}
+  .alex-actions .cbtn{padding:12px 16px}
+  .alex-profile h2 small{display:block;margin:9px 0 0}
+  .alex-profile .cquote{font-size:1.03rem;padding-left:12px}
+}
+
 /* 教練名片由海報原始比例決定高度 */
 .pcard{perspective:1200px;cursor:pointer;--rx:0deg;--ry:0deg;scroll-margin-top:calc(84px + var(--hcfx-clearance,0px));width:100%;min-width:0;justify-self:center}
 .pc-inner{position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.25,1);transform:rotateX(var(--rx)) rotateY(var(--ry))}
@@ -99,7 +153,7 @@ article.coach .cbtn{display:inline-block}
 <meta name="twitter:description" content="認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。">
 <meta name="twitter:image" content="https://www.hsinchucombat.com/og-cover.jpg">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.hsinchucombat.com/team","url":"https://www.hsinchucombat.com/team","name":"新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥","description":"認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。","inLanguage":"zh-Hant","isPartOf":{"@type":"WebSite","name":"HCF 新竹格鬥","url":"https://www.hsinchucombat.com/"},"about":{"@id":"https://www.hsinchucombat.com/#org"},"mentions":[{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-huang","name":"黃謙和","jobTitle":"總教練","knowsAbout":["泰拳","踢拳","散打","MMA"],"image":"https://www.hsinchucombat.com/assets/coaches/huang-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-kao","name":"高大可","jobTitle":"教練","knowsAbout":["泰拳","纏抱"],"image":"https://www.hsinchucombat.com/assets/coaches/kao-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-alex","name":"Alex","jobTitle":"重量訓練教練","knowsAbout":["重量訓練"],"image":"https://www.hsinchucombat.com/assets/coaches/alex-weight-training-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://www.hsinchucombat.com/"},{"@type":"ListItem","position":2,"name":"教練團隊","item":"https://www.hsinchucombat.com/team"}]},{"@type":"SportsActivityLocation","@id":"https://www.hsinchucombat.com/#org","name":"HCF 新竹格鬥 Hsinchu Combat","url":"https://www.hsinchucombat.com/","telephone":"+886-925-571-225","image":"https://www.hsinchucombat.com/assets/final-logo.png","address":{"@type":"PostalAddress","streetAddress":"北區林森路 301 號 2 樓","addressLocality":"新竹市","addressRegion":"新竹市","addressCountry":"TW"},"areaServed":[{"@type":"City","name":"新竹市"},{"@type":"AdministrativeArea","name":"新竹縣"},{"@type":"City","name":"苗栗市"},{"@type":"AdministrativeArea","name":"苗栗縣"}],"hasMap":"https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.hsinchucombat.com/team","url":"https://www.hsinchucombat.com/team","name":"新竹泰拳與重量訓練教練團隊 黃謙和 高大可 Alex HCF 新竹格鬥","description":"認識 HCF 新竹格鬥教練團隊。跟黃謙和總教練練泰拳，跟高大可教練學纏抱，或跟 Alex 教練從重量訓練開始。查看教練介紹、分享名片或預約第一堂體驗課。","inLanguage":"zh-Hant","isPartOf":{"@type":"WebSite","name":"HCF 新竹格鬥","url":"https://www.hsinchucombat.com/"},"about":{"@id":"https://www.hsinchucombat.com/#org"},"mentions":[{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-huang","name":"黃謙和","jobTitle":"總教練","knowsAbout":["泰拳","踢拳","散打","MMA"],"image":"https://www.hsinchucombat.com/assets/coaches/huang-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-kao","name":"高大可","jobTitle":"教練","knowsAbout":["泰拳","纏抱"],"image":"https://www.hsinchucombat.com/assets/coaches/kao-fight-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}},{"@type":"Person","@id":"https://www.hsinchucombat.com/team#card-alex","name":"Alex","jobTitle":"重量訓練教練","knowsAbout":["重量訓練","自由重量訓練"],"description":"新竹格鬥重量訓練教練 Alex 有籃球運動背景，陪伴初學者熟悉槓鈴、啞鈴和壺鈴，依增肌、體態與運動表現目標安排自由重量訓練。","image":"https://www.hsinchucombat.com/assets/coaches/alex-weight-training-1122.webp","worksFor":{"@id":"https://www.hsinchucombat.com/#org"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://www.hsinchucombat.com/"},{"@type":"ListItem","position":2,"name":"教練團隊","item":"https://www.hsinchucombat.com/team"}]},{"@type":"SportsActivityLocation","@id":"https://www.hsinchucombat.com/#org","name":"HCF 新竹格鬥 Hsinchu Combat","url":"https://www.hsinchucombat.com/","telephone":"+886-925-571-225","image":"https://www.hsinchucombat.com/assets/final-logo.png","address":{"@type":"PostalAddress","streetAddress":"北區林森路 301 號 2 樓","addressLocality":"新竹市","addressRegion":"新竹市","addressCountry":"TW"},"areaServed":[{"@type":"City","name":"新竹市"},{"@type":"AdministrativeArea","name":"新竹縣"},{"@type":"City","name":"苗栗市"},{"@type":"AdministrativeArea","name":"苗栗縣"}],"hasMap":"https://maps.app.goo.gl/53mNdJHvhnZq9WfK8"}]}</script>
 
 <style id="hcf-mobile-fix">/* MOBILE-FIX */
 .pc-front,.pc-back{transition:opacity 0s linear .4s}
@@ -141,7 +195,7 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
 <script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261123" defer></script>
 <link rel="stylesheet" href="hcf-course-guide.css?v=20261212">
 <link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
-<script id="hcf-language-loader" src="/hcf-languages.js?v=20261224-team" defer></script>
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261225-alex" defer></script>
 <link id="hcf-arrival-style" rel="stylesheet" href="/hcf-arrival.css?v=20261217">
 </head>
 <body class="hcf-clear-cover" data-page="team">
@@ -263,7 +317,7 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
     </article>
 
     <!-- Alex -->
-    <article class="coach rv">
+    <article class="coach alex-profile">
       <div class="cphoto pcard plat" id="card-alex" data-coach="alex">
         <div class="pc-inner">
           <button type="button" class="pc-front">
@@ -287,11 +341,43 @@ body:has(.nav:not(.sc)) #hcf-shark-assistant{--hcf-speech-display:none}
         <div class="cghost" aria-hidden="true">STRENGTH</div>
         <div class="role">WEIGHT TRAINING</div>
         <h2>Alex<small>重量訓練教練</small></h2>
-        <div class="cquote">第一次重訓該從多重開始</div>
-        <p class="cbio">從空手深蹲到拿起啞鈴，你可以帶著想練的動作來找 Alex，一起試試適合你的重量。</p>
-        <p class="cbio">預約時，在「三個月後最希望看到什麼改變」寫下你想跟 Alex 練的動作或目標。</p>
-        <a class="cbtn" href="/booking">預約體驗</a><a class="cbtn card-link" href="https://lin.ee/7lidUv0" target="_blank" rel="noopener">LINE 詢問課程</a>
+        <div class="cquote">先學會正確動作 再談重量</div>
+        <p class="cbio">我是 Alex，在新竹格鬥教重量訓練。如果你第一次站在一排啞鈴前，擔心拿太重、動作做錯，我會陪你從最基本的動作開始。</p>
+        <p class="cbio">館裡的自由重量器材以槓鈴、啞鈴和壺鈴為主。無論你想增肌、改善體態，還是提升運動表現，我都會先帶你熟悉器材，練習怎麼呼吸、怎麼穩住核心。等動作穩了、力量跟上了，我們再慢慢加重。</p>
+        <div class="alex-actions">
+          <a class="cbtn" href="/booking">預約體驗</a>
+          <a class="alex-link" href="#alex-story">我的訓練故事</a>
+        </div>
+        <p class="alex-booking-note">預約時，在「三個月後最希望看到什麼改變」寫下你想跟 Alex 練的動作或目標。</p>
       </div>
+
+      <section class="alex-story" id="alex-story" aria-labelledby="alex-story-title">
+        <div class="alex-heading">
+          <div class="alex-eyebrow" lang="en">COACH STORY</div>
+          <h3 id="alex-story-title">從籃球場到重訓室</h3>
+          <div class="alex-progress" aria-hidden="true">
+            <span>61<small>KG</small></span>
+            <svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M1 16H60M46 2L60 16L46 30"/></svg>
+            <span>74<small>KG</small></span>
+          </div>
+          <div class="alex-stats"><span>身高 178 公分</span><span>重訓兩年多</span></div>
+        </div>
+        <figure class="alex-photo">
+          <img src="assets/coaches/alex-basketball-1044.webp" srcset="assets/coaches/alex-basketball-640.webp 640w, assets/coaches/alex-basketball-1044.webp 1044w" sizes="(max-width: 628px) 100vw, (max-width: 880px) 580px, (max-width: 1160px) 44vw, 490px" width="1044" height="1569" alt="Alex 教練分享的籃球賽照片 球員持球突破防守" loading="lazy" decoding="async">
+          <figcaption aria-hidden="true">ALEX</figcaption>
+        </figure>
+        <div class="alex-notes">
+          <p>我以前打籃球，身高 178 公分，剛開始重訓時只有 61 公斤。那時我才發現，平常有在運動，肌力還是可能跟不上。練了兩年多，我的體重慢慢增加到 74 公斤，力量和身形也跟著改變。</p>
+          <p>後來我陪幾位大學同學從基本動作練起。我們邊練邊調整動作和課表，看著他們的力量和體態一點一點改變，我也學會了先聽每個人想練什麼，再一起找出能持續下去的方法。</p>
+          <h4>把練出來的力量用在泰拳上</h4>
+          <p>我最近也開始學泰拳。一邊移動一邊出拳，腳下要有力，核心要穩，手腳還得配合。如果你也在練泰拳，我會依照你想加強的動作，安排下肢力量、核心控制和爆發力訓練。</p>
+          <p>我還在累積正式教學經驗，持續接受館內教練團隊的指導和回饋。如果你也曾覺得自己太瘦、力量不夠，或還不敢碰自由重量，我想陪你踏出第一步。</p>
+          <div class="alex-actions">
+            <a class="cbtn" href="/booking">預約體驗</a>
+            <a class="alex-line" href="https://lin.ee/7lidUv0" target="_blank" rel="noopener">LINE 詢問課程</a>
+          </div>
+        </div>
+      </section>
     </article>
 
   </div>
