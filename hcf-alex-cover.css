@@ -1,0 +1,27 @@
+/* Keep the player's head and the ball in frame on both coach covers. */
+.alex-court{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:#101216;
+  opacity:1;
+  clip-path:none;
+}
+.alex-court img{width:100%;height:100%;object-fit:cover;object-position:center}
+.alex-court::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(7,9,12,.9),rgba(7,9,12,.58) 37%,transparent 66%),
+             linear-gradient(0deg,rgba(7,9,12,.55),transparent 40%);
+}
+@media(max-width:850px){
+  .alex-court img{position:absolute;bottom:0;height:124%;object-position:94% center}
+  .alex-court::after{
+    background:linear-gradient(0deg,rgba(7,9,12,.97),rgba(7,9,12,.85) 35%,transparent 55%),
+               linear-gradient(55deg,rgba(7,9,12,.7) 22%,transparent 58%);
+  }
+}
+@media(max-width:370px){
+  .alex-court img{height:136%}
+}
