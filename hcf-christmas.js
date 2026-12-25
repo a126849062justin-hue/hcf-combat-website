@@ -2,7 +2,7 @@
 (function (factory) {
   const rules = factory();
   if (typeof module === 'object' && module.exports) module.exports = rules;
-  else if (typeof window !== 'undefined') startChristmas(rules);
+  else if (typeof window !== 'undefined') watchFestival(rules);
 })(function () {
   'use strict';
   return {
@@ -10,7 +10,11 @@
       const parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Taipei', year:'numeric', month:'numeric', day:'numeric'}).formatToParts(date);
       const get = type => Number(parts.find(p => p.type === type).value);
       const day = get('month') * 100 + get('day'), year = get('year');
-      return day >= 1120 ? year : day <= 106 ? year - 1 : null;
+      return day >= 1120 && day <= 1225 ? year : null;
+    },
+    festival(date) {
+      if (date >= Date.parse('2026-12-26T00:00:00+08:00') && date < Date.parse('2027-02-21T00:00:00+08:00')) return 'new-year-2027';
+      return this.season(date) === null ? null : 'christmas';
     },
     eligible(path) {
       return !/^\/(admin|backend|api)(\/|$)/.test(path);
@@ -29,17 +33,54 @@
   };
 });
 
-async function startChristmas(rules) {
+// Taipei midnight can arrive while a visitor is filling out a form or playing music.
+// Swap only the decorations. The student tree and its gallery have their own lifecycle.
+function watchFestival(rules) {
+  if (window.__hcfFestival || !rules.eligible(location.pathname)) return;
+  window.__hcfFestival = true;
+  let active = null, dispose, timer, generation = 0;
+  async function sync() {
+    clearTimeout(timer);
+    if (window.__hcfPageRetired) return;
+    const now = Date.now();
+    timer = setTimeout(sync, 86400000 - ((now + 8 * 3600000) % 86400000) + 25);
+    const next = rules.festival(new Date(now));
+    if (next === active) return;
+    const id = ++generation;
+    active = next;
+    dispose?.();
+    dispose = null;
+    if (!next) return;
+    try {
+      const remove = next === 'christmas'
+        ? await startChristmas(rules.season(new Date(now)), rules)
+        : await (await import('/hcf-new-year.js?v=20261225')).mountNewYear();
+      if (id === generation && !window.__hcfPageRetired) dispose = remove;
+      else remove?.();
+    } catch (error) {
+      if (id === generation) active = null;
+      console.warn('HCF seasonal decorations unavailable', error);
+    }
+  }
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',()=>{if (!document.hidden) sync();});
+  window.addEventListener('pagehide',()=>{
+    clearTimeout(timer);
+    if (window.__hcfPageRetired) { ++generation; dispose?.(); dispose = null; }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',sync,{once:true});
+  else sync();
+}
+
+async function startChristmas(year, rules) {
   'use strict';
-  const year = rules.season(new Date());
-  if (year === null || !rules.eligible(location.pathname) || document.getElementById('hcf-christmas') || window.__hcfChristmasStarting) return;
-  window.__hcfChristmasStarting = true;
-  if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once:true}));
   const css = document.createElement('link');
   css.rel = 'stylesheet'; css.href = '/hcf-christmas.css?v=20261217';
   const ready = new Promise(resolve => {css.onload=()=>resolve(true);css.onerror=()=>resolve(false);});
   document.head.append(css);
-  if (!await ready) {window.__hcfChristmasStarting=false;return;}
+  if (!await ready) {css.remove(); throw Error('Christmas CSS');}
+  const controller = new AbortController();
+  const listen = (target,type,fn,options) => target.addEventListener(type,fn,{...options,signal:controller.signal});
 
   const key = 'hcf-christmas-' + year;
   let saved = null;
@@ -127,6 +168,7 @@ async function startChristmas(rules) {
   // Dress the original logo with a removable SVG accessory inside its moving sprite.
   // No logo asset, assistant movement, sleep behaviour or music setting is replaced.
   const hat='<svg class="hcfx-shark-hat" viewBox="0 0 100 70" aria-hidden="true"><path d="M13 52C25 18 56-4 73 8c13 9 13 26 18 29L73 41C69 27 64 24 59 27L56 52Z" fill="#C81015" stroke="#730b13" stroke-width="2"/><path d="M14 48c13-6 35-8 49-3l3 15c-17-3-37 0-53 5Z" fill="#fff9ec" stroke="#d8cab4" stroke-width="2"/><circle cx="87" cy="39" r="12" fill="#fff9ec" stroke="#d8cab4" stroke-width="2"/><path d="M26 40c9-16 19-23 30-26" fill="none" stroke="#f65d60" stroke-width="4" stroke-linecap="round"/></svg>';
+  let removeSharkExtras;
   function dressShark() {
     const root=document.getElementById('hcf-shark-assistant')?.shadowRoot;
     if(!root?.querySelector('.launcher .sprite'))return false;
@@ -135,6 +177,8 @@ async function startChristmas(rules) {
     root.append(style);root.querySelector('.launcher .sprite').insertAdjacentHTML('beforeend',hat);
     const button=document.createElement('button');button.type='button';button.className='hcfx-assistant-entry';button.textContent='小鯊的聖誕驚喜　拆開祝福 ↗';button.setAttribute('aria-haspopup','dialog');
     const music=root.querySelector('#music');if(music)music.after(button);else root.querySelector('.header').after(button);
+    const cap = root.querySelector('.hcfx-shark-hat');
+    removeSharkExtras = () => { cap?.remove(); style.remove(); button.remove(); };
     button.addEventListener('click',()=>{root.querySelector('#close').click();open(root.querySelector('#launcher'));});return true;
   }
   const observer=new MutationObserver(()=>{if(dressShark())observer.disconnect();});
@@ -182,25 +226,25 @@ async function startChristmas(rules) {
     });
   }));
   $('.hcfx-snow-play').addEventListener('click',()=>scatter(width/2,height*.4));
-  document.addEventListener('pointermove',event=>{
+  listen(document,'pointermove',event=>{
     if(event.pointerType!=='mouse'||!canMove()||dialog.open||!pageSurface(event.target))return;
     wind.x=event.clientX;wind.y=event.clientY;wind.until=performance.now()+250;
   },{passive:true});
   // Passive touch events retain native scrolling while a swipe stirs the snow.
-  document.addEventListener('touchmove',event=>{
+  listen(document,'touchmove',event=>{
     if(event.touches.length!==1||!canMove()||dialog.open||!pageSurface(event.target))return;
     wind.x=event.touches[0].clientX;wind.y=event.touches[0].clientY;wind.until=performance.now()+250;
   },{passive:true});
-  document.addEventListener('pointerdown',event=>{
+  listen(document,'pointerdown',event=>{
     touchStart=event.isPrimary&&event.button===0&&pageSurface(event.target)?{x:event.clientX,y:event.clientY,id:event.pointerId}:null;
   },{passive:true});
-  document.addEventListener('pointerup',event=>{
+  listen(document,'pointerup',event=>{
     const start=touchStart;touchStart=null;
     if(!start||start.id!==event.pointerId||Math.hypot(event.clientX-start.x,event.clientY-start.y)>12||!pageSurface(event.target)||dialog.open||!canMove())return;
     const flake=flakes.find(f=>Math.hypot(f.x-event.clientX,f.y-event.clientY)<f.r+24);
     if(flake){scatter(flake.x,flake.y);flake.y=-flake.r;flake.x=Math.random()*width;}
   },{passive:true});
-  document.addEventListener('pointercancel',()=>{touchStart=null;},{passive:true});
+  listen(document,'pointercancel',()=>{touchStart=null;},{passive:true});
   function drawFlake(f){
     ctx.save();ctx.globalAlpha=f.alpha;
     if(f.crystal&&ice){ctx.translate(f.x,f.y);ctx.rotate(f.angle);ctx.drawImage(crystal,-f.r,-f.r,f.r*2,f.r*2);}
@@ -246,17 +290,30 @@ async function startChristmas(rules) {
     pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;const r=banner.getBoundingClientRect();const x=(pointerX-r.left)/r.width,y=(pointerY-r.top)/r.height;breeze=(x-.5)*2;banner.style.setProperty('--hx',`${x*100}%`);banner.style.setProperty('--hy',`${y*100}%`);banner.style.setProperty('--tilt',`${(x-.5)*14}deg`);});
   },{passive:true});
   banner?.addEventListener('pointerleave',()=>{breeze=0;banner.style.setProperty('--tilt','0deg');});
-  window.addEventListener('resize',resize,{passive:true});
+  listen(window,'resize',resize,{passive:true});
   // Booking steps reveal their bottom navigation after the visitor starts the form.
   const dockObserver=new ResizeObserver(resize);
   document.querySelectorAll('.mcta,.stickybar,.nav').forEach(el=>dockObserver.observe(el));
   function typing(){host.classList.toggle('hcfx-typing',!!document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'));}
-  document.addEventListener('focusin',typing);
-  document.addEventListener('focusout',()=>setTimeout(typing,0));
-  reduced.addEventListener('change',motion);
-  document.addEventListener('visibilitychange',motion);
-  window.addEventListener('storage',e=>{if(e.key===key){state=rules.restore(e.newValue);render();motion();}});
-  window.addEventListener('pagehide',()=>{retired=true;close();cancelAnimationFrame(pointerFrame);motion();observer.disconnect();dockObserver.disconnect();});
-  window.addEventListener('pageshow',()=>{if(window.__hcfPageRetired)return;retired=false;document.querySelectorAll('.mcta,.stickybar,.nav').forEach(el=>dockObserver.observe(el));resize();motion();});
+  listen(document,'focusin',typing);
+  listen(document,'focusout',()=>setTimeout(typing,0));
+  listen(reduced,'change',motion);
+  listen(document,'visibilitychange',motion);
+  listen(window,'storage',e=>{if(e.key===key){state=rules.restore(e.newValue);render();motion();}});
+  listen(window,'pagehide',()=>{retired=true;close();cancelAnimationFrame(pointerFrame);motion();observer.disconnect();dockObserver.disconnect();});
+  listen(window,'pageshow',()=>{if(window.__hcfPageRetired)return;retired=false;document.querySelectorAll('.mcta,.stickybar,.nav').forEach(el=>dockObserver.observe(el));resize();motion();});
   render();resize();motion();
+  return () => {
+    retired = true;
+    controller.abort();
+    close();
+    cancelAnimationFrame(raf);
+    cancelAnimationFrame(pointerFrame);
+    clearLights();
+    observer.disconnect();
+    dockObserver.disconnect();
+    removeSharkExtras?.();
+    host.remove();
+    css.remove();
+  };
 }

@@ -12,14 +12,14 @@ test('every public HTML entry point loads the seasonal component once including 
     const html=fs.readFileSync(path.join(root,name),'utf8');
     if(!/<\/head>/i.test(html))continue; // Google ownership verification is not a page.
     assert.equal((html.match(/id="hcf-christmas-loader"/g)||[]).length,1,name);
-    assert.match(html,/<script id="hcf-christmas-loader" src="\/hcf-christmas\.js\?v=\d{8}" defer><\/script>/,name);
+    assert.match(html,/<script id="hcf-christmas-loader" src="\/hcf-christmas\.js\?v=20261225" defer><\/script>/,name);
   }
 });
 
-test('holiday uses Taipei boundaries and the same season across New Year',()=>{
+test('Christmas decorations end after Christmas Day in Taipei',()=>{
   for(const [instant,expected] of [
     ['2026-11-19T15:59:59Z',null],['2026-11-19T16:00:00Z',2026],
-    ['2026-12-25T00:00:00Z',2026],['2027-01-06T15:59:59Z',2026],
+    ['2026-12-25T00:00:00Z',2026],['2026-12-25T15:59:59Z',2026],['2026-12-25T16:00:00Z',null],['2027-01-06T15:59:59Z',null],
     ['2027-01-06T16:00:00Z',null],['2027-06-01T00:00:00Z',null],
     ['2027-11-20T00:00:00Z',2027]
   ])assert.equal(rules.season(new Date(instant)),expected,instant);
@@ -63,4 +63,17 @@ test('tree, album and image index share the same photos and feature the antlers 
   assert.deepEqual(album.sort(),files.sort());
   const indexed=[...read('sitemap.xml').matchAll(/<image:loc>https:\/\/www\.hsinchucombat\.com\/(.*?)<\/image:loc>/g)].map(m=>m[1]);
   assert.ok(files.every(file=>indexed.includes(file)));
+});
+
+test('Taipei dates select one festival through the final day of the 2027 lantern celebrations',()=>{
+  for(const [instant,expected] of [
+    ['2026-12-25T15:59:59.999Z','christmas'],
+    ['2026-12-25T16:00:00Z','new-year-2027'],
+    ['2027-01-01T00:00:00Z','new-year-2027'],
+    ['2027-02-06T00:00:00Z','new-year-2027'],
+    ['2027-02-20T15:59:59.999Z','new-year-2027'],
+    ['2027-02-20T16:00:00Z',null],
+    ['2027-12-25T00:00:00Z','christmas'],
+    ['2027-12-26T00:00:00Z',null]
+  ])assert.equal(rules.festival(new Date(instant)),expected,instant);
 });

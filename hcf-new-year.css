@@ -1,0 +1,75 @@
+/* The edge decorations scroll away with the top of the page. */
+#hcf-new-year{font:600 16px/1.4 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:normal;text-align:center}
+#hcf-new-year *,#hcf-new-year *::before,#hcf-new-year *::after{box-sizing:border-box}
+#hcf-new-year button{appearance:none;cursor:pointer;touch-action:manipulation;font:inherit;line-height:1.2;letter-spacing:normal;margin:0;border:0;padding:0;background:transparent;color:inherit;display:flex;justify-content:center;align-items:center;width:auto;min-height:44px}
+#hcf-new-year button:focus-visible{outline:3px solid #ffd678;outline-offset:3px}
+#hcf-new-year canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:132}
+#hcf-new-year .ny-trim{position:absolute;pointer-events:none;inset:var(--ny-top,0px) 0 auto;display:flex;justify-content:space-between;z-index:90;overflow:hidden;height:clamp(100px,14vw,210px);padding:0 1.3vw}
+#hcf-new-year .ny-trim>div{display:flex;align-items:flex-start;gap:.42vw}
+#hcf-new-year .ny-trim>div+div{flex-direction:row-reverse}
+#hcf-new-year .ny-lamp{position:relative;display:block;font-size:clamp(36px,4.6vw,80px);font-style:normal;width:1em;padding-top:.55em;transform-origin:50% 0;animation:ny-sway 3.9s ease-in-out both}
+#hcf-new-year .ny-lamp+.ny-lamp{font-size:clamp(22px,3.05vw,52px);padding-top:.24em;animation-delay:-.5s}
+#hcf-new-year .ny-trim>div+div .ny-lamp{animation-direction:reverse}
+#hcf-new-year .ny-lamp::before{content:"";position:absolute;top:0;left:calc(50% - 1px);height:100%;width:2px;background:#e8ac42}
+#hcf-new-year .ny-silk{
+  display:grid;place-items:center;position:relative;width:1em;height:.91em;font-style:normal;
+  background:repeating-linear-gradient(0deg,transparent 0 8%,#62000633 8% 10%),radial-gradient(ellipse at 50% 42%,#ff984c,#f02b15 44%,#a10509 73%,#52050a);
+  box-shadow:inset 0 1px 4px #ffdc65,0 0 .38em #ff521860,0 .03em .1em #36091569;
+  border-radius:44% / 50%;border:1px solid #fba13d
+}
+#hcf-new-year .ny-silk::before,#hcf-new-year .ny-silk::after{content:"";position:absolute;top:-.08em;width:.55em;height:.11em;border-radius:.025em;background:linear-gradient(90deg,#9a500e,#ffdd77,#ae6210);border-block:1px solid #ffe3a1;box-shadow:0 2px 0 #9b1312}
+#hcf-new-year .ny-silk::after{top:auto;bottom:-.08em}
+#hcf-new-year .ny-silk b{color:#fff4ad;font:900 .47em/1 "Noto Serif TC",serif;text-shadow:0 1px 3px #821106}
+#hcf-new-year .ny-lamp+.ny-lamp b{font-size:.36em}
+#hcf-new-year .ny-fringe{display:block;position:relative;width:.17em;height:.51em;margin:.16em auto 0;background:repeating-linear-gradient(90deg,#df160b 0 16%,#ffba44 16% 32%);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-top:.1em solid #eda535}
+@keyframes ny-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+#hcf-new-year .ny-open{
+  position:fixed;left:max(16px,env(safe-area-inset-left));bottom:calc(var(--ny-bottom) + env(safe-area-inset-bottom));z-index:170;
+  gap:5px;padding:4px 17px 5px 6px;min-width:116px;border:1px solid #edb65f;border-radius:8px;
+  background:linear-gradient(115deg,#b40915,#73050c 85%);color:#fff0ba;box-shadow:0 3px 15px #2f00033d,inset 0 0 0 3px #850b11,inset 0 0 0 4px #ffc05257
+}
+#hcf-new-year .ny-open:hover{background:#ba1410}
+#hcf-new-year .ny-open svg{width:44px;height:46px;overflow:visible}
+#hcf-new-year .ny-open b{display:block;font:bold italic 22px/1 Arial,sans-serif;letter-spacing:.03em}
+#hcf-new-year .ny-open span span{display:block;font-size:12px;line-height:1.4;margin-top:2px;letter-spacing:.03em}
+#hcf-new-year.ny-editing .ny-open,body:has(dialog[open],#mnav.open) #hcf-new-year .ny-open{visibility:hidden}
+#hcf-new-year dialog{position:fixed;inset:0;margin:auto;padding:0;background:#95070c;color:#ffdf92;border:1px solid #ffe195;border-radius:18px;width:min(404px,92vw);height:fit-content;max-height:92dvh;overflow:auto;box-shadow:0 28px 90px #17040688;overscroll-behavior:contain}
+#hcf-new-year dialog::backdrop{background:#100305b8;backdrop-filter:blur(5px)}
+#hcf-new-year .ny-card{isolation:isolate;position:relative;padding:36px 23px 12px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#ef3020 0,#b80a10 45%,#7a0209 100%)}
+#hcf-new-year .ny-card::before{content:"";position:absolute;inset:7px;border:1px solid #f0b1589e;border-radius:12px;z-index:-1}
+#hcf-new-year .ny-close{position:absolute;right:10px;top:10px;width:44px;font:400 27px/1 Arial}
+#hcf-new-year .ny-year{margin:0 0 24px;font:900 italic clamp(52px,16vw,78px)/1 Arial,sans-serif;letter-spacing:-.05em;background:linear-gradient(#f7aa43 10%,#fff6c5 48%,#fbbb50 83%,#e19437);background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #8a120c)}
+#hcf-new-year .ny-year span{display:block;font-size:17px;letter-spacing:.25em;color:#ffe49d;padding-left:.25em}
+#hcf-new-year .ny-paper{position:relative;background:linear-gradient(125deg,#ffefcc,#fff9eb 60%,#f7dfa5);color:#6f1714;padding:41px 22px 24px;border-radius:5px;box-shadow:0 9px 28px #5f000639,inset 0 0 0 5px #fff1cd,inset 0 0 0 6px #b08037a1}
+#hcf-new-year .ny-seal{display:grid;place-items:center;position:absolute;top:-20px;left:calc(50% - 23px);width:46px;height:46px;color:#ffe8a4;border-radius:50%;font:900 24px/1 "Noto Serif TC",serif;background:#bc1313;border:3px double #ffda71;box-shadow:0 2px 6px #56040f40}
+#hcf-new-year h2{font:900 clamp(20px,5.5vw,25px)/1.4 "Noto Serif TC",serif;color:#9d0b0d;margin:0 0 15px;letter-spacing:normal;text-wrap:balance}
+#hcf-new-year p{font:500 15px/1.85 "Noto Sans TC",sans-serif;min-height:5.55em;letter-spacing:normal;color:#521613;white-space:pre-line;text-wrap:pretty;margin:auto}
+#hcf-new-year small{display:block;font:700 10px/1.5 Arial;letter-spacing:.14em;margin-top:20px;color:#98642d}
+#hcf-new-year .ny-draw{margin:24px auto 0;padding:10px 29px;min-width:65%;color:#710408;background:linear-gradient(115deg,#f6bc58,#fff0ad,#f7b748);border-radius:5px;font-weight:800}
+#hcf-new-year .ny-toggle{margin:4px auto 0;font-size:13px;color:#ffe7be}
+#hcf-new-year .ny-toggle:disabled{cursor:default;opacity:.75}
+@media(max-width:820px){
+  #hcf-new-year .ny-open{left:max(10px,env(safe-area-inset-left));min-width:0;padding:4px 7px;gap:1px}
+  #hcf-new-year .ny-open svg{width:34px;height:36px}
+  #hcf-new-year .ny-open b{font-size:16px}
+  #hcf-new-year .ny-open span span{font-size:10px}
+  #hcf-new-year .ny-lamp+.ny-lamp{display:none}
+  #hcf-new-year .ny-trim{padding:0 2.4vw}
+}
+@media(prefers-reduced-motion:reduce){#hcf-new-year .ny-lamp{animation:none}}
+#hcf-new-year.ny-still .ny-lamp{animation:none}
+@media print{#hcf-new-year{display:none}}
+@media(max-width:880px){
+  body:has(#actAlex) #hcf-new-year .ny-open{
+    position:absolute;top:calc(var(--ny-top) + 14px);bottom:auto;left:50%;transform:translateX(-50%);z-index:91
+  }
+}
+#hcf-new-year.ny-form{
+  position:relative;display:flex;justify-content:center;align-items:center;isolation:isolate;
+  height:78px;background:linear-gradient(90deg,#fff,#fff5e8 50%,#fff);border-bottom:1px solid #eac48570
+}
+#hcf-new-year.ny-form::before{content:"";position:absolute;inset:50% 10% auto;height:1px;background:linear-gradient(90deg,transparent,#e5b363,transparent)}
+#hcf-new-year.ny-form .ny-open{position:relative;inset:auto;z-index:1}
+#hcf-new-year.ny-form .ny-trim{top:0;height:100%;padding:0 6vw;z-index:0}
+#hcf-new-year.ny-form .ny-lamp{font-size:33px}
+#hcf-new-year.ny-form .ny-lamp+.ny-lamp{font-size:22px}

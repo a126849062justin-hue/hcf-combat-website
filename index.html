@@ -577,13 +577,13 @@ body .svtab,body .vtab-wrap{display:none!important}
 #act2 .a2-in .kicker{color:#fff}
 </style>
 <style id="hcf-home-kao-cover">
-#actK{display:flex;align-items:flex-end;min-height:84svh;padding:72px 0 56px;background:#101216}
+:is(#actK,#actAlex){display:flex;align-items:flex-end;min-height:84svh;padding:72px 0 56px;background:#101216}
 #actK .a2-bg{background:linear-gradient(90deg,rgba(8,10,14,.85),rgba(8,10,14,.48) 42%,rgba(8,10,14,.03) 70%),linear-gradient(0deg,rgba(8,10,14,.65),transparent 50%),url('/assets/kao-ring/ringside-1440.webp') center 28%/cover;opacity:1;clip-path:none}
-#actK .a2-in{width:100%;grid-template-columns:minmax(0,1fr);opacity:1;transform:none}
-#actK .a2-in>div{max-width:560px}
-#actK .a2-in p,#actK .a2-rec .lbl{color:#e7e8eb}
-#actK .a2-in .kicker{color:#fff}
-#actK .h2 i,#actK .a2-rec .w .num i{color:#c81015}
+:is(#actK,#actAlex) .a2-in{width:100%;grid-template-columns:minmax(0,1fr);opacity:1;transform:none}
+:is(#actK,#actAlex) .a2-in>div{max-width:560px}
+:is(#actK,#actAlex) .a2-in p,:is(#actK,#actAlex) .a2-rec .lbl{color:#e7e8eb}
+:is(#actK,#actAlex) .a2-in .kicker{color:#fff}
+:is(#actK,#actAlex) .h2 i,:is(#actK,#actAlex) .a2-rec .w .num i{color:#c81015}
 #actK .a2-event{display:inline-block;margin-top:20px;padding:6px 10px;background:#c81015;color:#fff;font-size:12px;font-weight:700}
 #actK .a2-ghost{display:none}
 @media(max-width:850px){
@@ -591,21 +591,38 @@ body .svtab,body .vtab-wrap{display:none!important}
  #actK .a2-bg{background:linear-gradient(0deg,rgba(8,10,14,.96),rgba(8,10,14,.72) 42%,rgba(8,10,14,.04) 74%),url('/assets/kao-ring/ringside-1440.webp') 76% center/cover}
 }
 </style>
+<link rel="stylesheet" href="/hcf-alex-cover.css?v=20261225">
+<style id="hcf-home-alex-cover">
+#actAlex{scroll-margin-top:80px;min-height:max(84svh,48vw)}
+#actAlex .a2-in>div{max-width:min(520px,45vw)}
+#actAlex .a2-rec{gap:clamp(16px,3vw,30px)}
+#actAlex .lbl{font-size:.76rem;letter-spacing:.1em}
+#actAlex .a2-btn:focus-visible{outline-color:#fff}
+@media(max-width:850px){
+  #actAlex{min-height:88svh;padding-top:max(54svh,86vw,410px);padding-bottom:36px}
+  #actAlex .a2-in>div{max-width:560px}
+  #actAlex .a2-rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:350px;gap:8px}
+  #actAlex .num{font-size:clamp(2.1rem,10.5vw,3rem)}
+  #actAlex .num em{font-size:.82rem}
+  #actAlex .lbl{letter-spacing:.03em}
+}
+@media(max-width:370px){#actAlex .kicker{font-size:.62rem}}
+</style>
 <style id="hcf-home-coach-desktop-alignment">
 @media(min-width:881px){
- #actK .a2-in,#act2 .a2-in{max-width:none;margin-inline:0;text-align:left}
+ #actK .a2-in,#act2 .a2-in,#actAlex .a2-in{max-width:none;margin-inline:0;text-align:left}
 }
 </style>
 <link rel="stylesheet" href="/hcf-image-framing.css?v=20261109-preview9">
 <link rel="stylesheet" href="/hcf-home-course-entries.css?v=20261109-preview13">
 <link rel="stylesheet" href="hcf-venue-carousel.css?v=20261110">
 <style>.hcf-venue.hcf-venue-home{padding-block:clamp(40px,6vw,80px)}</style>
-<script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261217" defer></script>
+<script id="hcf-christmas-loader" src="/hcf-christmas.js?v=20261225" defer></script>
 <link rel="stylesheet" href="hcf-christmas-wishes.css?v=20261208">
 <link rel="stylesheet" href="hcf-christmas-tree.css?v=20261217-orbit">
 <script src="hcf-christmas-tree.js?v=20261217-orbit" defer></script>
 <link id="hcf-language-style" rel="stylesheet" href="/hcf-languages.css?v=20261213">
-<script id="hcf-language-loader" src="/hcf-languages.js?v=20261224-team" defer></script>
+<script id="hcf-language-loader" src="/hcf-languages.js?v=20261225-alex-home" defer></script>
 <link id="hcf-header-logo" rel="stylesheet" href="/hcf-header-logo.css?v=20261217">
 <link id="hcf-arrival-style" rel="stylesheet" href="/hcf-arrival.css?v=20261217">
 <link rel="stylesheet" href="/review-invite.css?v=20261218">
@@ -810,6 +827,26 @@ body .svtab,body .vtab-wrap{display:none!important}
     </div>
   </div>
 </section>
+
+<section class="act2" id="actAlex" aria-labelledby="alex-title">
+  <div class="a2-bg alex-court">
+    <img src="/assets/coaches/alex-basketball-1044.webp" srcset="/assets/coaches/alex-basketball-640.webp 640w, /assets/coaches/alex-basketball-1044.webp 1044w" sizes="(max-width: 850px) max(100vw, 90svh), 100vw" width="1044" height="1569" alt="Alex 教練分享的籃球賽照片 球員持球突破防守" loading="lazy" decoding="async">
+  </div>
+  <div class="a2-in">
+    <div>
+      <div class="kicker">HCF STRENGTH</div>
+      <h2 class="h2" id="alex-title">Alex 教練<br><i>重量訓練</i></h2>
+      <p>從籃球場走進重訓室，Alex 也曾覺得自己太瘦、力量不夠。現在他陪你從第一顆啞鈴開始，先把動作練穩，再慢慢加重。</p>
+      <div class="a2-rec">
+        <div><div class="num"><span data-cnt="61">61</span><em>KG</em></div><div class="lbl">起點</div></div>
+        <div><div class="num"><span data-cnt="74">74</span><em>KG</em></div><div class="lbl">兩年多後</div></div>
+        <div class="w"><div class="num"><i data-cnt="13">13</i><em>KG</em></div><div class="lbl">增加的重量</div></div>
+      </div>
+      <a class="a2-btn" href="/coach-alex">看 Alex 的重訓故事</a>
+    </div>
+  </div>
+</section>
+
 <section class="hcf-venue hcf-venue-home" id="venue-tour" data-venue-carousel aria-labelledby="venue-title" aria-roledescription="照片輪播">
   <div class="hcf-venue-shell">
     <span class="hcf-venue-kicker">INSIDE HCF</span>
@@ -1366,7 +1403,7 @@ document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   if(document.readyState==='complete')init();else addEventListener('load',init);
 })();
 </script>
-<script src="/hcf-bgm.js?v=20261109-arena" defer></script>
+<script src="/hcf-bgm.js?v=20261225-alex-home" defer></script>
 <script>
 /* ===== 質感升級：滾動進度條 + Hero 游標光暈（首頁） ===== */
 (function(){
